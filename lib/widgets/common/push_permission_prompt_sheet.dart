@@ -36,7 +36,7 @@ class _PushPermissionPromptSheet extends StatelessWidget {
             Icon(Icons.notifications_active_outlined, size: 40, color: Theme.of(context).colorScheme.primary),
             const SizedBox(height: 12),
             Text(
-              l?.pushPromptTitle ?? 'New Georgian Recipes',
+              l?.pushPromptTitle ?? 'New Georgian recipes',
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
@@ -61,7 +61,7 @@ class _PushPermissionPromptSheet extends StatelessWidget {
                         .catchError((_) {});
                   }
                 },
-                child: Text(l?.pushPromptAllow ?? 'Enable Notifications'),
+                child: Text(l?.pushPromptAllow ?? 'Enable notifications'),
               ),
             ),
             const SizedBox(height: 8),

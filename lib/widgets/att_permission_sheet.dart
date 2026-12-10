@@ -36,7 +36,7 @@ class _AttPermissionSheet extends StatelessWidget {
             const SheetHandle(),
             const SizedBox(height: 24),
             Text(
-              l?.attPermissionTitle ?? "Personalized Experience",
+              l?.attPermissionTitle ?? "Personalized experience",
               style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),

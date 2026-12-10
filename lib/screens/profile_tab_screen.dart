@@ -302,7 +302,7 @@ class _ProfileTabScreenState extends State<ProfileTabScreen> {
         return [
           ListTile(
             leading: const Icon(Icons.add_photo_alternate_outlined),
-            title: Text(localizations?.addAvatar ?? "Add Avatar"),
+            title: Text(localizations?.addAvatar ?? "Add avatar"),
             onTap: () {
               Navigator.of(context).pop();
               _uploadAvatar();
@@ -313,7 +313,7 @@ class _ProfileTabScreenState extends State<ProfileTabScreen> {
       return [
         ListTile(
           leading: const Icon(Icons.photo_library_outlined),
-          title: Text(localizations?.updateAvatar ?? "Update Avatar"),
+          title: Text(localizations?.updateAvatar ?? "Update avatar"),
           onTap: () {
             Navigator.of(context).pop();
             _uploadAvatar();
@@ -322,7 +322,7 @@ class _ProfileTabScreenState extends State<ProfileTabScreen> {
         ListTile(
           leading: Icon(Icons.delete_outline, color: Theme.of(context).colorScheme.error),
           title: Text(
-            localizations?.deleteAvatar ?? "Delete Avatar",
+            localizations?.deleteAvatar ?? "Delete avatar",
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
           onTap: () {
@@ -339,7 +339,7 @@ class _ProfileTabScreenState extends State<ProfileTabScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(localizations?.deleteAvatar ?? "Delete Avatar"),
+        title: Text(localizations?.deleteAvatar ?? "Delete avatar"),
         content: Text(localizations?.areYouSureDeleteAvatar ??
             "Are you sure you want to remove your avatar?"),
         actions: [
@@ -753,7 +753,7 @@ class _ProfileTabScreenState extends State<ProfileTabScreen> {
     return Semantics(
       button: true,
       enabled: !avatarBusy,
-      label: hasAvatar ? (l?.updateAvatar ?? "Update Avatar") : (l?.addAvatar ?? "Add Avatar"),
+      label: hasAvatar ? (l?.updateAvatar ?? "Update avatar") : (l?.addAvatar ?? "Add avatar"),
       excludeSemantics: true,
       child: GestureDetector(
         onTap: avatarBusy ? null : () => _showAvatarMenu(hasAvatar ? avatarUrl : null),
@@ -835,7 +835,7 @@ class _ProfileTabScreenState extends State<ProfileTabScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
       ),
-      child: Text(l?.editProfile ?? "Edit Profile"),
+      child: Text(l?.editProfile ?? "Edit profile"),
     );
   }
 
@@ -984,7 +984,7 @@ class _ProfileTabScreenState extends State<ProfileTabScreen> {
               Expanded(
                 child: _LibraryTile(
                   icon: Icons.bookmark_outline_rounded,
-                  title: l?.savedRecipes ?? "Saved Recipes",
+                  title: l?.savedRecipes ?? "Saved recipes",
                   loading: countsLoading,
                   subtitle: counts != null
                       ? l?.nSaved(counts.savedRecipes) ?? "${counts.savedRecipes} saved"
@@ -1008,7 +1008,7 @@ class _ProfileTabScreenState extends State<ProfileTabScreen> {
                     final count = widget.shoppingListController.totalCount;
                     return _LibraryTile(
                       icon: Icons.shopping_cart_outlined,
-                      title: l?.shoppingList ?? "Shopping List",
+                      title: l?.shoppingList ?? "Shopping list",
                       subtitle: signedIn ? "$count ${l?.items ?? "items"}" : null,
                       onTap: () => _requireAccountThen(AccountReason.shoppingList, (navigator) {
                         navigator.push(MaterialPageRoute(
@@ -1038,7 +1038,7 @@ class _ProfileTabScreenState extends State<ProfileTabScreen> {
             children: [
               _LibraryRow(
                 icon: Icons.people_outline_rounded,
-                label: l?.sharedRecipes ?? "Shared Recipes",
+                label: l?.sharedRecipes ?? "Shared recipes",
                 count: counts?.sharedRecipes,
                 loading: countsLoading,
                 onTap: () => _requireAccountThen(AccountReason.account, (navigator) {
@@ -1070,7 +1070,7 @@ class _ProfileTabScreenState extends State<ProfileTabScreen> {
               Divider(height: 1, thickness: 1, color: t.line),
               _LibraryRow(
                 icon: Icons.list_alt_rounded,
-                label: l?.sharedShoppingLists ?? "Shared Shopping Lists",
+                label: l?.sharedShoppingLists ?? "Shared shopping lists",
                 count: counts?.sharedShoppingLists,
                 loading: countsLoading,
                 onTap: () => _requireAccountThen(AccountReason.account, (navigator) {

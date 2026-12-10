@@ -356,12 +356,12 @@ class _SearchScreenState extends State<SearchScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  localizations?.recentSearches ?? "Recent Searches",
+                  localizations?.recentSearches ?? "Recent searches",
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTokens.of(context).ink2),
                 ),
                 TextButton(
                   onPressed: () => searchController.clearHistory(),
-                  child: Text(localizations?.clearAll ?? "Clear All"),
+                  child: Text(localizations?.clearAll ?? "Clear all"),
                 ),
               ],
             ),
@@ -850,7 +850,7 @@ class _FilterBottomSheetState extends State<_FilterBottomSheet> {
                       final localizations = AppLocalizations.of(context);
                       return TextButton(
                         onPressed: _clearAllFilters,
-                        child: Text(localizations?.clearAll ?? "Clear All"),
+                        child: Text(localizations?.clearAll ?? "Clear all"),
                       );
                     },
                   ),
@@ -1094,7 +1094,7 @@ class _FilterBottomSheetState extends State<_FilterBottomSheet> {
                       final localizations = AppLocalizations.of(context);
                       return _FilterSection(
                         title: localizations?.cookingTimeMinutes ??
-                            "Cooking Time (minutes)",
+                            "Cooking time (minutes)",
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -1204,7 +1204,7 @@ class _FilterBottomSheetState extends State<_FilterBottomSheet> {
                     minimumSize: const Size(double.infinity, 48),
                   ),
                   child: Text(
-                      AppLocalizations.of(context)?.applyFilters ?? "Apply Filters"),
+                      AppLocalizations.of(context)?.applyFilters ?? "Apply filters"),
                 ),
               ),
             ),
@@ -1278,7 +1278,7 @@ class _CookWithIngredientsCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      localizations?.cookWithWhatIHave ?? "Cook with What I Have",
+                      localizations?.cookWithWhatIHave ?? "Cook with what you have",
                       style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: t.ink),
                     ),
                     const SizedBox(height: 2),

@@ -54,7 +54,7 @@ class CommentInputSection extends StatelessWidget {
                 Expanded(
                   child: Text(
                     auth?.isPermanentlyBanned == true
-                        ? (localizations?.accountPermanentlyBanned ?? "Account Permanently Suspended")
+                        ? (localizations?.accountPermanentlyBanned ?? "Account permanently suspended")
                         : auth?.softBannedUntil != null
                             ? localizations?.accountSoftBannedUntil(
                                   formatDate(context, auth!.softBannedUntil!),

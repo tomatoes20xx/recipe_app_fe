@@ -92,7 +92,7 @@ class _MyRecipesScreenState extends State<MyRecipesScreen> {
             child: ProfileStatsCard(
               stats: [
                 ProfileStat(value: _profile?.recipesCount, label: l?.recipes ?? "Recipes"),
-                ProfileStat(value: _profile?.totalLikesCount, label: l?.totalLikes ?? "Total Likes"),
+                ProfileStat(value: _profile?.totalLikesCount, label: l?.totalLikes ?? "Total likes"),
               ],
             ),
           ),
@@ -102,7 +102,7 @@ class _MyRecipesScreenState extends State<MyRecipesScreen> {
               onRefresh: _loadSummary,
               onOpen: _openRecipe,
               emptyIcon: Icons.restaurant_menu_outlined,
-              emptyActionLabel: l?.createRecipe ?? "Create Recipe",
+              emptyActionLabel: l?.createRecipe ?? "Create recipe",
               emptyActionIcon: Icons.add_rounded,
               onEmptyAction: () => ShellNavigation.go(context, ShellRequest.create),
               emptyTitle: l?.noRecipesYet ?? "No recipes yet",

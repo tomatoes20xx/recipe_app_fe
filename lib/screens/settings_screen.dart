@@ -181,10 +181,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         animation: widget.feedViewController!,
                         builder: (context, _) => TokenListRow(
                           icon: Icons.view_carousel_outlined,
-                          label: localizations?.feedViewType ?? "Feed View",
+                          label: localizations?.feedViewType ?? "Feed view",
                           value: widget.feedViewController!.isFullScreenView
-                              ? (localizations?.fullScreenView ?? "Full Screen View")
-                              : (localizations?.listView ?? "List View"),
+                              ? (localizations?.fullScreenView ?? "Full screen view")
+                              : (localizations?.listView ?? "List view"),
                           onTap: () => _push(FeedViewScreen(feedViewController: widget.feedViewController!)),
                         ),
                       ),
@@ -205,7 +205,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   children: [
                     TokenListRow(
                       icon: Icons.help_outline_rounded,
-                      label: localizations?.helpAndSupport ?? "Help & Support",
+                      label: localizations?.helpAndSupport ?? "Help & support",
                       showDivider: true,
                       onTap: () => _push(const HelpAndSupportScreen()),
                     ),
@@ -309,14 +309,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
       children: [
         TokenListRow(
           icon: Icons.people_outline_rounded,
-          label: localizations?.privateFollowers ?? "Private Followers",
+          label: localizations?.privateFollowers ?? "Private followers",
           description: localizations?.hideYourFollowersListFromOthers ?? "Hide your followers list from others",
           showDivider: true,
           trailing: toggle(_privacySettings.followersPrivate, (v) => _updatePrivacy(followersPrivate: v)),
         ),
         TokenListRow(
           icon: Icons.person_outline_rounded,
-          label: localizations?.privateFollowing ?? "Private Following",
+          label: localizations?.privateFollowing ?? "Private following",
           description: localizations?.hideYourFollowingListFromOthers ?? "Hide your following list from others",
           trailing: toggle(_privacySettings.followingPrivate, (v) => _updatePrivacy(followingPrivate: v)),
         ),
@@ -360,7 +360,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return OutlinedButton.icon(
       onPressed: () => _showDeleteAccountDialog(context),
       icon: const Icon(Icons.delete_forever_outlined, size: 20),
-      label: Text(localizations?.deleteAccount ?? "Delete Account"),
+      label: Text(localizations?.deleteAccount ?? "Delete account"),
       style: OutlinedButton.styleFrom(
         minimumSize: const Size.fromHeight(44),
         foregroundColor: error,
@@ -378,7 +378,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(localizations?.deleteAccount ?? "Delete Account"),
+        title: Text(localizations?.deleteAccount ?? "Delete account"),
         content: Text(
           localizations?.deleteAccountWarning ??
               "This will permanently delete your account and all your data. This action cannot be undone.",
@@ -450,7 +450,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     }
                   : null,
               style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
-              child: Text(localizations?.deleteAccount ?? "Delete Account"),
+              child: Text(localizations?.deleteAccount ?? "Delete account"),
             ),
           ],
         ),

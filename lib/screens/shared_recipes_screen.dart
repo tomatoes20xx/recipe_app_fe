@@ -108,7 +108,7 @@ class _SharedRecipesScreenState extends State<SharedRecipesScreen> {
     final result = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(localizations?.removeSharedRecipe ?? "Remove Shared Recipe"),
+        title: Text(localizations?.removeSharedRecipe ?? "Remove shared recipe"),
         content: Text(
           localizations?.removeSharedRecipeConfirm ??
               "Remove \"$recipeTitle\" from your shared recipes? This won't affect the original recipe.",
@@ -146,7 +146,7 @@ class _SharedRecipesScreenState extends State<SharedRecipesScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(localizations?.sharedRecipes ?? "Shared Recipes"),
+        title: Text(localizations?.sharedRecipes ?? "Shared recipes"),
       ),
       body: RefreshIndicator(
         onRefresh: () => controller.refresh(),

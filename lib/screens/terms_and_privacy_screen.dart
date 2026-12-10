@@ -50,25 +50,25 @@ class TermsAndPrivacyScreen extends StatelessWidget {
         const SizedBox(height: 16),
         _buildSection(
           context,
-          localizations?.termsLicenseTitle ?? "2. Use License",
+          localizations?.termsLicenseTitle ?? "2. Use license",
           localizations?.termsLicenseContent ?? "Permission is granted to temporarily use Yummy for personal, non-commercial purposes. This license does not include:\n\n• Reselling or sublicensing the service\n• Using the service for any commercial purpose\n• Removing any copyright or proprietary notations",
         ),
         const SizedBox(height: 16),
         _buildSection(
           context,
-          localizations?.termsAccountsTitle ?? "3. User Accounts",
+          localizations?.termsAccountsTitle ?? "3. User accounts",
           localizations?.termsAccountsContent ?? "You are responsible for maintaining the confidentiality of your account credentials. You agree to:\n\n• Provide accurate and complete information\n• Keep your password secure\n• Notify us immediately of any unauthorized use",
         ),
         const SizedBox(height: 16),
         _buildSection(
           context,
-          localizations?.termsContentTitle ?? "4. User Content",
+          localizations?.termsContentTitle ?? "4. User content",
           localizations?.termsContentContent ?? "You retain ownership of content you post on Yummy. By posting content, you grant us a license to use, modify, and display your content on the platform.",
         ),
         const SizedBox(height: 16),
         _buildSection(
           context,
-          localizations?.termsProhibitedTitle ?? "5. Prohibited Uses",
+          localizations?.termsProhibitedTitle ?? "5. Prohibited uses",
           localizations?.termsProhibitedContent ?? "You may not use Yummy to:\n\n• Violate any laws or regulations\n• Infringe on intellectual property rights\n• Post harmful, offensive, or illegal content\n• Spam or harass other users",
         ),
         const SizedBox(height: 16),
@@ -96,37 +96,37 @@ class TermsAndPrivacyScreen extends StatelessWidget {
       children: [
         _buildSection(
           context,
-          localizations?.privacyCollectTitle ?? "1. Information We Collect",
+          localizations?.privacyCollectTitle ?? "1. Information we collect",
           localizations?.privacyCollectContent ?? "We collect information that you provide directly to us, including:\n\n• Account information (username, email, display name)\n• Content you create (recipes, comments, images)\n• Usage data and analytics\n• Device information and identifiers",
         ),
         const SizedBox(height: 16),
         _buildSection(
           context,
-          localizations?.privacyUseTitle ?? "2. How We Use Your Information",
+          localizations?.privacyUseTitle ?? "2. How we use your information",
           localizations?.privacyUseContent ?? "We use the information we collect to:\n\n• Provide and improve our services\n• Personalize your experience\n• Communicate with you about your account\n• Analyze usage patterns and trends\n• Ensure security and prevent fraud",
         ),
         const SizedBox(height: 16),
         _buildSection(
           context,
-          localizations?.privacySharingTitle ?? "3. Information Sharing",
+          localizations?.privacySharingTitle ?? "3. Information sharing",
           localizations?.privacySharingContent ?? "We do not sell your personal information. We may share your information only:\n\n• With your consent\n• To comply with legal obligations\n• To protect our rights and safety\n• With service providers who assist us (under strict confidentiality agreements)",
         ),
         const SizedBox(height: 16),
         _buildSection(
           context,
-          localizations?.privacySecurityTitle ?? "4. Data Security",
+          localizations?.privacySecurityTitle ?? "4. Data security",
           localizations?.privacySecurityContent ?? "We implement appropriate technical and organizational measures to protect your personal information. However, no method of transmission over the internet is 100% secure.",
         ),
         const SizedBox(height: 16),
         _buildSection(
           context,
-          localizations?.privacyRightsTitle ?? "5. Your Rights",
+          localizations?.privacyRightsTitle ?? "5. Your rights",
           localizations?.privacyRightsContent ?? "You have the right to:\n\n• Access your personal information\n• Correct inaccurate information\n• Delete your account and data\n• Opt-out of certain data processing\n• Export your data",
         ),
         const SizedBox(height: 16),
         _buildSection(
           context,
-          localizations?.privacyCookiesTitle ?? "6. Cookies and Tracking",
+          localizations?.privacyCookiesTitle ?? "6. Cookies and tracking",
           localizations?.privacyCookiesContent ?? "We use cookies and similar technologies to enhance your experience, analyze usage, and assist with marketing efforts. You can control cookies through your browser settings.",
         ),
         const SizedBox(height: 16),
@@ -144,7 +144,7 @@ class TermsAndPrivacyScreen extends StatelessWidget {
         const SizedBox(height: 16),
         _buildSection(
           context,
-          localizations?.privacyContactTitle ?? "9. Contact Us",
+          localizations?.privacyContactTitle ?? "9. Contact us",
           localizations?.privacyContactContent ?? "If you have questions about this privacy policy, please contact us through the app settings or support channels.",
         ),
       ],
@@ -172,7 +172,7 @@ class TermsAndPrivacyScreen extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  localizations?.termsObjectionableTitle ?? "6. Objectionable Content & Abusive Users",
+                  localizations?.termsObjectionableTitle ?? "6. Objectionable content & abusive users",
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                     color: theme.colorScheme.error,

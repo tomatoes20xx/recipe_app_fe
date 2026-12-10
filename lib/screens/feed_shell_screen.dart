@@ -405,8 +405,8 @@ class _FeedShellScreenState extends State<FeedShellScreen>
         context: context,
         builder: (context) => AlertDialog(
           title: Text(bannedUntil != null
-              ? (localizations?.accountSoftBanned ?? "Account Temporarily Suspended")
-              : (localizations?.accountPermanentlyBanned ?? "Account Permanently Suspended")),
+              ? (localizations?.accountSoftBanned ?? "Account temporarily suspended")
+              : (localizations?.accountPermanentlyBanned ?? "Account permanently suspended")),
           content: Text(bannedUntil != null
               ? (localizations?.accountSoftBannedUntil(formatDate(context, bannedUntil)) ?? "Your account is suspended.")
               : (localizations?.accountPermanentlyBannedMessage ?? "Your account has been permanently suspended.")),

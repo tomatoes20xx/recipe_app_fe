@@ -57,7 +57,7 @@ class _SharedShoppingListsScreenState extends State<SharedShoppingListsScreen> {
     return await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(localizations?.removeSharedList ?? "Remove Shared List"),
+        title: Text(localizations?.removeSharedList ?? "Remove shared list"),
         content: Text(
           localizations?.removeSharedListConfirm ??
               "Remove all shared items from $ownerName? This won't affect the owner's list.",
@@ -93,7 +93,7 @@ class _SharedShoppingListsScreenState extends State<SharedShoppingListsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(localizations?.sharedShoppingLists ?? "Shared Shopping Lists"),
+        title: Text(localizations?.sharedShoppingLists ?? "Shared shopping lists"),
       ),
       body: RefreshIndicator(
         onRefresh: () => controller.refresh(),
@@ -255,7 +255,7 @@ class _SharedShoppingListsScreenState extends State<SharedShoppingListsScreen> {
                                           Text(
                                             list.isCollaborative
                                                 ? (localizations?.collaborative ?? "Collaborative")
-                                                : (localizations?.readOnly ?? "Read Only"),
+                                                : (localizations?.readOnly ?? "Read-only"),
                                             style: theme.textTheme.bodySmall?.copyWith(
                                               color: list.isCollaborative
                                                   ? theme.colorScheme.onPrimaryContainer

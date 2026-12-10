@@ -27,12 +27,12 @@ final List<DietaryPreference> dietaryPreferences = [
   DietaryPreference(
     tag: "gluten-free",
     icon: Icons.no_food,
-    getLabel: (l) => l?.dietaryGlutenFree ?? "Gluten-Free",
+    getLabel: (l) => l?.dietaryGlutenFree ?? "Gluten-free",
   ),
   DietaryPreference(
     tag: "dairy-free",
     icon: Icons.water_drop_outlined,
-    getLabel: (l) => l?.dietaryDairyFree ?? "Dairy-Free",
+    getLabel: (l) => l?.dietaryDairyFree ?? "Dairy-free",
   ),
   DietaryPreference(
     tag: "keto",
@@ -42,22 +42,22 @@ final List<DietaryPreference> dietaryPreferences = [
   DietaryPreference(
     tag: "low-carb",
     icon: Icons.trending_down,
-    getLabel: (l) => l?.dietaryLowCarb ?? "Low Carb",
+    getLabel: (l) => l?.dietaryLowCarb ?? "Low carb",
   ),
   DietaryPreference(
     tag: "high-protein",
     icon: Icons.fitness_center,
-    getLabel: (l) => l?.dietaryHighProtein ?? "High Protein",
+    getLabel: (l) => l?.dietaryHighProtein ?? "High protein",
   ),
   DietaryPreference(
     tag: "sugar-free",
     icon: Icons.block,
-    getLabel: (l) => l?.dietarySugarFree ?? "Sugar-Free",
+    getLabel: (l) => l?.dietarySugarFree ?? "Sugar-free",
   ),
   DietaryPreference(
     tag: "nut-free",
     icon: Icons.dangerous_outlined,
-    getLabel: (l) => l?.dietaryNutFree ?? "Nut-Free",
+    getLabel: (l) => l?.dietaryNutFree ?? "Nut-free",
   ),
   DietaryPreference(
     tag: "paleo",

@@ -215,7 +215,7 @@ class _PantrySearchScreenState extends State<PantrySearchScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(localizations?.cookWithWhatIHave ?? "Cook with What I Have"),
+        title: Text(localizations?.cookWithWhatIHave ?? "Cook with what you have"),
       ),
       body: Column(
         children: [
@@ -433,7 +433,7 @@ class _IngredientInputSection extends StatelessWidget {
                       child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                     )
                   : const Icon(Icons.search),
-              label: Text(localizations?.findRecipes ?? "Find Recipes"),
+              label: Text(localizations?.findRecipes ?? "Find recipes"),
             ),
           ),
         ],

@@ -57,11 +57,11 @@ class _ReportBottomSheetState extends State<_ReportBottomSheet> {
   String _getTitle(AppLocalizations? localizations) {
     switch (widget.targetType) {
       case ReportTargetType.recipe:
-        return localizations?.reportRecipe ?? "Report Recipe";
+        return localizations?.reportRecipe ?? "Report recipe";
       case ReportTargetType.comment:
-        return localizations?.reportComment ?? "Report Comment";
+        return localizations?.reportComment ?? "Report comment";
       case ReportTargetType.user:
-        return localizations?.reportUser ?? "Report User";
+        return localizations?.reportUser ?? "Report user";
     }
   }
 
@@ -237,7 +237,7 @@ class _ReportBottomSheetState extends State<_ReportBottomSheet> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : Text(
-                          localizations?.reportSubmit ?? "Submit Report",
+                          localizations?.reportSubmit ?? "Submit report",
                         ),
                 ),
 

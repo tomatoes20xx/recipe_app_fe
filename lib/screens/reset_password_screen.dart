@@ -156,7 +156,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(localizations?.resetPassword ?? "Reset Password"),
+        title: Text(localizations?.resetPassword ?? "Reset password"),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -172,7 +172,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               ),
               const SizedBox(height: 24),
               Text(
-                localizations?.enterResetCode ?? "Enter Reset Code",
+                localizations?.enterResetCode ?? "Enter reset code",
                 style: theme.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -191,7 +191,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               TextField(
                 controller: _codeController,
                 decoration: tokenInputDecoration(AppTokens.of(context), onPage: true).copyWith(
-                  labelText: localizations?.resetCode ?? "Reset Code",
+                  labelText: localizations?.resetCode ?? "Reset code",
                   hintText: localizations?.enterResetCode ?? "Enter 6-digit code",
                   prefixIcon: const Icon(Icons.pin_outlined),
                 ),
@@ -212,7 +212,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   if (_passwordError != null) setState(() => _passwordError = null);
                 },
                 decoration: tokenInputDecoration(AppTokens.of(context), onPage: true).copyWith(
-                  labelText: localizations?.newPassword ?? "New Password",
+                  labelText: localizations?.newPassword ?? "New password",
                   hintText: localizations?.enterNewPassword ?? "Enter new password",
                   prefixIcon: const Icon(Icons.lock_outlined),
                   suffixIcon: IconButton(
@@ -236,7 +236,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   if (_confirmPasswordError != null) setState(() => _confirmPasswordError = null);
                 },
                 decoration: tokenInputDecoration(AppTokens.of(context), onPage: true).copyWith(
-                  labelText: localizations?.confirmPassword ?? "Confirm Password",
+                  labelText: localizations?.confirmPassword ?? "Confirm password",
                   hintText: localizations?.enterPasswordAgain ?? "Enter password again",
                   prefixIcon: const Icon(Icons.lock_outlined),
                   suffixIcon: IconButton(
@@ -269,7 +269,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           color: Colors.white,
                         ),
                       )
-                    : Text(localizations?.resetPassword ?? "Reset Password"),
+                    : Text(localizations?.resetPassword ?? "Reset password"),
               ),
               const SizedBox(height: 16),
               TextButton(
@@ -280,7 +280,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         width: 16,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : Text(localizations?.resendCode ?? "Resend Code"),
+                    : Text(localizations?.resendCode ?? "Resend code"),
               ),
               if (_codeSent)
                 Padding(

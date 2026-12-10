@@ -576,13 +576,13 @@ class _MoreSheet extends StatelessWidget {
           const SizedBox(height: 10),
           _MoreSheetRow(
             icon: Icons.bookmark_add_outlined,
-            label: l?.addToCollection ?? "Add to Collection",
+            label: l?.addToCollection ?? "Add to collection",
             onTap: () => Navigator.of(context).pop(_MoreAction.collections),
           ),
           if (showReport)
             _MoreSheetRow(
               icon: Icons.flag_outlined,
-              label: l?.reportRecipe ?? "Report Recipe",
+              label: l?.reportRecipe ?? "Report recipe",
               onTap: () => Navigator.of(context).pop(_MoreAction.report),
             ),
         ],

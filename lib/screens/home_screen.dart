@@ -502,8 +502,8 @@ class _HomeScreenState extends State<HomeScreen> {
         );
     final recent = localizations?.recent ?? "Recent";
     final top = localizations?.top ?? "Top";
-    final last7 = localizations?.last7Days ?? "Last 7 Days";
-    final last30 = localizations?.last30Days ?? "Last 30 Days";
+    final last7 = localizations?.last7Days ?? "Last 7 days";
+    final last30 = localizations?.last30Days ?? "Last 30 days";
 
     switch (feed.scope) {
       case FeedScope.global:
@@ -522,7 +522,7 @@ class _HomeScreenState extends State<HomeScreen> {
       case FeedScope.popular:
         return [
           for (final (period, label) in [
-            (PopularPeriod.allTime, localizations?.allTime ?? "All Time"),
+            (PopularPeriod.allTime, localizations?.allTime ?? "All time"),
             (PopularPeriod.last30Days, last30),
             (PopularPeriod.last7Days, last7),
           ])

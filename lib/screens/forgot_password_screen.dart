@@ -98,7 +98,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               ),
               const SizedBox(height: 24),
               Text(
-                localizations?.resetPasswordTitle ?? "Reset Your Password",
+                localizations?.resetPasswordTitle ?? "Reset your password",
                 style: theme.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -140,12 +140,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           color: Colors.white,
                         ),
                       )
-                    : Text(localizations?.sendResetCode ?? "Send Reset Code"),
+                    : Text(localizations?.sendResetCode ?? "Send reset code"),
               ),
               const SizedBox(height: 16),
               TextButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: Text(localizations?.backToLogin ?? "Back to Login"),
+                child: Text(localizations?.backToLogin ?? "Back to login"),
               ),
             ],
           ),

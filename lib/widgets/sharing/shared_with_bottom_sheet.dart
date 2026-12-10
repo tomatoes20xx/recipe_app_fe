@@ -50,7 +50,7 @@ class _SharedWithBottomSheetState extends State<_SharedWithBottomSheet> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(localizations?.removeAccess ?? "Remove Access"),
+        title: Text(localizations?.removeAccess ?? "Remove access"),
         content: Text(
           localizations?.removeAccessConfirm ?? "Are you sure you want to remove access for @${user.username}?",
         ),
@@ -64,7 +64,7 @@ class _SharedWithBottomSheetState extends State<_SharedWithBottomSheet> {
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(context).colorScheme.error,
             ),
-            child: Text(localizations?.removeAccess ?? "Remove Access"),
+            child: Text(localizations?.removeAccess ?? "Remove access"),
           ),
         ],
       ),
@@ -250,7 +250,7 @@ class _ShareTypeBadge extends StatelessWidget {
 
     final isReadOnly = shareType == "read_only";
     final label = isReadOnly
-        ? (localizations?.readOnly ?? "Read Only")
+        ? (localizations?.readOnly ?? "Read-only")
         : (localizations?.collaborative ?? "Collaborative");
     final icon = isReadOnly ? Icons.visibility : Icons.edit;
 

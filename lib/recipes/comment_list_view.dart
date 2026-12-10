@@ -261,7 +261,7 @@ class _CommentListViewState extends State<CommentListView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    localizations?.flaggedContent ?? "Flagged Content",
+                    localizations?.flaggedContent ?? "Flagged content",
                     style: textTheme.labelMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: colorScheme.error,

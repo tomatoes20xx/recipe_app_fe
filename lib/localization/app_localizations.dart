@@ -45,7 +45,7 @@ class AppLocalizations {
 
   // Navigation & Tooltips
   String get home => _localizedValues[locale.languageCode]?["home"] ?? "Home";
-  String get createRecipe => _localizedValues[locale.languageCode]?["createRecipe"] ?? "Create Recipe";
+  String get createRecipe => _localizedValues[locale.languageCode]?["createRecipe"] ?? "Create recipe";
   String get notifications => _localizedValues[locale.languageCode]?["notifications"] ?? "Notifications";
   String get markAllRead => _localizedValues[locale.languageCode]?["markAllRead"] ?? "Mark all read";
   String get allNotifications => _localizedValues[locale.languageCode]?["allNotifications"] ?? "All notifications";
@@ -82,8 +82,8 @@ class AppLocalizations {
   String get add => _localizedValues[locale.languageCode]?["add"] ?? "Add";
   String get save => _localizedValues[locale.languageCode]?["save"] ?? "Save";
   String get apply => _localizedValues[locale.languageCode]?["apply"] ?? "Apply";
-  String get clearAll => _localizedValues[locale.languageCode]?["clearAll"] ?? "Clear All";
-  String get applyFilters => _localizedValues[locale.languageCode]?["applyFilters"] ?? "Apply Filters";
+  String get clearAll => _localizedValues[locale.languageCode]?["clearAll"] ?? "Clear all";
+  String get applyFilters => _localizedValues[locale.languageCode]?["applyFilters"] ?? "Apply filters";
 
   // Feed scopes
   String get feedSortDiscovery => _localizedValues[locale.languageCode]?["feedSortDiscovery"] ?? "Discovery";
@@ -110,17 +110,17 @@ class AppLocalizations {
   String get mostPopularRecipes => _localizedValues[locale.languageCode]?["mostPopularRecipes"] ?? "Most popular recipes";
   String get trending => _localizedValues[locale.languageCode]?["trending"] ?? "Trending";
   String get trendingNow => _localizedValues[locale.languageCode]?["trendingNow"] ?? "Trending now";
-  String get savedRecipes => _localizedValues[locale.languageCode]?["savedRecipes"] ?? "Saved Recipes";
+  String get savedRecipes => _localizedValues[locale.languageCode]?["savedRecipes"] ?? "Saved recipes";
   String get viewYourBookmarkedRecipes => _localizedValues[locale.languageCode]?["viewYourBookmarkedRecipes"] ?? "View your bookmarked recipes";
-  String get analyticsStatistics => _localizedValues[locale.languageCode]?["analyticsStatistics"] ?? "Analytics Statistics";
+  String get analyticsStatistics => _localizedValues[locale.languageCode]?["analyticsStatistics"] ?? "Analytics statistics";
   String get viewTrackingStatistics => _localizedValues[locale.languageCode]?["viewTrackingStatistics"] ?? "View tracking statistics";
   String get profile => _localizedValues[locale.languageCode]?["profile"] ?? "Profile";
   String get viewProfile => _localizedValues[locale.languageCode]?["viewProfile"] ?? "View your profile";
 
   // Time Periods
-  String get allTime => _localizedValues[locale.languageCode]?["allTime"] ?? "All Time";
-  String get last30Days => _localizedValues[locale.languageCode]?["last30Days"] ?? "Last 30 Days";
-  String get last7Days => _localizedValues[locale.languageCode]?["last7Days"] ?? "Last 7 Days";
+  String get allTime => _localizedValues[locale.languageCode]?["allTime"] ?? "All time";
+  String get last30Days => _localizedValues[locale.languageCode]?["last30Days"] ?? "Last 30 days";
+  String get last7Days => _localizedValues[locale.languageCode]?["last7Days"] ?? "Last 7 days";
   String get timePeriod => _localizedValues[locale.languageCode]?["timePeriod"] ?? "Time period";
   String get days => _localizedValues[locale.languageCode]?["days"] ?? "Days";
   String get windowDays => _localizedValues[locale.languageCode]?["windowDays"] ?? "Window days";
@@ -129,9 +129,9 @@ class AppLocalizations {
   String get sevenDays => _localizedValues[locale.languageCode]?["sevenDays"] ?? "7 days";
   String get fourteenDays => _localizedValues[locale.languageCode]?["fourteenDays"] ?? "14 days";
   String get thirtyDays => _localizedValues[locale.languageCode]?["thirtyDays"] ?? "30 days";
-  String get listView => _localizedValues[locale.languageCode]?["listView"] ?? "List View";
-  String get fullScreenView => _localizedValues[locale.languageCode]?["fullScreenView"] ?? "Full Screen View";
-  String get feedViewType => _localizedValues[locale.languageCode]?["feedViewType"] ?? "Feed View";
+  String get listView => _localizedValues[locale.languageCode]?["listView"] ?? "List view";
+  String get fullScreenView => _localizedValues[locale.languageCode]?["fullScreenView"] ?? "Full screen view";
+  String get feedViewType => _localizedValues[locale.languageCode]?["feedViewType"] ?? "Feed view";
   String get listViewDescription => _localizedValues[locale.languageCode]?["listViewDescription"] ?? "Scroll through recipe cards";
   String get fullScreenViewDescription => _localizedValues[locale.languageCode]?["fullScreenViewDescription"] ?? "Immersive full-screen mode";
 
@@ -148,7 +148,7 @@ class AppLocalizations {
   String get noResultsFound => _localizedValues[locale.languageCode]?["noResultsFound"] ?? "No results found";
   String get noRecentSearches => _localizedValues[locale.languageCode]?["noRecentSearches"] ?? "No recent searches";
   String get searchHistoryWillAppear => _localizedValues[locale.languageCode]?["searchHistoryWillAppear"] ?? "Your search history will appear here";
-  String get recentSearches => _localizedValues[locale.languageCode]?["recentSearches"] ?? "Recent Searches";
+  String get recentSearches => _localizedValues[locale.languageCode]?["recentSearches"] ?? "Recent searches";
   String get users => _localizedValues[locale.languageCode]?["users"] ?? "Users";
   String get recipes => _localizedValues[locale.languageCode]?["recipes"] ?? "Recipes";
   String get seeAll => _localizedValues[locale.languageCode]?["seeAll"] ?? "See all";
@@ -194,13 +194,13 @@ class AppLocalizations {
   String get recipeTitleRequired => _localizedValues[locale.languageCode]?["recipeTitleRequired"] ?? "Recipe title is required";
 
   // Profile
-  String get addAvatar => _localizedValues[locale.languageCode]?["addAvatar"] ?? "Add Avatar";
-  String get updateAvatar => _localizedValues[locale.languageCode]?["updateAvatar"] ?? "Update Avatar";
-  String get deleteAvatar => _localizedValues[locale.languageCode]?["deleteAvatar"] ?? "Delete Avatar";
+  String get addAvatar => _localizedValues[locale.languageCode]?["addAvatar"] ?? "Add avatar";
+  String get updateAvatar => _localizedValues[locale.languageCode]?["updateAvatar"] ?? "Update avatar";
+  String get deleteAvatar => _localizedValues[locale.languageCode]?["deleteAvatar"] ?? "Delete avatar";
   String get areYouSureDeleteAvatar => _localizedValues[locale.languageCode]?["areYouSureDeleteAvatar"] ?? "Are you sure you want to remove your avatar?";
   String get followers => _localizedValues[locale.languageCode]?["followers"] ?? "Followers";
   String get followingTitle => _localizedValues[locale.languageCode]?["followingTitle"] ?? "Following";
-  String get totalLikes => _localizedValues[locale.languageCode]?["totalLikes"] ?? "Total Likes";
+  String get totalLikes => _localizedValues[locale.languageCode]?["totalLikes"] ?? "Total likes";
   String get private => _localizedValues[locale.languageCode]?["private"] ?? "Private";
   String get thisUsersFollowersListIsPrivate => _localizedValues[locale.languageCode]?["thisUsersFollowersListIsPrivate"] ?? "This user's followers list is private";
   String get noFollowers => _localizedValues[locale.languageCode]?["noFollowers"] ?? "No followers";
@@ -209,8 +209,8 @@ class AppLocalizations {
   String get notFollowingAnyone => _localizedValues[locale.languageCode]?["notFollowingAnyone"] ?? "Not following anyone";
   String get thisUserIsntFollowingAnyoneYet => _localizedValues[locale.languageCode]?["thisUserIsntFollowingAnyoneYet"] ?? "This user isn't following anyone yet";
   String get privacy => _localizedValues[locale.languageCode]?["privacy"] ?? "Privacy";
-  String get privateFollowers => _localizedValues[locale.languageCode]?["privateFollowers"] ?? "Private Followers";
-  String get privateFollowing => _localizedValues[locale.languageCode]?["privateFollowing"] ?? "Private Following";
+  String get privateFollowers => _localizedValues[locale.languageCode]?["privateFollowers"] ?? "Private followers";
+  String get privateFollowing => _localizedValues[locale.languageCode]?["privateFollowing"] ?? "Private following";
   String get hideYourFollowersListFromOthers => _localizedValues[locale.languageCode]?["hideYourFollowersListFromOthers"] ?? "Hide your followers list from others";
   String get hideYourFollowingListFromOthers => _localizedValues[locale.languageCode]?["hideYourFollowingListFromOthers"] ?? "Hide your following list from others";
 
@@ -232,9 +232,9 @@ class AppLocalizations {
   String get cuisineMediterranean => _localizedValues[locale.languageCode]?["cuisineMediterranean"] ?? "Mediterranean";
   String get cuisineAmerican => _localizedValues[locale.languageCode]?["cuisineAmerican"] ?? "American";
   String get cuisineKorean => _localizedValues[locale.languageCode]?["cuisineKorean"] ?? "Korean";
-  String get minTimeMinutes => _localizedValues[locale.languageCode]?["minTimeMinutes"] ?? "Min Time (minutes)";
-  String get maxTimeMinutes => _localizedValues[locale.languageCode]?["maxTimeMinutes"] ?? "Max Time (minutes)";
-  String get prepTime => _localizedValues[locale.languageCode]?["prepTime"] ?? "Prep Time";
+  String get minTimeMinutes => _localizedValues[locale.languageCode]?["minTimeMinutes"] ?? "Min time (minutes)";
+  String get maxTimeMinutes => _localizedValues[locale.languageCode]?["maxTimeMinutes"] ?? "Max time (minutes)";
+  String get prepTime => _localizedValues[locale.languageCode]?["prepTime"] ?? "Prep time";
   String get difficulty => _localizedValues[locale.languageCode]?["difficulty"] ?? "Difficulty";
   String get easy => _localizedValues[locale.languageCode]?["easy"] ?? "Easy";
   String get medium => _localizedValues[locale.languageCode]?["medium"] ?? "Medium";
@@ -244,7 +244,7 @@ class AppLocalizations {
   String get ingredients => _localizedValues[locale.languageCode]?["ingredients"] ?? "Ingredients";
   String get ingredientUnit => _localizedValues[locale.languageCode]?["ingredientUnit"] ?? "items";
   String get items => _localizedValues[locale.languageCode]?["items"] ?? "items";
-  String get cookingTimeMinutes => _localizedValues[locale.languageCode]?["cookingTimeMinutes"] ?? "Cooking Time (minutes)";
+  String get cookingTimeMinutes => _localizedValues[locale.languageCode]?["cookingTimeMinutes"] ?? "Cooking time (minutes)";
   String get minuteAbbreviation => _localizedValues[locale.languageCode]?["minuteAbbreviation"] ?? "min";
   String get servingSize => _localizedValues[locale.languageCode]?["servingSize"] ?? "Servings";
   String get perServing => _localizedValues[locale.languageCode]?["perServing"] ?? "per serving";
@@ -259,16 +259,16 @@ class AppLocalizations {
   String nothingMatches(String query) => (_localizedValues[locale.languageCode]?["nothingMatches"] ?? 'Nothing matches "{query}"').replaceAll("{query}", query);
   String get sortMostLiked => _localizedValues[locale.languageCode]?["sortMostLiked"] ?? "Most liked";
   String get sortAZ => _localizedValues[locale.languageCode]?["sortAZ"] ?? "A–Z";
-  String get createCollection => _localizedValues[locale.languageCode]?["createCollection"] ?? "Create Collection";
+  String get createCollection => _localizedValues[locale.languageCode]?["createCollection"] ?? "Create collection";
   String get collectionName => _localizedValues[locale.languageCode]?["collectionName"] ?? "Collection name";
   String get enterCollectionName => _localizedValues[locale.languageCode]?["enterCollectionName"] ?? "Enter collection name";
-  String get renameCollection => _localizedValues[locale.languageCode]?["renameCollection"] ?? "Rename Collection";
-  String get deleteCollection => _localizedValues[locale.languageCode]?["deleteCollection"] ?? "Delete Collection";
+  String get renameCollection => _localizedValues[locale.languageCode]?["renameCollection"] ?? "Rename collection";
+  String get deleteCollection => _localizedValues[locale.languageCode]?["deleteCollection"] ?? "Delete collection";
   String get deleteCollectionConfirm => _localizedValues[locale.languageCode]?["deleteCollectionConfirm"] ?? "Are you sure you want to delete this collection? Recipes will become regular bookmarks.";
   String get collectionCreated => _localizedValues[locale.languageCode]?["collectionCreated"] ?? "Collection created";
   String get collectionRenamed => _localizedValues[locale.languageCode]?["collectionRenamed"] ?? "Collection renamed";
   String get collectionDeleted => _localizedValues[locale.languageCode]?["collectionDeleted"] ?? "Collection deleted";
-  String get addToCollection => _localizedValues[locale.languageCode]?["addToCollection"] ?? "Add to Collection";
+  String get addToCollection => _localizedValues[locale.languageCode]?["addToCollection"] ?? "Add to collection";
   String get recipeAddedToCollection => _localizedValues[locale.languageCode]?["recipeAddedToCollection"] ?? "Added to collection";
   String get recipeRemovedFromCollection => _localizedValues[locale.languageCode]?["recipeRemovedFromCollection"] ?? "Removed from collection";
   String get noCollections => _localizedValues[locale.languageCode]?["noCollections"] ?? "No collections yet";
@@ -283,26 +283,26 @@ class AppLocalizations {
       : (_localizedValues[locale.languageCode]?["nServingsPlural"]?.replaceAll("{count}", count.toString()) ?? "$count servings");
   String get createNew => _localizedValues[locale.languageCode]?["createNew"] ?? "Create new";
   String get create => _localizedValues[locale.languageCode]?["create"] ?? "Create";
-  String get removeFromCollection => _localizedValues[locale.languageCode]?["removeFromCollection"] ?? "Remove from Collection";
+  String get removeFromCollection => _localizedValues[locale.languageCode]?["removeFromCollection"] ?? "Remove from collection";
   String removeRecipeFromCollectionConfirm(String title) =>
       _localizedValues[locale.languageCode]?["removeRecipeFromCollectionConfirm"]?.replaceAll("{title}", title) ?? "Remove \"$title\" from this collection? This will fully unbookmark the recipe.";
-  String get removeBookmark => _localizedValues[locale.languageCode]?["removeBookmark"] ?? "Remove Bookmark";
+  String get removeBookmark => _localizedValues[locale.languageCode]?["removeBookmark"] ?? "Remove bookmark";
   String removeBookmarkConfirm(String title) =>
       _localizedValues[locale.languageCode]?["removeBookmarkConfirm"]?.replaceAll("{title}", title) ?? "Remove \"$title\" from saved recipes?";
   String get bookmarkRemoved => _localizedValues[locale.languageCode]?["bookmarkRemoved"] ?? "Removed from saved recipes";
   String get movedToCollection => _localizedValues[locale.languageCode]?["movedToCollection"] ?? "Moved to collection";
-  String get regularBookmarks => _localizedValues[locale.languageCode]?["regularBookmarks"] ?? "Regular Bookmarks";
+  String get regularBookmarks => _localizedValues[locale.languageCode]?["regularBookmarks"] ?? "Regular bookmarks";
   String get movedToBookmarks => _localizedValues[locale.languageCode]?["movedToBookmarks"] ?? "Moved to bookmarks";
   String get recipeAlreadyInCollection => _localizedValues[locale.languageCode]?["recipeAlreadyInCollection"] ?? "Recipe is already in a collection. It will be moved.";
 
   // Multi-select
   String nSelected(int count) => _localizedValues[locale.languageCode]?["nSelected"]?.replaceAll("{count}", count.toString()) ?? "$count selected";
-  String get moveToCollection => _localizedValues[locale.languageCode]?["moveToCollection"] ?? "Move to Collection";
-  String get removeBookmarks => _localizedValues[locale.languageCode]?["removeBookmarks"] ?? "Remove Bookmarks";
+  String get moveToCollection => _localizedValues[locale.languageCode]?["moveToCollection"] ?? "Move to collection";
+  String get removeBookmarks => _localizedValues[locale.languageCode]?["removeBookmarks"] ?? "Remove bookmarks";
   String removeSelectedBookmarksConfirm(int count) => _localizedValues[locale.languageCode]?["removeSelectedBookmarksConfirm"]?.replaceAll("{count}", count.toString()) ?? "Remove $count recipes from saved?";
   String bulkMoveSuccess(int count) => _localizedValues[locale.languageCode]?["bulkMoveSuccess"]?.replaceAll("{count}", count.toString()) ?? "Moved $count recipes";
   String bulkRemoveSuccess(int count) => _localizedValues[locale.languageCode]?["bulkRemoveSuccess"]?.replaceAll("{count}", count.toString()) ?? "Removed $count recipes";
-  String get selectAll => _localizedValues[locale.languageCode]?["selectAll"] ?? "Select All";
+  String get selectAll => _localizedValues[locale.languageCode]?["selectAll"] ?? "Select all";
 
   String get min => _localizedValues[locale.languageCode]?["min"] ?? "Min";
   String get max => _localizedValues[locale.languageCode]?["max"] ?? "Max";
@@ -316,7 +316,7 @@ class AppLocalizations {
   String get instruction => _localizedValues[locale.languageCode]?["instruction"] ?? "Instruction";
   String get images => _localizedValues[locale.languageCode]?["images"] ?? "Images";
   String get processingImage => _localizedValues[locale.languageCode]?["processingImage"] ?? "Processing image...";
-  String get cropImage => _localizedValues[locale.languageCode]?["cropImage"] ?? "Crop Image";
+  String get cropImage => _localizedValues[locale.languageCode]?["cropImage"] ?? "Crop image";
   String get moveAndResize => _localizedValues[locale.languageCode]?["moveAndResize"] ?? "Move and resize";
   String imageTooLarge(String sizeMB, String maxMB) =>
       (_localizedValues[locale.languageCode]?["imageTooLarge"] ?? "Image is too large ({sizeMB}MB). Maximum size is {maxMB}MB. Please choose a smaller image.")
@@ -326,42 +326,42 @@ class AppLocalizations {
       (_localizedValues[locale.languageCode]?["imageCompressionFailed"] ?? "Could not process image. Please choose an image smaller than {maxMB}MB.")
           .replaceAll("{maxMB}", maxMB);
   String get describeThisStep => _localizedValues[locale.languageCode]?["describeThisStep"] ?? "Describe this step";
-  String get createRecipeTitle => _localizedValues[locale.languageCode]?["createRecipeTitle"] ?? "Create Recipe";
-  String get editRecipe => _localizedValues[locale.languageCode]?["editRecipe"] ?? "Edit Recipe";
+  String get createRecipeTitle => _localizedValues[locale.languageCode]?["createRecipeTitle"] ?? "Create recipe";
+  String get editRecipe => _localizedValues[locale.languageCode]?["editRecipe"] ?? "Edit recipe";
 
   // Search
-  String get switchToUsers => _localizedValues[locale.languageCode]?["switchToUsers"] ?? "Switch to Users";
-  String get switchToRecipes => _localizedValues[locale.languageCode]?["switchToRecipes"] ?? "Switch to Recipes";
+  String get switchToUsers => _localizedValues[locale.languageCode]?["switchToUsers"] ?? "Switch to users";
+  String get switchToRecipes => _localizedValues[locale.languageCode]?["switchToRecipes"] ?? "Switch to recipes";
   String get filters => _localizedValues[locale.languageCode]?["filters"] ?? "Filters";
   String get searchRecipes => _localizedValues[locale.languageCode]?["searchRecipes"] ?? "Search recipes...";
   String get searchUsers => _localizedValues[locale.languageCode]?["searchUsers"] ?? "Search users...";
 
   // Pantry Search (Cook with What I Have)
-  String get cookWithWhatIHave => _localizedValues[locale.languageCode]?["cookWithWhatIHave"] ?? "Cook with What I Have";
+  String get cookWithWhatIHave => _localizedValues[locale.languageCode]?["cookWithWhatIHave"] ?? "Cook with what you have";
   String get findRecipesWithIngredients => _localizedValues[locale.languageCode]?["findRecipesWithIngredients"] ?? "Find recipes based on ingredients you have";
   String get addIngredientsToStart => _localizedValues[locale.languageCode]?["addIngredientsToStart"] ?? "Add ingredients to start";
   String get addIngredientsDescription => _localizedValues[locale.languageCode]?["addIngredientsDescription"] ?? "Add the ingredients you have and we'll find recipes you can make";
   String get tryDifferentIngredients => _localizedValues[locale.languageCode]?["tryDifferentIngredients"] ?? "Try adding different ingredients or lowering the match threshold";
   String get enterIngredient => _localizedValues[locale.languageCode]?["enterIngredient"] ?? "Enter an ingredient...";
   String get matchThreshold => _localizedValues[locale.languageCode]?["matchThreshold"] ?? "Match threshold:";
-  String get findRecipes => _localizedValues[locale.languageCode]?["findRecipes"] ?? "Find Recipes";
+  String get findRecipes => _localizedValues[locale.languageCode]?["findRecipes"] ?? "Find recipes";
   String get missing => _localizedValues[locale.languageCode]?["missing"] ?? "Missing";
 
   // Analytics
   String get statistics => _localizedValues[locale.languageCode]?["statistics"] ?? "Statistics";
   String get events => _localizedValues[locale.languageCode]?["events"] ?? "Events";
-  String get overallStatistics => _localizedValues[locale.languageCode]?["overallStatistics"] ?? "Overall Statistics";
-  String get eventsByType => _localizedValues[locale.languageCode]?["eventsByType"] ?? "Events by Type";
-  String get topRecipesLast30Days => _localizedValues[locale.languageCode]?["topRecipesLast30Days"] ?? "Top Recipes (Last 30 Days)";
-  String get dailyEventsLast30Days => _localizedValues[locale.languageCode]?["dailyEventsLast30Days"] ?? "Daily Events (Last 30 Days)";
-  String get totalEvents => _localizedValues[locale.languageCode]?["totalEvents"] ?? "Total Events";
-  String get uniqueUsers => _localizedValues[locale.languageCode]?["uniqueUsers"] ?? "Unique Users";
-  String get uniqueRecipes => _localizedValues[locale.languageCode]?["uniqueRecipes"] ?? "Unique Recipes";
-  String get last24Hours => _localizedValues[locale.languageCode]?["last24Hours"] ?? "Last 24 Hours";
-  String get last7DaysStat => _localizedValues[locale.languageCode]?["last7DaysStat"] ?? "Last 7 Days";
-  String get last30DaysStat => _localizedValues[locale.languageCode]?["last30DaysStat"] ?? "Last 30 Days";
+  String get overallStatistics => _localizedValues[locale.languageCode]?["overallStatistics"] ?? "Overall statistics";
+  String get eventsByType => _localizedValues[locale.languageCode]?["eventsByType"] ?? "Events by type";
+  String get topRecipesLast30Days => _localizedValues[locale.languageCode]?["topRecipesLast30Days"] ?? "Top recipes (last 30 days)";
+  String get dailyEventsLast30Days => _localizedValues[locale.languageCode]?["dailyEventsLast30Days"] ?? "Daily events (last 30 days)";
+  String get totalEvents => _localizedValues[locale.languageCode]?["totalEvents"] ?? "Total events";
+  String get uniqueUsers => _localizedValues[locale.languageCode]?["uniqueUsers"] ?? "Unique users";
+  String get uniqueRecipes => _localizedValues[locale.languageCode]?["uniqueRecipes"] ?? "Unique recipes";
+  String get last24Hours => _localizedValues[locale.languageCode]?["last24Hours"] ?? "Last 24 hours";
+  String get last7DaysStat => _localizedValues[locale.languageCode]?["last7DaysStat"] ?? "Last 7 days";
+  String get last30DaysStat => _localizedValues[locale.languageCode]?["last30DaysStat"] ?? "Last 30 days";
   String get total => _localizedValues[locale.languageCode]?["total"] ?? "Total";
-  String get eventTimeline => _localizedValues[locale.languageCode]?["eventTimeline"] ?? "Event Timeline";
+  String get eventTimeline => _localizedValues[locale.languageCode]?["eventTimeline"] ?? "Event timeline";
   String get views => _localizedValues[locale.languageCode]?["views"] ?? "Views";
   String get likes => _localizedValues[locale.languageCode]?["likes"] ?? "Likes";
   String get bookmarks => _localizedValues[locale.languageCode]?["bookmarks"] ?? "Bookmarks";
@@ -373,7 +373,7 @@ class AppLocalizations {
   String get eventsText => _localizedValues[locale.languageCode]?["eventsText"] ?? "events";
 
   // Recipe Detail
-  String get deleteRecipe => _localizedValues[locale.languageCode]?["deleteRecipe"] ?? "Delete Recipe";
+  String get deleteRecipe => _localizedValues[locale.languageCode]?["deleteRecipe"] ?? "Delete recipe";
   String get areYouSureDeleteRecipe => _localizedValues[locale.languageCode]?["areYouSureDeleteRecipe"] ?? "Are you sure you want to delete";
   String get thisActionCannotBeUndone => _localizedValues[locale.languageCode]?["thisActionCannotBeUndone"] ?? "This action cannot be undone.";
   String get recipeDeletedSuccessfully => _localizedValues[locale.languageCode]?["recipeDeletedSuccessfully"] ?? "Recipe deleted successfully";
@@ -394,10 +394,10 @@ class AppLocalizations {
   String get coverPhotoRemoved => _localizedValues[locale.languageCode]?["coverPhotoRemoved"] ?? "Cover photo removed";
   String get noRecipesForCover => _localizedValues[locale.languageCode]?["noRecipesForCover"] ?? "Upload a recipe with a photo first";
   String get tapToUpload => _localizedValues[locale.languageCode]?["tapToUpload"] ?? "Tap to upload";
-  String get basicInfo => _localizedValues[locale.languageCode]?["basicInfo"] ?? "Basic Info";
-  String get cookingDetails => _localizedValues[locale.languageCode]?["cookingDetails"] ?? "Cooking Details";
-  String get saveChanges => _localizedValues[locale.languageCode]?["saveChanges"] ?? "Save Changes";
-  String get publishRecipe => _localizedValues[locale.languageCode]?["publishRecipe"] ?? "Publish Recipe";
+  String get basicInfo => _localizedValues[locale.languageCode]?["basicInfo"] ?? "Basic info";
+  String get cookingDetails => _localizedValues[locale.languageCode]?["cookingDetails"] ?? "Cooking details";
+  String get saveChanges => _localizedValues[locale.languageCode]?["saveChanges"] ?? "Save changes";
+  String get publishRecipe => _localizedValues[locale.languageCode]?["publishRecipe"] ?? "Publish recipe";
 
   // Language
   String get english => _localizedValues[locale.languageCode]?["english"] ?? "English";
@@ -408,14 +408,14 @@ class AppLocalizations {
   // Settings
   String get settings => _localizedValues[locale.languageCode]?["settings"] ?? "Settings";
   String get appPreferences => _localizedValues[locale.languageCode]?["appPreferences"] ?? "App preferences";
-  String get feedPreferences => _localizedValues[locale.languageCode]?["feedPreferences"] ?? "Feed Preferences";
-  String get quickAccess => _localizedValues[locale.languageCode]?["quickAccess"] ?? "Quick Access";
+  String get feedPreferences => _localizedValues[locale.languageCode]?["feedPreferences"] ?? "Feed preferences";
+  String get quickAccess => _localizedValues[locale.languageCode]?["quickAccess"] ?? "Quick access";
   String get library => _localizedValues[locale.languageCode]?["library"] ?? "Library";
   String get signOut => _localizedValues[locale.languageCode]?["signOut"] ?? "Sign out";
   String get signOutConfirmTitle => _localizedValues[locale.languageCode]?["signOutConfirmTitle"] ?? "Sign out?";
   String get signOutConfirmMessage => _localizedValues[locale.languageCode]?["signOutConfirmMessage"] ?? "Are you sure you want to sign out?";
   String get appearance => _localizedValues[locale.languageCode]?["appearance"] ?? "Appearance";
-  String get themeMode => _localizedValues[locale.languageCode]?["themeMode"] ?? "Theme Mode";
+  String get themeMode => _localizedValues[locale.languageCode]?["themeMode"] ?? "Theme mode";
   String get system => _localizedValues[locale.languageCode]?["system"] ?? "System";
   String get light => _localizedValues[locale.languageCode]?["light"] ?? "Light";
   String get dark => _localizedValues[locale.languageCode]?["dark"] ?? "Dark";
@@ -427,11 +427,11 @@ class AppLocalizations {
   String get darkTheme => _localizedValues[locale.languageCode]?["darkTheme"] ?? "Dark theme";
   String get englishLanguage => _localizedValues[locale.languageCode]?["englishLanguage"] ?? "English";
   String get georgianLanguage => _localizedValues[locale.languageCode]?["georgianLanguage"] ?? "ქართული";
-  String get helpAndSupport => _localizedValues[locale.languageCode]?["helpAndSupport"] ?? "Help & Support";
+  String get helpAndSupport => _localizedValues[locale.languageCode]?["helpAndSupport"] ?? "Help & support";
   String get termsAndPrivacy => _localizedValues[locale.languageCode]?["termsAndPrivacy"] ?? "Terms & Privacy";
 
   // Profile Edit
-  String get editProfile => _localizedValues[locale.languageCode]?["editProfile"] ?? "Edit Profile";
+  String get editProfile => _localizedValues[locale.languageCode]?["editProfile"] ?? "Edit profile";
   String get profileUpdateInfo => _localizedValues[locale.languageCode]?["profileUpdateInfo"] ?? "Update your profile information. Changes will be visible to other users.";
   String get enterDisplayName => _localizedValues[locale.languageCode]?["enterDisplayName"] ?? "Enter display name";
   String get displayNameTooLong => _localizedValues[locale.languageCode]?["displayNameTooLong"] ?? "Display name must be at most 100 characters";
@@ -444,9 +444,9 @@ class AppLocalizations {
   String get discard => _localizedValues[locale.languageCode]?["discard"] ?? "Discard";
 
   // Help & Support
-  String get helpWelcomeTitle => _localizedValues[locale.languageCode]?["helpWelcomeTitle"] ?? "Welcome to Help & Support";
+  String get helpWelcomeTitle => _localizedValues[locale.languageCode]?["helpWelcomeTitle"] ?? "Welcome to Help & support";
   String get helpWelcomeMessage => _localizedValues[locale.languageCode]?["helpWelcomeMessage"] ?? "I'm a solo developer working on Yummy. While I don't have a dedicated support team, I'm here to help! Please check the FAQs below first, and if you still need assistance, feel free to reach out.";
-  String get faq => _localizedValues[locale.languageCode]?["faq"] ?? "Frequently Asked Questions";
+  String get faq => _localizedValues[locale.languageCode]?["faq"] ?? "Frequently asked questions";
   String get faqHowToCreateRecipe => _localizedValues[locale.languageCode]?["faqHowToCreateRecipe"] ?? "How do I create a recipe?";
   String get faqHowToCreateRecipeAnswer => _localizedValues[locale.languageCode]?["faqHowToCreateRecipeAnswer"] ?? "Tap the '+' button in the navigation bar. Fill in the recipe details including title, description, ingredients, steps, and images, then save.";
   String get faqHowToSaveRecipe => _localizedValues[locale.languageCode]?["faqHowToSaveRecipe"] ?? "How do I save a recipe?";
@@ -459,7 +459,7 @@ class AppLocalizations {
   String get faqAccountIssuesAnswer => _localizedValues[locale.languageCode]?["faqAccountIssuesAnswer"] ?? "Try logging out and logging back in. If you've forgotten your password, use the password reset option on the login screen. If issues persist, contact us using the information below.";
   String get faqAppNotWorking => _localizedValues[locale.languageCode]?["faqAppNotWorking"] ?? "The app isn't working properly. What can I do?";
   String get faqAppNotWorkingAnswer => _localizedValues[locale.languageCode]?["faqAppNotWorkingAnswer"] ?? "First, try closing and reopening the app. If that doesn't help, try restarting your device. Make sure you have a stable internet connection. If the problem continues, please report it using the bug reporting section below.";
-  String get reportIssues => _localizedValues[locale.languageCode]?["reportIssues"] ?? "Report Issues & Bugs";
+  String get reportIssues => _localizedValues[locale.languageCode]?["reportIssues"] ?? "Report issues & bugs";
   String get reportIssuesInstructions => _localizedValues[locale.languageCode]?["reportIssuesInstructions"] ?? "When reporting a bug or issue, please include:";
   String get reportIssuesAppVersion => _localizedValues[locale.languageCode]?["reportIssuesAppVersion"] ?? "App version (shown below)";
   String get reportIssuesDeviceInfo => _localizedValues[locale.languageCode]?["reportIssuesDeviceInfo"] ?? "Your device type and OS version";
@@ -467,12 +467,12 @@ class AppLocalizations {
   String get reportIssuesScreenshots => _localizedValues[locale.languageCode]?["reportIssuesScreenshots"] ?? "Screenshots if possible";
   String get reportIssuesExpectedBehavior => _localizedValues[locale.languageCode]?["reportIssuesExpectedBehavior"] ?? "What you expected to happen";
   String get reportIssuesNote => _localizedValues[locale.languageCode]?["reportIssuesNote"] ?? "Note: As a solo developer, I may not be able to respond immediately, but I review all reports and work on fixes in order of priority.";
-  String get contactUs => _localizedValues[locale.languageCode]?["contactUs"] ?? "Contact Us";
-  String get contactEmail => _localizedValues[locale.languageCode]?["contactEmail"] ?? "Email Support";
-  String get copyEmailAddress => _localizedValues[locale.languageCode]?["copyEmailAddress"] ?? "Copy Email Address";
+  String get contactUs => _localizedValues[locale.languageCode]?["contactUs"] ?? "Contact us";
+  String get contactEmail => _localizedValues[locale.languageCode]?["contactEmail"] ?? "Email support";
+  String get copyEmailAddress => _localizedValues[locale.languageCode]?["copyEmailAddress"] ?? "Copy email address";
   String get copyEmailAddressSubtitle => _localizedValues[locale.languageCode]?["copyEmailAddressSubtitle"] ?? "Copy the support email to your clipboard";
   String get emailCopiedToClipboard => _localizedValues[locale.languageCode]?["emailCopiedToClipboard"] ?? "Email address copied to clipboard";
-  String get appInformation => _localizedValues[locale.languageCode]?["appInformation"] ?? "App Information";
+  String get appInformation => _localizedValues[locale.languageCode]?["appInformation"] ?? "App information";
   String get appDescription => _localizedValues[locale.languageCode]?["appDescription"] ?? "Your personal recipe collection and sharing platform";
   String get versionCopiedToClipboard => _localizedValues[locale.languageCode]?["versionCopiedToClipboard"] ?? "Version copied to clipboard";
   String get termsOfService => _localizedValues[locale.languageCode]?["termsOfService"] ?? "Terms of Service";
@@ -481,15 +481,15 @@ class AppLocalizations {
   // Terms of Service sections
   String get termsAcceptanceTitle => _localizedValues[locale.languageCode]?["termsAcceptanceTitle"] ?? "1. Acceptance of Terms";
   String get termsAcceptanceContent => _localizedValues[locale.languageCode]?["termsAcceptanceContent"] ?? "By accessing and using Yummy, you accept and agree to be bound by the terms and provision of this agreement.";
-  String get termsLicenseTitle => _localizedValues[locale.languageCode]?["termsLicenseTitle"] ?? "2. Use License";
+  String get termsLicenseTitle => _localizedValues[locale.languageCode]?["termsLicenseTitle"] ?? "2. Use license";
   String get termsLicenseContent => _localizedValues[locale.languageCode]?["termsLicenseContent"] ?? "Permission is granted to temporarily use Yummy for personal, non-commercial purposes. This license does not include:\n\n• Reselling or sublicensing the service\n• Using the service for any commercial purpose\n• Removing any copyright or proprietary notations";
-  String get termsAccountsTitle => _localizedValues[locale.languageCode]?["termsAccountsTitle"] ?? "3. User Accounts";
+  String get termsAccountsTitle => _localizedValues[locale.languageCode]?["termsAccountsTitle"] ?? "3. User accounts";
   String get termsAccountsContent => _localizedValues[locale.languageCode]?["termsAccountsContent"] ?? "You are responsible for maintaining the confidentiality of your account credentials. You agree to:\n\n• Provide accurate and complete information\n• Keep your password secure\n• Notify us immediately of any unauthorized use";
-  String get termsContentTitle => _localizedValues[locale.languageCode]?["termsContentTitle"] ?? "4. User Content";
+  String get termsContentTitle => _localizedValues[locale.languageCode]?["termsContentTitle"] ?? "4. User content";
   String get termsContentContent => _localizedValues[locale.languageCode]?["termsContentContent"] ?? "You retain ownership of content you post on Yummy. By posting content, you grant us a license to use, modify, and display your content on the platform.";
-  String get termsProhibitedTitle => _localizedValues[locale.languageCode]?["termsProhibitedTitle"] ?? "5. Prohibited Uses";
+  String get termsProhibitedTitle => _localizedValues[locale.languageCode]?["termsProhibitedTitle"] ?? "5. Prohibited uses";
   String get termsProhibitedContent => _localizedValues[locale.languageCode]?["termsProhibitedContent"] ?? "You may not use Yummy to:\n\n• Violate any laws or regulations\n• Infringe on intellectual property rights\n• Post harmful, offensive, or illegal content\n• Spam or harass other users";
-  String get termsObjectionableTitle => _localizedValues[locale.languageCode]?["termsObjectionableTitle"] ?? "6. Objectionable Content & Abusive Users";
+  String get termsObjectionableTitle => _localizedValues[locale.languageCode]?["termsObjectionableTitle"] ?? "6. Objectionable content & abusive users";
   String get termsObjectionableContent => _localizedValues[locale.languageCode]?["termsObjectionableContent"] ?? "Yummy has a zero-tolerance policy for objectionable content and abusive behavior.\n\nObjectionable content includes but is not limited to:\n• Content that is offensive, hateful, or discriminatory\n• Harassment, bullying, or threats directed at any user\n• Sexually explicit or violent material\n• Content that exploits or endangers minors\n• Misinformation or content designed to deceive\n\nAbusive behavior includes:\n• Harassing, threatening, or intimidating other users\n• Repeated unwanted contact after being asked to stop\n• Impersonating other users or public figures\n• Coordinated attacks on individuals or groups\n\nUsers who post objectionable content or engage in abusive behavior will have their content removed and their account suspended or permanently banned. We act on all credible reports promptly.";
   String get termsTerminationTitle => _localizedValues[locale.languageCode]?["termsTerminationTitle"] ?? "7. Termination";
   String get termsTerminationContent => _localizedValues[locale.languageCode]?["termsTerminationContent"] ?? "We reserve the right to terminate or suspend your account at any time for violations of these terms.";
@@ -497,39 +497,39 @@ class AppLocalizations {
   String get termsChangesContent => _localizedValues[locale.languageCode]?["termsChangesContent"] ?? "We reserve the right to modify these terms at any time. Continued use of the service after changes constitutes acceptance of the new terms.";
   
   // Privacy Policy sections
-  String get privacyCollectTitle => _localizedValues[locale.languageCode]?["privacyCollectTitle"] ?? "1. Information We Collect";
+  String get privacyCollectTitle => _localizedValues[locale.languageCode]?["privacyCollectTitle"] ?? "1. Information we collect";
   String get privacyCollectContent => _localizedValues[locale.languageCode]?["privacyCollectContent"] ?? "We collect information that you provide directly to us, including:\n\n• Account information (username, email, display name)\n• Content you create (recipes, comments, images)\n• Usage data and analytics\n• Device information and identifiers";
-  String get privacyUseTitle => _localizedValues[locale.languageCode]?["privacyUseTitle"] ?? "2. How We Use Your Information";
+  String get privacyUseTitle => _localizedValues[locale.languageCode]?["privacyUseTitle"] ?? "2. How we use your information";
   String get privacyUseContent => _localizedValues[locale.languageCode]?["privacyUseContent"] ?? "We use the information we collect to:\n\n• Provide and improve our services\n• Personalize your experience\n• Communicate with you about your account\n• Analyze usage patterns and trends\n• Ensure security and prevent fraud";
-  String get privacySharingTitle => _localizedValues[locale.languageCode]?["privacySharingTitle"] ?? "3. Information Sharing";
+  String get privacySharingTitle => _localizedValues[locale.languageCode]?["privacySharingTitle"] ?? "3. Information sharing";
   String get privacySharingContent => _localizedValues[locale.languageCode]?["privacySharingContent"] ?? "We do not sell your personal information. We may share your information only:\n\n• With your consent\n• To comply with legal obligations\n• To protect our rights and safety\n• With service providers who assist us (under strict confidentiality agreements)";
-  String get privacySecurityTitle => _localizedValues[locale.languageCode]?["privacySecurityTitle"] ?? "4. Data Security";
+  String get privacySecurityTitle => _localizedValues[locale.languageCode]?["privacySecurityTitle"] ?? "4. Data security";
   String get privacySecurityContent => _localizedValues[locale.languageCode]?["privacySecurityContent"] ?? "We implement appropriate technical and organizational measures to protect your personal information. However, no method of transmission over the internet is 100% secure.";
-  String get privacyRightsTitle => _localizedValues[locale.languageCode]?["privacyRightsTitle"] ?? "5. Your Rights";
+  String get privacyRightsTitle => _localizedValues[locale.languageCode]?["privacyRightsTitle"] ?? "5. Your rights";
   String get privacyRightsContent => _localizedValues[locale.languageCode]?["privacyRightsContent"] ?? "You have the right to:\n\n• Access your personal information\n• Correct inaccurate information\n• Delete your account and data\n• Opt-out of certain data processing\n• Export your data";
-  String get privacyCookiesTitle => _localizedValues[locale.languageCode]?["privacyCookiesTitle"] ?? "6. Cookies and Tracking";
+  String get privacyCookiesTitle => _localizedValues[locale.languageCode]?["privacyCookiesTitle"] ?? "6. Cookies and tracking";
   String get privacyCookiesContent => _localizedValues[locale.languageCode]?["privacyCookiesContent"] ?? "We use cookies and similar technologies to enhance your experience, analyze usage, and assist with marketing efforts. You can control cookies through your browser settings.";
   String get privacyChildrenTitle => _localizedValues[locale.languageCode]?["privacyChildrenTitle"] ?? "7. Children's Privacy";
   String get privacyChildrenContent => _localizedValues[locale.languageCode]?["privacyChildrenContent"] ?? "Yummy is not intended for users under the age of 13. We do not knowingly collect personal information from children under 13.";
   String get privacyChangesTitle => _localizedValues[locale.languageCode]?["privacyChangesTitle"] ?? "8. Changes to Privacy Policy";
   String get privacyChangesContent => _localizedValues[locale.languageCode]?["privacyChangesContent"] ?? "We may update this privacy policy from time to time. We will notify you of any material changes by posting the new policy on this page.";
-  String get privacyContactTitle => _localizedValues[locale.languageCode]?["privacyContactTitle"] ?? "9. Contact Us";
+  String get privacyContactTitle => _localizedValues[locale.languageCode]?["privacyContactTitle"] ?? "9. Contact us";
   String get privacyContactContent => _localizedValues[locale.languageCode]?["privacyContactContent"] ?? "If you have questions about this privacy policy, please contact us through the app settings or support channels.";
   String get acceptTermsText => _localizedValues[locale.languageCode]?["acceptTermsText"] ?? "I accept the ";
   String get acceptTermsFull => _localizedValues[locale.languageCode]?["acceptTermsFull"] ?? "I have read and accept the Terms & Privacy Policy";
-  String get viewFullTerms => _localizedValues[locale.languageCode]?["viewFullTerms"] ?? "View Full Terms & Privacy Policy";
+  String get viewFullTerms => _localizedValues[locale.languageCode]?["viewFullTerms"] ?? "View full Terms & Privacy Policy";
   String get termsSummary => _localizedValues[locale.languageCode]?["termsSummary"] ?? "Key points: You are responsible for your account, you retain ownership of your content, and you agree not to use the service for prohibited purposes.";
   String get privacySummary => _localizedValues[locale.languageCode]?["privacySummary"] ?? "We collect information you provide, usage data, and device information. We use this to provide and improve our services, personalize your experience, and ensure security. We do not sell your personal information.";
   String get privacyRightsSummary => _localizedValues[locale.languageCode]?["privacyRightsSummary"] ?? "You have the right to access, correct, delete, and export your data. You can opt-out of certain data processing.";
   
   // Email Verification
-  String get verifyEmail => _localizedValues[locale.languageCode]?["verifyEmail"] ?? "Verify Email";
-  String get verifyEmailTitle => _localizedValues[locale.languageCode]?["verifyEmailTitle"] ?? "Verify Your Email";
+  String get verifyEmail => _localizedValues[locale.languageCode]?["verifyEmail"] ?? "Verify email";
+  String get verifyEmailTitle => _localizedValues[locale.languageCode]?["verifyEmailTitle"] ?? "Verify your email";
   String verifyEmailMessage(String email) => _localizedValues[locale.languageCode]?["verifyEmailMessage"]?.replaceAll("{email}", email) ?? "We've sent a verification code to $email. Please enter it below to verify your email address.";
-  String get verificationCode => _localizedValues[locale.languageCode]?["verificationCode"] ?? "Verification Code";
+  String get verificationCode => _localizedValues[locale.languageCode]?["verificationCode"] ?? "Verification code";
   String get enterVerificationCode => _localizedValues[locale.languageCode]?["enterVerificationCode"] ?? "Enter the code from your email";
   String get verify => _localizedValues[locale.languageCode]?["verify"] ?? "Verify";
-  String get resendVerificationCode => _localizedValues[locale.languageCode]?["resendVerificationCode"] ?? "Resend Code";
+  String get resendVerificationCode => _localizedValues[locale.languageCode]?["resendVerificationCode"] ?? "Resend code";
   String get verificationEmailSent => _localizedValues[locale.languageCode]?["verificationEmailSent"] ?? "Verification email sent!";
   String get pleaseEnterVerificationCode => _localizedValues[locale.languageCode]?["pleaseEnterVerificationCode"] ?? "Please enter the verification code";
   String get wrongEmailSignOut => _localizedValues[locale.languageCode]?["wrongEmailSignOut"] ?? "Wrong email? Sign out";
@@ -538,23 +538,23 @@ class AppLocalizations {
   String get yourEmail => _localizedValues[locale.languageCode]?["yourEmail"] ?? "your email";
   String verifyEmailSendPrompt(String email) => (_localizedValues[locale.languageCode]?["verifyEmailSendPrompt"] ?? "We'll send a 6-digit code to {email}.\nTap below when you're ready.").replaceAll("{email}", email);
   String get sendVerificationEmail => _localizedValues[locale.languageCode]?["sendVerificationEmail"] ?? "Send verification email";
-  String get checkYourEmail => _localizedValues[locale.languageCode]?["checkYourEmail"] ?? "Check Your Email";
+  String get checkYourEmail => _localizedValues[locale.languageCode]?["checkYourEmail"] ?? "Check your email";
   String verifyEmailCodeSent(String email) => (_localizedValues[locale.languageCode]?["verifyEmailCodeSent"] ?? "We sent a 6-digit code to {email}.\nEnter it below to verify your account.").replaceAll("{email}", email);
   String newVerificationCodeSent(String email) => (_localizedValues[locale.languageCode]?["newVerificationCodeSent"] ?? "New code sent to {email}").replaceAll("{email}", email);
 
   // Password Reset
-  String get resetPassword => _localizedValues[locale.languageCode]?["resetPassword"] ?? "Reset Password";
-  String get resetPasswordTitle => _localizedValues[locale.languageCode]?["resetPasswordTitle"] ?? "Reset Your Password";
+  String get resetPassword => _localizedValues[locale.languageCode]?["resetPassword"] ?? "Reset password";
+  String get resetPasswordTitle => _localizedValues[locale.languageCode]?["resetPasswordTitle"] ?? "Reset your password";
   String get resetPasswordMessage => _localizedValues[locale.languageCode]?["resetPasswordMessage"] ?? "Enter your email address and we'll send you a code to reset your password.";
   String resetCodeMessage(String email) => _localizedValues[locale.languageCode]?["resetCodeMessage"]?.replaceAll("{email}", email) ?? "We've sent a 6-digit code to $email. Enter it below along with your new password.";
-  String get resetCode => _localizedValues[locale.languageCode]?["resetCode"] ?? "Reset Code";
-  String get enterResetCode => _localizedValues[locale.languageCode]?["enterResetCode"] ?? "Enter Reset Code";
-  String get sendResetCode => _localizedValues[locale.languageCode]?["sendResetCode"] ?? "Send Reset Code";
-  String get resendCode => _localizedValues[locale.languageCode]?["resendCode"] ?? "Resend Code";
+  String get resetCode => _localizedValues[locale.languageCode]?["resetCode"] ?? "Reset code";
+  String get enterResetCode => _localizedValues[locale.languageCode]?["enterResetCode"] ?? "Enter reset code";
+  String get sendResetCode => _localizedValues[locale.languageCode]?["sendResetCode"] ?? "Send reset code";
+  String get resendCode => _localizedValues[locale.languageCode]?["resendCode"] ?? "Resend code";
   String get resetCodeSent => _localizedValues[locale.languageCode]?["resetCodeSent"] ?? "Reset code sent!";
-  String get newPassword => _localizedValues[locale.languageCode]?["newPassword"] ?? "New Password";
+  String get newPassword => _localizedValues[locale.languageCode]?["newPassword"] ?? "New password";
   String get enterNewPassword => _localizedValues[locale.languageCode]?["enterNewPassword"] ?? "Enter new password";
-  String get confirmPassword => _localizedValues[locale.languageCode]?["confirmPassword"] ?? "Confirm Password";
+  String get confirmPassword => _localizedValues[locale.languageCode]?["confirmPassword"] ?? "Confirm password";
   String get enterPasswordAgain => _localizedValues[locale.languageCode]?["enterPasswordAgain"] ?? "Enter password again";
   String get passwordsDoNotMatch => _localizedValues[locale.languageCode]?["passwordsDoNotMatch"] ?? "Passwords do not match";
   String get passwordTooShort => _localizedValues[locale.languageCode]?["passwordTooShort"] ?? "Password must be at least 8 characters";
@@ -569,7 +569,7 @@ class AppLocalizations {
   String get pleaseEnterPassword => _localizedValues[locale.languageCode]?["pleaseEnterPassword"] ?? "Please enter a password";
   String get pleaseEnterEmail => _localizedValues[locale.languageCode]?["pleaseEnterEmail"] ?? "Please enter your email address";
   String get invalidEmail => _localizedValues[locale.languageCode]?["invalidEmail"] ?? "Please enter a valid email address";
-  String get backToLogin => _localizedValues[locale.languageCode]?["backToLogin"] ?? "Back to Login";
+  String get backToLogin => _localizedValues[locale.languageCode]?["backToLogin"] ?? "Back to login";
   String get enterEmail => _localizedValues[locale.languageCode]?["enterEmail"] ?? "Enter your email";
 
   // Username Selection (Google OAuth)
@@ -589,10 +589,10 @@ class AppLocalizations {
   String get profileSetupInfo => _localizedValues[locale.languageCode]?["profileSetupInfo"] ?? "Your username is permanent and cannot be changed. Display name and bio can be updated anytime from your profile.";
 
   // Shopping List Sharing
-  String get manageSharing => _localizedValues[locale.languageCode]?["manageSharing"] ?? "Manage Sharing";
+  String get manageSharing => _localizedValues[locale.languageCode]?["manageSharing"] ?? "Manage sharing";
 
   // Shopping List
-  String get shoppingList => _localizedValues[locale.languageCode]?["shoppingList"] ?? "Shopping List";
+  String get shoppingList => _localizedValues[locale.languageCode]?["shoppingList"] ?? "Shopping list";
   String get syncing => _localizedValues[locale.languageCode]?["syncing"] ?? "Syncing…";
   String get updateAvailableTitle => _localizedValues[locale.languageCode]?["updateAvailableTitle"] ?? "Update available";
   String updateAvailableMessage(String version) => (_localizedValues[locale.languageCode]?["updateAvailableMessage"] ?? "Version {version} is available. Please update the app to continue.").replaceAll("{version}", version);
@@ -617,27 +617,27 @@ class AppLocalizations {
   String get removeRecipeItems => _localizedValues[locale.languageCode]?["removeRecipeItems"] ?? "Remove recipe items?";
   String get removeRecipeItemsMessage => _localizedValues[locale.languageCode]?["removeRecipeItemsMessage"] ?? "Remove all items from {recipe}?";
   String get remove => _localizedValues[locale.languageCode]?["remove"] ?? "Remove";
-  String get checkAll => _localizedValues[locale.languageCode]?["checkAll"] ?? "Check All";
-  String get uncheckAll => _localizedValues[locale.languageCode]?["uncheckAll"] ?? "Uncheck All";
-  String get removeRecipe => _localizedValues[locale.languageCode]?["removeRecipe"] ?? "Remove Recipe";
-  String get addToShoppingList => _localizedValues[locale.languageCode]?["addToShoppingList"] ?? "Add to List";
+  String get checkAll => _localizedValues[locale.languageCode]?["checkAll"] ?? "Check all";
+  String get uncheckAll => _localizedValues[locale.languageCode]?["uncheckAll"] ?? "Uncheck all";
+  String get removeRecipe => _localizedValues[locale.languageCode]?["removeRecipe"] ?? "Remove recipe";
+  String get addToShoppingList => _localizedValues[locale.languageCode]?["addToShoppingList"] ?? "Add to list";
   String get nItemsAddedToList => _localizedValues[locale.languageCode]?["nItemsAddedToList"] ?? "{n} items added to shopping list";
   String get view => _localizedValues[locale.languageCode]?["view"] ?? "View";
 
   // App Tour
   String get tourWelcomeTitle => _localizedValues[locale.languageCode]?["tourWelcomeTitle"] ?? "Welcome to Yummy! 👋";
   String get tourWelcomeDescription => _localizedValues[locale.languageCode]?["tourWelcomeDescription"] ?? "This is your home feed. Discover amazing recipes from the community and find your next meal inspiration!";
-  String get tourSearchTitle => _localizedValues[locale.languageCode]?["tourSearchTitle"] ?? "Search Recipes 🔍";
+  String get tourSearchTitle => _localizedValues[locale.languageCode]?["tourSearchTitle"] ?? "Search recipes 🔍";
   String get tourSearchDescription => _localizedValues[locale.languageCode]?["tourSearchDescription"] ?? "Find recipes by name, ingredients, or cuisine type.";
-  String get tourCreateTitle => _localizedValues[locale.languageCode]?["tourCreateTitle"] ?? "Share Your Recipes ✨";
+  String get tourCreateTitle => _localizedValues[locale.languageCode]?["tourCreateTitle"] ?? "Share your recipes ✨";
   String get tourCreateDescription => _localizedValues[locale.languageCode]?["tourCreateDescription"] ?? "Tap here to create and share your own recipes with the community. Add photos, ingredients, and steps!";
-  String get tourNotificationsTitle => _localizedValues[locale.languageCode]?["tourNotificationsTitle"] ?? "Stay Updated 🔔";
+  String get tourNotificationsTitle => _localizedValues[locale.languageCode]?["tourNotificationsTitle"] ?? "Stay updated 🔔";
   String get tourNotificationsDescription => _localizedValues[locale.languageCode]?["tourNotificationsDescription"] ?? "Get notified when someone likes your recipes, follows you, or comments on your posts!";
   String get tourMenuTitle => _localizedValues[locale.languageCode]?["tourMenuTitle"] ?? "Your profile";
   String get tourMenuDescription => _localizedValues[locale.languageCode]?["tourMenuDescription"] ?? "Your saved recipes, shopping list and settings are all on your profile.";
-  String get tourSortTitle => _localizedValues[locale.languageCode]?["tourSortTitle"] ?? "Sort Your Feed 🔽";
+  String get tourSortTitle => _localizedValues[locale.languageCode]?["tourSortTitle"] ?? "Sort your feed 🔽";
   String get tourSortDescription => _localizedValues[locale.languageCode]?["tourSortDescription"] ?? "Switch between Recent (newest first) and Top (most popular) posts. Choose what matters to you!";
-  String get tourViewToggleTitle => _localizedValues[locale.languageCode]?["tourViewToggleTitle"] ?? "Switch Views 👁️";
+  String get tourViewToggleTitle => _localizedValues[locale.languageCode]?["tourViewToggleTitle"] ?? "Switch views 👁️";
   String get tourViewToggleDescription => _localizedValues[locale.languageCode]?["tourViewToggleDescription"] ?? "Toggle between list view and full-screen immersive view for a different browsing experience!";
   String get tourTapToContinue => _localizedValues[locale.languageCode]?["tourTapToContinue"] ?? "Tap the highlighted area to continue";
   String get tourAllSet => _localizedValues[locale.languageCode]?["tourAllSet"] ?? "You're all set! Enjoy using Yummy! 🎉";
@@ -648,12 +648,12 @@ class AppLocalizations {
   String get emailGateButton => _localizedValues[locale.languageCode]?["emailGateButton"] ?? "Verify email";
 
   // Push notification permission prompt
-  String get pushPromptTitle => _localizedValues[locale.languageCode]?["pushPromptTitle"] ?? "New Georgian Recipes";
+  String get pushPromptTitle => _localizedValues[locale.languageCode]?["pushPromptTitle"] ?? "New Georgian recipes";
   String get pushPromptDescription => _localizedValues[locale.languageCode]?["pushPromptDescription"] ?? "Enable notifications and never miss new Georgian dishes.";
-  String get pushPromptAllow => _localizedValues[locale.languageCode]?["pushPromptAllow"] ?? "Enable Notifications";
+  String get pushPromptAllow => _localizedValues[locale.languageCode]?["pushPromptAllow"] ?? "Enable notifications";
 
   // ATT permission sheet
-  String get attPermissionTitle => _localizedValues[locale.languageCode]?["attPermissionTitle"] ?? "Personalized Experience";
+  String get attPermissionTitle => _localizedValues[locale.languageCode]?["attPermissionTitle"] ?? "Personalized experience";
   String get attPermissionSubtitle => _localizedValues[locale.languageCode]?["attPermissionSubtitle"] ?? "Yummy uses ads to keep the app free. Allowing tracking helps us show you ads that are actually relevant to you.";
   String get attPermissionBenefit1 => _localizedValues[locale.languageCode]?["attPermissionBenefit1"] ?? "Fewer irrelevant ads";
   String get attPermissionBenefit1Description => _localizedValues[locale.languageCode]?["attPermissionBenefit1Description"] ?? "See ads that match your interests instead of random ones";
@@ -694,8 +694,8 @@ class AppLocalizations {
 
   // Sharing
   String get share => _localizedValues[locale.languageCode]?["share"] ?? "Share";
-  String get shareRecipe => _localizedValues[locale.languageCode]?["shareRecipe"] ?? "Share Recipe";
-  String get shareShoppingList => _localizedValues[locale.languageCode]?["shareShoppingList"] ?? "Share Shopping List";
+  String get shareRecipe => _localizedValues[locale.languageCode]?["shareRecipe"] ?? "Share recipe";
+  String get shareShoppingList => _localizedValues[locale.languageCode]?["shareShoppingList"] ?? "Share shopping list";
   String get sharedWith => _localizedValues[locale.languageCode]?["sharedWith"] ?? "Shared with";
   String sharedWithNPeople(int count) => count == 1
       ? (_localizedValues[locale.languageCode]?["sharedWithNPeopleSingular"]?.replaceAll("{count}", count.toString()) ?? "Shared with $count person")
@@ -711,13 +711,13 @@ class AppLocalizations {
       ? (_localizedValues[locale.languageCode]?["shareWithNPeopleSingular"]?.replaceAll("{count}", count.toString()) ?? "Share with $count person")
       : (_localizedValues[locale.languageCode]?["shareWithNPeoplePlural"]?.replaceAll("{count}", count.toString()) ?? "Share with $count people");
   String get shareType => _localizedValues[locale.languageCode]?["shareType"] ?? "Share type";
-  String get readOnly => _localizedValues[locale.languageCode]?["readOnly"] ?? "Read Only";
+  String get readOnly => _localizedValues[locale.languageCode]?["readOnly"] ?? "Read-only";
   String get collaborative => _localizedValues[locale.languageCode]?["collaborative"] ?? "Collaborative";
   String get readOnlyDescription => _localizedValues[locale.languageCode]?["readOnlyDescription"] ?? "Others can view but not edit";
   String get collaborativeDescription => _localizedValues[locale.languageCode]?["collaborativeDescription"] ?? "Others can check/uncheck items";
-  String get sharedRecipes => _localizedValues[locale.languageCode]?["sharedRecipes"] ?? "Shared Recipes";
+  String get sharedRecipes => _localizedValues[locale.languageCode]?["sharedRecipes"] ?? "Shared recipes";
   String get likedRecipes => _localizedValues[locale.languageCode]?["likedRecipes"] ?? "Liked recipes";
-  String get sharedShoppingLists => _localizedValues[locale.languageCode]?["sharedShoppingLists"] ?? "Shared Shopping Lists";
+  String get sharedShoppingLists => _localizedValues[locale.languageCode]?["sharedShoppingLists"] ?? "Shared shopping lists";
   String get recipesSharedWithYou => _localizedValues[locale.languageCode]?["recipesSharedWithYou"] ?? "Recipes shared with you";
   String get listsSharedWithYou => _localizedValues[locale.languageCode]?["listsSharedWithYou"] ?? "Shopping lists shared with you";
   String get noSharedRecipes => _localizedValues[locale.languageCode]?["noSharedRecipes"] ?? "No recipes shared with you yet";
@@ -728,21 +728,21 @@ class AppLocalizations {
   String get viewSharedWith => _localizedValues[locale.languageCode]?["viewSharedWith"] ?? "View who can access";
   String get shoppingListOf => _localizedValues[locale.languageCode]?["shoppingListOf"] ?? "Shopping list of";
   String get notSharedWithAnyone => _localizedValues[locale.languageCode]?["notSharedWithAnyone"] ?? "Not shared with anyone";
-  String get removeAccess => _localizedValues[locale.languageCode]?["removeAccess"] ?? "Remove Access";
+  String get removeAccess => _localizedValues[locale.languageCode]?["removeAccess"] ?? "Remove access";
   String get removeAccessConfirm => _localizedValues[locale.languageCode]?["removeAccessConfirm"] ?? "Are you sure you want to remove access for this user?";
-  String get viewOnlyList => _localizedValues[locale.languageCode]?["viewOnlyList"] ?? "View Only List";
-  String get collaborativeList => _localizedValues[locale.languageCode]?["collaborativeList"] ?? "Collaborative List";
+  String get viewOnlyList => _localizedValues[locale.languageCode]?["viewOnlyList"] ?? "View-only list";
+  String get collaborativeList => _localizedValues[locale.languageCode]?["collaborativeList"] ?? "Collaborative list";
   String get cannotModifyReadOnly => _localizedValues[locale.languageCode]?["cannotModifyReadOnly"] ?? "This list is view-only. You cannot modify items.";
   String get canCheckItemsCollaborative => _localizedValues[locale.languageCode]?["canCheckItemsCollaborative"] ?? "You can check/uncheck items to help manage this list.";
-  String get selectRecipesToShare => _localizedValues[locale.languageCode]?["selectRecipesToShare"] ?? "Select Recipes to Share";
+  String get selectRecipesToShare => _localizedValues[locale.languageCode]?["selectRecipesToShare"] ?? "Select recipes to share";
   String get selectRecipesDescription => _localizedValues[locale.languageCode]?["selectRecipesDescription"] ?? "Choose which recipe ingredients to share with your followers";
   String get noRecipesInShoppingList => _localizedValues[locale.languageCode]?["noRecipesInShoppingList"] ?? "No recipes in shopping list";
-  String get selectRecipes => _localizedValues[locale.languageCode]?["selectRecipes"] ?? "Select Recipes";
-  String get shareSelectedRecipes => _localizedValues[locale.languageCode]?["shareSelectedRecipes"] ?? "Share Selected Recipes";
-  String get removeSharedRecipe => _localizedValues[locale.languageCode]?["removeSharedRecipe"] ?? "Remove Shared Recipe";
+  String get selectRecipes => _localizedValues[locale.languageCode]?["selectRecipes"] ?? "Select recipes";
+  String get shareSelectedRecipes => _localizedValues[locale.languageCode]?["shareSelectedRecipes"] ?? "Share selected recipes";
+  String get removeSharedRecipe => _localizedValues[locale.languageCode]?["removeSharedRecipe"] ?? "Remove shared recipe";
   String get removeSharedRecipeConfirm => _localizedValues[locale.languageCode]?["removeSharedRecipeConfirm"] ?? "Remove this recipe from your shared recipes? This won't affect the original recipe.";
   String get sharedRecipeRemoved => _localizedValues[locale.languageCode]?["sharedRecipeRemoved"] ?? "Recipe removed from your shared list";
-  String get removeSharedList => _localizedValues[locale.languageCode]?["removeSharedList"] ?? "Remove Shared List";
+  String get removeSharedList => _localizedValues[locale.languageCode]?["removeSharedList"] ?? "Remove shared list";
   String get removeSharedListConfirm => _localizedValues[locale.languageCode]?["removeSharedListConfirm"] ?? "Remove this shopping list from your shared lists? This won't affect the owner's list.";
 
   // Date and Time - Relative time
@@ -754,11 +754,11 @@ class AppLocalizations {
 
   // Reporting
   String get report => _localizedValues[locale.languageCode]?["report"] ?? "Report";
-  String get reportRecipe => _localizedValues[locale.languageCode]?["reportRecipe"] ?? "Report Recipe";
-  String get reportComment => _localizedValues[locale.languageCode]?["reportComment"] ?? "Report Comment";
-  String get reportUser => _localizedValues[locale.languageCode]?["reportUser"] ?? "Report User";
-  String get reportContent => _localizedValues[locale.languageCode]?["reportContent"] ?? "Report Content";
-  String get reportReason => _localizedValues[locale.languageCode]?["reportReason"] ?? "Report Reason";
+  String get reportRecipe => _localizedValues[locale.languageCode]?["reportRecipe"] ?? "Report recipe";
+  String get reportComment => _localizedValues[locale.languageCode]?["reportComment"] ?? "Report comment";
+  String get reportUser => _localizedValues[locale.languageCode]?["reportUser"] ?? "Report user";
+  String get reportContent => _localizedValues[locale.languageCode]?["reportContent"] ?? "Report content";
+  String get reportReason => _localizedValues[locale.languageCode]?["reportReason"] ?? "Report reason";
   String get whyReporting => _localizedValues[locale.languageCode]?["whyReporting"] ?? "Why are you reporting this?";
   String get selectReportReason => _localizedValues[locale.languageCode]?["selectReportReason"] ?? "Select a reason";
   String get reportReasonSpam => _localizedValues[locale.languageCode]?["reportReasonSpam"] ?? "Spam or misleading content";
@@ -769,7 +769,7 @@ class AppLocalizations {
   String get reportReasonOther => _localizedValues[locale.languageCode]?["reportReasonOther"] ?? "Other";
   String get reportAdditionalDetails => _localizedValues[locale.languageCode]?["reportAdditionalDetails"] ?? "Additional details (optional)";
   String get reportAdditionalDetailsHint => _localizedValues[locale.languageCode]?["reportAdditionalDetailsHint"] ?? "Provide more context if needed";
-  String get reportSubmit => _localizedValues[locale.languageCode]?["reportSubmit"] ?? "Submit Report";
+  String get reportSubmit => _localizedValues[locale.languageCode]?["reportSubmit"] ?? "Submit report";
   String get reportSubmitting => _localizedValues[locale.languageCode]?["reportSubmitting"] ?? "Submitting...";
   String get reportSuccess => _localizedValues[locale.languageCode]?["reportSuccess"] ?? "Report submitted successfully";
   String get reportSuccessMessage => _localizedValues[locale.languageCode]?["reportSuccessMessage"] ?? "Thank you for your report. We'll review it as soon as possible.";
@@ -779,18 +779,18 @@ class AppLocalizations {
   String get reportPleaseSelectReason => _localizedValues[locale.languageCode]?["reportPleaseSelectReason"] ?? "Please select a reason for reporting";
 
   // Ban / Account restrictions
-  String get accountPermanentlyBanned => _localizedValues[locale.languageCode]?["accountPermanentlyBanned"] ?? "Account Permanently Suspended";
+  String get accountPermanentlyBanned => _localizedValues[locale.languageCode]?["accountPermanentlyBanned"] ?? "Account permanently suspended";
   String get accountPermanentlyBannedMessage => _localizedValues[locale.languageCode]?["accountPermanentlyBannedMessage"] ?? "Your account has been permanently suspended due to repeated violations of our community guidelines.";
-  String get accountSoftBanned => _localizedValues[locale.languageCode]?["accountSoftBanned"] ?? "Account Temporarily Suspended";
+  String get accountSoftBanned => _localizedValues[locale.languageCode]?["accountSoftBanned"] ?? "Account temporarily suspended";
   String accountSoftBannedUntil(String date) => (_localizedValues[locale.languageCode]?["accountSoftBannedUntil"] ?? "Your account is suspended until {date}. You can browse but cannot post or comment.").replaceAll("{date}", date);
   String get cannotPostWhileBanned => _localizedValues[locale.languageCode]?["cannotPostWhileBanned"] ?? "You cannot post while your account is suspended";
   String get cannotCommentWhileBanned => _localizedValues[locale.languageCode]?["cannotCommentWhileBanned"] ?? "You cannot comment while your account is suspended";
   String get violationWarning2 => _localizedValues[locale.languageCode]?["violationWarning2"] ?? "Warning: 1 more violation will result in a 7-day suspension";
   String get violationWarning5 => _localizedValues[locale.languageCode]?["violationWarning5"] ?? "Warning: 1 more violation will result in a permanent ban";
   String get ok => _localizedValues[locale.languageCode]?["ok"] ?? "OK";
-  String get reportConfirmTitle => _localizedValues[locale.languageCode]?["reportConfirmTitle"] ?? "Submit Report?";
+  String get reportConfirmTitle => _localizedValues[locale.languageCode]?["reportConfirmTitle"] ?? "Submit report?";
   String get reportConfirmMessage => _localizedValues[locale.languageCode]?["reportConfirmMessage"] ?? "Are you sure you want to report this content? This action helps keep our community safe.";
-  String get flaggedContent => _localizedValues[locale.languageCode]?["flaggedContent"] ?? "Flagged Content";
+  String get flaggedContent => _localizedValues[locale.languageCode]?["flaggedContent"] ?? "Flagged content";
   String get flaggedContentMessage => _localizedValues[locale.languageCode]?["flaggedContentMessage"] ?? "This content has been flagged by multiple users";
   String get showAnyway => _localizedValues[locale.languageCode]?["showAnyway"] ?? "Show anyway";
 
@@ -806,20 +806,20 @@ class AppLocalizations {
   String get categorySoup => _localizedValues[locale.languageCode]?["categorySoup"] ?? "Soup";
   String get categorySalad => _localizedValues[locale.languageCode]?["categorySalad"] ?? "Salad";
   String get categoryDrinks => _localizedValues[locale.languageCode]?["categoryDrinks"] ?? "Drinks";
-  String get categoryQuickMeals => _localizedValues[locale.languageCode]?["categoryQuickMeals"] ?? "Quick Meals";
+  String get categoryQuickMeals => _localizedValues[locale.languageCode]?["categoryQuickMeals"] ?? "Quick meals";
   String get categoryHealthy => _localizedValues[locale.languageCode]?["categoryHealthy"] ?? "Healthy";
 
   // Dietary Preferences
   String get dietaryPreferences => _localizedValues[locale.languageCode]?["dietaryPreferences"] ?? "Dietary";
   String get dietaryVegan => _localizedValues[locale.languageCode]?["dietaryVegan"] ?? "Vegan";
   String get dietaryVegetarian => _localizedValues[locale.languageCode]?["dietaryVegetarian"] ?? "Vegetarian";
-  String get dietaryGlutenFree => _localizedValues[locale.languageCode]?["dietaryGlutenFree"] ?? "Gluten-Free";
-  String get dietaryDairyFree => _localizedValues[locale.languageCode]?["dietaryDairyFree"] ?? "Dairy-Free";
+  String get dietaryGlutenFree => _localizedValues[locale.languageCode]?["dietaryGlutenFree"] ?? "Gluten-free";
+  String get dietaryDairyFree => _localizedValues[locale.languageCode]?["dietaryDairyFree"] ?? "Dairy-free";
   String get dietaryKeto => _localizedValues[locale.languageCode]?["dietaryKeto"] ?? "Keto";
-  String get dietaryLowCarb => _localizedValues[locale.languageCode]?["dietaryLowCarb"] ?? "Low Carb";
-  String get dietaryHighProtein => _localizedValues[locale.languageCode]?["dietaryHighProtein"] ?? "High Protein";
-  String get dietarySugarFree => _localizedValues[locale.languageCode]?["dietarySugarFree"] ?? "Sugar-Free";
-  String get dietaryNutFree => _localizedValues[locale.languageCode]?["dietaryNutFree"] ?? "Nut-Free";
+  String get dietaryLowCarb => _localizedValues[locale.languageCode]?["dietaryLowCarb"] ?? "Low carb";
+  String get dietaryHighProtein => _localizedValues[locale.languageCode]?["dietaryHighProtein"] ?? "High protein";
+  String get dietarySugarFree => _localizedValues[locale.languageCode]?["dietarySugarFree"] ?? "Sugar-free";
+  String get dietaryNutFree => _localizedValues[locale.languageCode]?["dietaryNutFree"] ?? "Nut-free";
   String get dietaryPaleo => _localizedValues[locale.languageCode]?["dietaryPaleo"] ?? "Paleo";
 
   // Comments Screen
@@ -847,15 +847,15 @@ class AppLocalizations {
       : (_localizedValues[locale.languageCode]?["showMoreRepliesPlural"]?.replaceAll("{count}", count.toString()) ?? "Show $count more replies");
 
   // Delete account
-  String get deleteAccount => _localizedValues[locale.languageCode]?["deleteAccount"] ?? "Delete Account";
+  String get deleteAccount => _localizedValues[locale.languageCode]?["deleteAccount"] ?? "Delete account";
   String get deleteAccountWarning => _localizedValues[locale.languageCode]?["deleteAccountWarning"] ?? "This will permanently delete your account and all your data. This action cannot be undone.";
   String get deleteAccountConfirmTitle => _localizedValues[locale.languageCode]?["deleteAccountConfirmTitle"] ?? "Are you sure?";
   String get deleteAccountTypeDelete => _localizedValues[locale.languageCode]?["deleteAccountTypeDelete"] ?? 'Type "DELETE" to confirm';
   String get accountDeletedSuccessfully => _localizedValues[locale.languageCode]?["accountDeletedSuccessfully"] ?? "Account deleted successfully";
 
   // Block / unblock
-  String get blockUser => _localizedValues[locale.languageCode]?["blockUser"] ?? "Block User";
-  String get unblockUser => _localizedValues[locale.languageCode]?["unblockUser"] ?? "Unblock User";
+  String get blockUser => _localizedValues[locale.languageCode]?["blockUser"] ?? "Block user";
+  String get unblockUser => _localizedValues[locale.languageCode]?["unblockUser"] ?? "Unblock user";
   String blockUserConfirm(String username) => _localizedValues[locale.languageCode]?["blockUserConfirm"]?.replaceAll("{username}", username) ?? "Are you sure you want to block @$username?";
   String get userBlocked => _localizedValues[locale.languageCode]?["userBlocked"] ?? "User blocked";
   String get userUnblocked => _localizedValues[locale.languageCode]?["userUnblocked"] ?? "User unblocked";
@@ -906,7 +906,7 @@ class AppLocalizations {
   String get createYourFirstRecipe => _localizedValues[locale.languageCode]?["createYourFirstRecipe"] ?? "Create your first recipe!";
   String get userNoRecipesYet => _localizedValues[locale.languageCode]?["userNoRecipesYet"] ?? "This user hasn't created any recipes yet";
   String recipeCount(int count) =>
-      (_localizedValues[locale.languageCode]?["recipeCount"] ?? "{count} Recipes").replaceAll("{count}", count.toString());
+      (_localizedValues[locale.languageCode]?["recipeCount"] ?? "{count} recipes").replaceAll("{count}", count.toString());
   String get noLikedRecipesYet => _localizedValues[locale.languageCode]?["noLikedRecipesYet"] ?? "No liked recipes yet";
   String get likedRecipesEmptyDescription => _localizedValues[locale.languageCode]?["likedRecipesEmptyDescription"] ?? "Recipes you like will appear here";
   String get select => _localizedValues[locale.languageCode]?["select"] ?? "Select";
@@ -919,10 +919,10 @@ class AppLocalizations {
   String get noFollowersFound => _localizedValues[locale.languageCode]?["noFollowersFound"] ?? "No followers found";
 
   // Recipe Draft
-  String get draftFound => _localizedValues[locale.languageCode]?["draftFound"] ?? "Draft Found";
+  String get draftFound => _localizedValues[locale.languageCode]?["draftFound"] ?? "Draft found";
   String get draftFoundMessage => _localizedValues[locale.languageCode]?["draftFoundMessage"] ?? "You have an unsaved recipe draft. Would you like to continue editing it?";
-  String get continueDraft => _localizedValues[locale.languageCode]?["continueDraft"] ?? "Continue Draft";
-  String get startFresh => _localizedValues[locale.languageCode]?["startFresh"] ?? "Start Fresh";
+  String get continueDraft => _localizedValues[locale.languageCode]?["continueDraft"] ?? "Continue draft";
+  String get startFresh => _localizedValues[locale.languageCode]?["startFresh"] ?? "Start fresh";
 
   // Create / edit recipe (docs/create-recipe-redesign.md)
   String get optional => _localizedValues[locale.languageCode]?["optional"] ?? "Optional";
@@ -1008,7 +1008,7 @@ class AppLocalizations {
   String get edit => _localizedValues[locale.languageCode]?["edit"] ?? "Edit";
 
   // Nutrition
-  String get nutritionFacts => _localizedValues[locale.languageCode]?["nutritionFacts"] ?? "Nutrition Facts";
+  String get nutritionFacts => _localizedValues[locale.languageCode]?["nutritionFacts"] ?? "Nutrition facts";
   String get calories => _localizedValues[locale.languageCode]?["calories"] ?? "Calories";
   String get protein => _localizedValues[locale.languageCode]?["protein"] ?? "Protein";
   String get fat => _localizedValues[locale.languageCode]?["fat"] ?? "Fat";
@@ -1110,7 +1110,7 @@ class AppLocalizations {
       "hidePassword": "Hide password",
       "appTagline": "What are you cooking this evening?",
       "home": "Home",
-      "createRecipe": "Create Recipe",
+      "createRecipe": "Create recipe",
       "notifications": "Notifications",
       "markAllRead": "Mark all read",
       "allNotifications": "All notifications",
@@ -1142,8 +1142,8 @@ class AppLocalizations {
       "add": "Add",
       "save": "Save",
       "apply": "Apply",
-      "clearAll": "Clear All",
-      "applyFilters": "Apply Filters",
+      "clearAll": "Clear all",
+      "applyFilters": "Apply filters",
       "feedSortDiscovery": "Discovery",
       "feedTabForYou": "For you",
       "sortSheetTitle": "Sort",
@@ -1166,15 +1166,15 @@ class AppLocalizations {
       "mostPopularRecipes": "Most popular recipes",
       "trending": "Trending",
       "trendingNow": "Trending now",
-      "savedRecipes": "Saved Recipes",
+      "savedRecipes": "Saved recipes",
       "viewYourBookmarkedRecipes": "View your bookmarked recipes",
-      "analyticsStatistics": "Analytics Statistics",
+      "analyticsStatistics": "Analytics statistics",
       "viewTrackingStatistics": "View tracking statistics",
       "profile": "Profile",
       "viewProfile": "View your profile",
-      "allTime": "All Time",
-      "last30Days": "Last 30 Days",
-      "last7Days": "Last 7 Days",
+      "allTime": "All time",
+      "last30Days": "Last 30 days",
+      "last7Days": "Last 7 days",
       "timePeriod": "Time period",
       "days": "Days",
       "windowDays": "Window days",
@@ -1183,9 +1183,9 @@ class AppLocalizations {
       "sevenDays": "7 days",
       "fourteenDays": "14 days",
       "thirtyDays": "30 days",
-      "listView": "List View",
-      "fullScreenView": "Full Screen View",
-      "feedViewType": "Feed View",
+      "listView": "List view",
+      "fullScreenView": "Full screen view",
+      "feedViewType": "Feed view",
       "listViewDescription": "Scroll through recipe cards",
       "fullScreenViewDescription": "Immersive full-screen mode",
       "noMoreItems": "No more items",
@@ -1200,7 +1200,7 @@ class AppLocalizations {
       "noResultsFound": "No results found",
       "noRecentSearches": "No recent searches",
       "searchHistoryWillAppear": "Your search history will appear here",
-      "recentSearches": "Recent Searches",
+      "recentSearches": "Recent searches",
       "users": "Users",
       "recipes": "Recipes",
       "seeAll": "See all",
@@ -1215,13 +1215,13 @@ class AppLocalizations {
       "today": "Today",
       "yesterday": "Yesterday",
       "error": "Error",
-      "addAvatar": "Add Avatar",
-      "updateAvatar": "Update Avatar",
-      "deleteAvatar": "Delete Avatar",
+      "addAvatar": "Add avatar",
+      "updateAvatar": "Update avatar",
+      "deleteAvatar": "Delete avatar",
       "areYouSureDeleteAvatar": "Are you sure you want to remove your avatar?",
       "followers": "Followers",
       "followingTitle": "Following",
-      "totalLikes": "Total Likes",
+      "totalLikes": "Total likes",
       "private": "Private",
       "thisUsersFollowersListIsPrivate": "This user's followers list is private",
       "noFollowers": "No followers",
@@ -1230,8 +1230,8 @@ class AppLocalizations {
       "notFollowingAnyone": "Not following anyone",
       "thisUserIsntFollowingAnyoneYet": "This user isn't following anyone yet",
       "privacy": "Privacy",
-      "privateFollowers": "Private Followers",
-      "privateFollowing": "Private Following",
+      "privateFollowers": "Private followers",
+      "privateFollowing": "Private following",
       "hideYourFollowersListFromOthers": "Hide your followers list from others",
       "hideYourFollowingListFromOthers": "Hide your following list from others",
       "title": "Title",
@@ -1251,9 +1251,9 @@ class AppLocalizations {
       "cuisineMediterranean": "Mediterranean",
       "cuisineAmerican": "American",
       "cuisineKorean": "Korean",
-      "minTimeMinutes": "Min Time (minutes)",
-      "maxTimeMinutes": "Max Time (minutes)",
-      "prepTime": "Prep Time",
+      "minTimeMinutes": "Min time (minutes)",
+      "maxTimeMinutes": "Max time (minutes)",
+      "prepTime": "Prep time",
       "difficulty": "Difficulty",
       "easy": "Easy",
       "medium": "Medium",
@@ -1263,7 +1263,7 @@ class AppLocalizations {
       "ingredients": "Ingredients",
       "ingredientUnit": "items",
       "items": "items",
-      "cookingTimeMinutes": "Cooking Time (minutes)",
+      "cookingTimeMinutes": "Cooking time (minutes)",
       "minuteAbbreviation": "min",
       "servingSize": "Servings",
       "perServing": "per serving",
@@ -1276,16 +1276,16 @@ class AppLocalizations {
       "nothingMatches": "Nothing matches \"{query}\"",
       "sortMostLiked": "Most liked",
       "sortAZ": "A–Z",
-      "createCollection": "Create Collection",
+      "createCollection": "Create collection",
       "collectionName": "Collection name",
       "enterCollectionName": "Enter collection name",
-      "renameCollection": "Rename Collection",
-      "deleteCollection": "Delete Collection",
+      "renameCollection": "Rename collection",
+      "deleteCollection": "Delete collection",
       "deleteCollectionConfirm": "Are you sure you want to delete this collection? Recipes will become regular bookmarks.",
       "collectionCreated": "Collection created",
       "collectionRenamed": "Collection renamed",
       "collectionDeleted": "Collection deleted",
-      "addToCollection": "Add to Collection",
+      "addToCollection": "Add to collection",
       "recipeAddedToCollection": "Added to collection",
       "recipeRemovedFromCollection": "Removed from collection",
       "noCollections": "No collections yet",
@@ -1298,22 +1298,22 @@ class AppLocalizations {
       "nServingsPlural": "{count} servings",
       "createNew": "Create new",
       "create": "Create",
-      "removeFromCollection": "Remove from Collection",
+      "removeFromCollection": "Remove from collection",
       "removeRecipeFromCollectionConfirm": "Remove \"{title}\" from this collection? This will fully unbookmark the recipe.",
-      "removeBookmark": "Remove Bookmark",
+      "removeBookmark": "Remove bookmark",
       "removeBookmarkConfirm": "Remove \"{title}\" from saved recipes?",
       "bookmarkRemoved": "Removed from saved recipes",
       "movedToCollection": "Moved to collection",
-      "regularBookmarks": "Regular Bookmarks",
+      "regularBookmarks": "Regular bookmarks",
       "movedToBookmarks": "Moved to bookmarks",
       "recipeAlreadyInCollection": "Recipe is already in a collection. It will be moved.",
       "nSelected": "{count} selected",
-      "moveToCollection": "Move to Collection",
-      "removeBookmarks": "Remove Bookmarks",
+      "moveToCollection": "Move to collection",
+      "removeBookmarks": "Remove bookmarks",
       "removeSelectedBookmarksConfirm": "Remove {count} recipes from saved?",
       "bulkMoveSuccess": "Moved {count} recipes",
       "bulkRemoveSuccess": "Removed {count} recipes",
-      "selectAll": "Select All",
+      "selectAll": "Select all",
       "min": "Min",
       "max": "Max",
       "quantity": "Quantity",
@@ -1326,38 +1326,38 @@ class AppLocalizations {
       "instruction": "Instruction",
       "describeThisStep": "Describe this step",
       "images": "Images",
-      "cropImage": "Crop Image",
+      "cropImage": "Crop image",
       "moveAndResize": "Move and resize",
-      "createRecipeTitle": "Create Recipe",
-      "editRecipe": "Edit Recipe",
-      "switchToUsers": "Switch to Users",
-      "switchToRecipes": "Switch to Recipes",
+      "createRecipeTitle": "Create recipe",
+      "editRecipe": "Edit recipe",
+      "switchToUsers": "Switch to users",
+      "switchToRecipes": "Switch to recipes",
       "filters": "Filters",
       "searchRecipes": "Search recipes...",
       "searchUsers": "Search users...",
-      "cookWithWhatIHave": "Cook with What I Have",
+      "cookWithWhatIHave": "Cook with what you have",
       "findRecipesWithIngredients": "Find recipes based on ingredients you have",
       "addIngredientsToStart": "Add ingredients to start",
       "addIngredientsDescription": "Add the ingredients you have and we'll find recipes you can make",
       "tryDifferentIngredients": "Try adding different ingredients or lowering the match threshold",
       "enterIngredient": "Enter an ingredient...",
       "matchThreshold": "Match threshold:",
-      "findRecipes": "Find Recipes",
+      "findRecipes": "Find recipes",
       "missing": "Missing",
       "statistics": "Statistics",
       "events": "Events",
-      "overallStatistics": "Overall Statistics",
-      "eventsByType": "Events by Type",
-      "topRecipesLast30Days": "Top Recipes (Last 30 Days)",
-      "dailyEventsLast30Days": "Daily Events (Last 30 Days)",
-      "totalEvents": "Total Events",
-      "uniqueUsers": "Unique Users",
-      "uniqueRecipes": "Unique Recipes",
-      "last24Hours": "Last 24 Hours",
-      "last7DaysStat": "Last 7 Days",
-      "last30DaysStat": "Last 30 Days",
+      "overallStatistics": "Overall statistics",
+      "eventsByType": "Events by type",
+      "topRecipesLast30Days": "Top recipes (last 30 days)",
+      "dailyEventsLast30Days": "Daily events (last 30 days)",
+      "totalEvents": "Total events",
+      "uniqueUsers": "Unique users",
+      "uniqueRecipes": "Unique recipes",
+      "last24Hours": "Last 24 hours",
+      "last7DaysStat": "Last 7 days",
+      "last30DaysStat": "Last 30 days",
       "total": "Total",
-      "eventTimeline": "Event Timeline",
+      "eventTimeline": "Event timeline",
       "views": "Views",
       "likes": "Likes",
       "bookmarks": "Bookmarks",
@@ -1371,7 +1371,7 @@ class AppLocalizations {
       "georgian": "Georgian",
       "language": "Language",
       "changeAppLanguage": "Change app language",
-      "deleteRecipe": "Delete Recipe",
+      "deleteRecipe": "Delete recipe",
       "areYouSureDeleteRecipe": "Are you sure you want to delete",
       "thisActionCannotBeUndone": "This action cannot be undone.",
       "recipeDeletedSuccessfully": "Recipe deleted successfully",
@@ -1392,20 +1392,20 @@ class AppLocalizations {
       "coverPhotoRemoved": "Cover photo removed",
       "noRecipesForCover": "Upload a recipe with a photo first",
       "tapToUpload": "Tap to upload",
-      "basicInfo": "Basic Info",
-      "cookingDetails": "Cooking Details",
-      "saveChanges": "Save Changes",
-      "publishRecipe": "Publish Recipe",
+      "basicInfo": "Basic info",
+      "cookingDetails": "Cooking details",
+      "saveChanges": "Save changes",
+      "publishRecipe": "Publish recipe",
       "settings": "Settings",
       "appPreferences": "App preferences",
-      "feedPreferences": "Feed Preferences",
-      "quickAccess": "Quick Access",
+      "feedPreferences": "Feed preferences",
+      "quickAccess": "Quick access",
       "library": "Library",
       "signOut": "Sign out",
       "signOutConfirmTitle": "Sign out?",
       "signOutConfirmMessage": "Are you sure you want to sign out?",
       "appearance": "Appearance",
-      "themeMode": "Theme Mode",
+      "themeMode": "Theme mode",
       "system": "System",
       "light": "Light",
       "dark": "Dark",
@@ -1417,9 +1417,9 @@ class AppLocalizations {
       "darkTheme": "Dark theme",
       "englishLanguage": "English",
       "georgianLanguage": "ქართული",
-      "helpAndSupport": "Help & Support",
+      "helpAndSupport": "Help & support",
       "termsAndPrivacy": "Terms & Privacy",
-      "editProfile": "Edit Profile",
+      "editProfile": "Edit profile",
       "profileUpdateInfo": "Update your profile information. Changes will be visible to other users.",
       "enterDisplayName": "Enter display name",
       "displayNameTooLong": "Display name must be at most 100 characters",
@@ -1434,51 +1434,51 @@ class AppLocalizations {
       "privacyPolicy": "Privacy Policy",
       "termsAcceptanceTitle": "1. Acceptance of Terms",
       "termsAcceptanceContent": "By accessing and using Yummy, you accept and agree to be bound by the terms and provision of this agreement.",
-      "termsLicenseTitle": "2. Use License",
+      "termsLicenseTitle": "2. Use license",
       "termsLicenseContent": "Permission is granted to temporarily use Yummy for personal, non-commercial purposes. This license does not include:\n\n• Reselling or sublicensing the service\n• Using the service for any commercial purpose\n• Removing any copyright or proprietary notations",
-      "termsAccountsTitle": "3. User Accounts",
+      "termsAccountsTitle": "3. User accounts",
       "termsAccountsContent": "You are responsible for maintaining the confidentiality of your account credentials. You agree to:\n\n• Provide accurate and complete information\n• Keep your password secure\n• Notify us immediately of any unauthorized use",
-      "termsContentTitle": "4. User Content",
+      "termsContentTitle": "4. User content",
       "termsContentContent": "You retain ownership of content you post on Yummy. By posting content, you grant us a license to use, modify, and display your content on the platform.",
-      "termsProhibitedTitle": "5. Prohibited Uses",
+      "termsProhibitedTitle": "5. Prohibited uses",
       "termsProhibitedContent": "You may not use Yummy to:\n\n• Violate any laws or regulations\n• Infringe on intellectual property rights\n• Post harmful, offensive, or illegal content\n• Spam or harass other users",
-      "termsObjectionableTitle": "6. Objectionable Content & Abusive Users",
+      "termsObjectionableTitle": "6. Objectionable content & abusive users",
       "termsObjectionableContent": "Yummy has a zero-tolerance policy for objectionable content and abusive behavior.\n\nObjectionable content includes but is not limited to:\n• Content that is offensive, hateful, or discriminatory\n• Harassment, bullying, or threats directed at any user\n• Sexually explicit or violent material\n• Content that exploits or endangers minors\n• Misinformation or content designed to deceive\n\nAbusive behavior includes:\n• Harassing, threatening, or intimidating other users\n• Repeated unwanted contact after being asked to stop\n• Impersonating other users or public figures\n• Coordinated attacks on individuals or groups\n\nUsers who post objectionable content or engage in abusive behavior will have their content removed and their account suspended or permanently banned. We act on all credible reports promptly.",
       "termsTerminationTitle": "7. Termination",
       "termsTerminationContent": "We reserve the right to terminate or suspend your account at any time for violations of these terms.",
       "termsChangesTitle": "8. Changes to Terms",
       "termsChangesContent": "We reserve the right to modify these terms at any time. Continued use of the service after changes constitutes acceptance of the new terms.",
-      "privacyCollectTitle": "1. Information We Collect",
+      "privacyCollectTitle": "1. Information we collect",
       "privacyCollectContent": "We collect information that you provide directly to us, including:\n\n• Account information (username, email, display name)\n• Content you create (recipes, comments, images)\n• Usage data and analytics\n• Device information and identifiers",
-      "privacyUseTitle": "2. How We Use Your Information",
+      "privacyUseTitle": "2. How we use your information",
       "privacyUseContent": "We use the information we collect to:\n\n• Provide and improve our services\n• Personalize your experience\n• Communicate with you about your account\n• Analyze usage patterns and trends\n• Ensure security and prevent fraud",
-      "privacySharingTitle": "3. Information Sharing",
+      "privacySharingTitle": "3. Information sharing",
       "privacySharingContent": "We do not sell your personal information. We may share your information only:\n\n• With your consent\n• To comply with legal obligations\n• To protect our rights and safety\n• With service providers who assist us (under strict confidentiality agreements)",
-      "privacySecurityTitle": "4. Data Security",
+      "privacySecurityTitle": "4. Data security",
       "privacySecurityContent": "We implement appropriate technical and organizational measures to protect your personal information. However, no method of transmission over the internet is 100% secure.",
-      "privacyRightsTitle": "5. Your Rights",
+      "privacyRightsTitle": "5. Your rights",
       "privacyRightsContent": "You have the right to:\n\n• Access your personal information\n• Correct inaccurate information\n• Delete your account and data\n• Opt-out of certain data processing\n• Export your data",
-      "privacyCookiesTitle": "6. Cookies and Tracking",
+      "privacyCookiesTitle": "6. Cookies and tracking",
       "privacyCookiesContent": "We use cookies and similar technologies to enhance your experience, analyze usage, and assist with marketing efforts. You can control cookies through your browser settings.",
       "privacyChildrenTitle": "7. Children's Privacy",
       "privacyChildrenContent": "Yummy is not intended for users under the age of 13. We do not knowingly collect personal information from children under 13.",
       "privacyChangesTitle": "8. Changes to Privacy Policy",
       "privacyChangesContent": "We may update this privacy policy from time to time. We will notify you of any material changes by posting the new policy on this page.",
-      "privacyContactTitle": "9. Contact Us",
+      "privacyContactTitle": "9. Contact us",
       "privacyContactContent": "If you have questions about this privacy policy, please contact us through the app settings or support channels.",
       "acceptTermsText": "I accept the ",
       "acceptTermsFull": "I have read and accept the Terms & Privacy Policy",
-      "viewFullTerms": "View Full Terms & Privacy Policy",
+      "viewFullTerms": "View full Terms & Privacy Policy",
       "termsSummary": "Key points: You are responsible for your account, you retain ownership of your content, and you agree not to use the service for prohibited purposes.",
       "privacySummary": "We collect information you provide, usage data, and device information. We use this to provide and improve our services, personalize your experience, and ensure security. We do not sell your personal information.",
       "privacyRightsSummary": "You have the right to access, correct, delete, and export your data. You can opt-out of certain data processing.",
-      "verifyEmail": "Verify Email",
-      "verifyEmailTitle": "Verify Your Email",
+      "verifyEmail": "Verify email",
+      "verifyEmailTitle": "Verify your email",
       "verifyEmailMessage": "We've sent a verification code to {email}. Please enter it below to verify your email address.",
-      "verificationCode": "Verification Code",
+      "verificationCode": "Verification code",
       "enterVerificationCode": "Enter the code from your email",
       "verify": "Verify",
-      "resendVerificationCode": "Resend Code",
+      "resendVerificationCode": "Resend code",
       "verificationEmailSent": "Verification email sent!",
       "pleaseEnterVerificationCode": "Please enter the verification code",
       "wrongEmailSignOut": "Wrong email? Sign out",
@@ -1487,21 +1487,21 @@ class AppLocalizations {
       "yourEmail": "your email",
       "verifyEmailSendPrompt": "We'll send a 6-digit code to {email}.\nTap below when you're ready.",
       "sendVerificationEmail": "Send verification email",
-      "checkYourEmail": "Check Your Email",
+      "checkYourEmail": "Check your email",
       "verifyEmailCodeSent": "We sent a 6-digit code to {email}.\nEnter it below to verify your account.",
       "newVerificationCodeSent": "New code sent to {email}",
-      "resetPassword": "Reset Password",
-      "resetPasswordTitle": "Reset Your Password",
+      "resetPassword": "Reset password",
+      "resetPasswordTitle": "Reset your password",
       "resetPasswordMessage": "Enter your email address and we'll send you a code to reset your password.",
       "resetCodeMessage": "We've sent a 6-digit code to {email}. Enter it below along with your new password.",
-      "resetCode": "Reset Code",
-      "enterResetCode": "Enter Reset Code",
-      "sendResetCode": "Send Reset Code",
-      "resendCode": "Resend Code",
+      "resetCode": "Reset code",
+      "enterResetCode": "Enter reset code",
+      "sendResetCode": "Send reset code",
+      "resendCode": "Resend code",
       "resetCodeSent": "Reset code sent!",
-      "newPassword": "New Password",
+      "newPassword": "New password",
       "enterNewPassword": "Enter new password",
-      "confirmPassword": "Confirm Password",
+      "confirmPassword": "Confirm password",
       "enterPasswordAgain": "Enter password again",
       "passwordsDoNotMatch": "Passwords do not match",
       "passwordTooShort": "Password must be at least 8 characters",
@@ -1516,7 +1516,7 @@ class AppLocalizations {
       "pleaseEnterPassword": "Please enter a password",
       "pleaseEnterEmail": "Please enter your email address",
       "invalidEmail": "Please enter a valid email address",
-      "backToLogin": "Back to Login",
+      "backToLogin": "Back to login",
       "enterEmail": "Enter your email",
       "welcomeToYummy": "Welcome to Yummy!",
       "chooseYourUsername": "Choose your username to complete signup",
@@ -1532,7 +1532,7 @@ class AppLocalizations {
       "sessionExpired": "Session expired. Please sign in again.",
       "completeYourProfile": "Complete your profile to get started",
       "profileSetupInfo": "Your username is permanent and cannot be changed. Display name and bio can be updated anytime from your profile.",
-      "shoppingList": "Shopping List",
+      "shoppingList": "Shopping list",
       "syncing": "Syncing…",
       "updateAvailableTitle": "Update available",
       "updateAvailableMessage": "Version {version} is available. Please update the app to continue.",
@@ -1553,10 +1553,10 @@ class AppLocalizations {
       "removeRecipeItems": "Remove recipe items?",
       "removeRecipeItemsMessage": "Remove all items from {recipe}?",
       "remove": "Remove",
-      "checkAll": "Check All",
-      "uncheckAll": "Uncheck All",
-      "removeRecipe": "Remove Recipe",
-      "addToShoppingList": "Add to List",
+      "checkAll": "Check all",
+      "uncheckAll": "Uncheck all",
+      "removeRecipe": "Remove recipe",
+      "addToShoppingList": "Add to list",
       "nItemsAddedToList": "{n} items added to shopping list",
       "view": "View",
       "dismiss": "Dismiss",
@@ -1585,9 +1585,9 @@ class AppLocalizations {
       "stepInstructionRequired": "Step {index}: instruction is required",
       "pleaseFillInRequiredFields": "Please fix the following:",
       "recipeTitleRequired": "Recipe title is required",
-      "helpWelcomeTitle": "Welcome to Help & Support",
+      "helpWelcomeTitle": "Welcome to Help & support",
       "helpWelcomeMessage": "I'm a solo developer working on Yummy. While I don't have a dedicated support team, I'm here to help! Please check the FAQs below first, and if you still need assistance, feel free to reach out.",
-      "faq": "Frequently Asked Questions",
+      "faq": "Frequently asked questions",
       "faqHowToCreateRecipe": "How do I create a recipe?",
       "faqHowToCreateRecipeAnswer": "Tap the '+' button in the navigation bar. Fill in the recipe details including title, description, ingredients, steps, and images, then save.",
       "faqHowToSaveRecipe": "How do I save a recipe?",
@@ -1600,7 +1600,7 @@ class AppLocalizations {
       "faqAccountIssuesAnswer": "Try logging out and logging back in. If you've forgotten your password, use the password reset option on the login screen. If issues persist, contact us using the information below.",
       "faqAppNotWorking": "The app isn't working properly. What can I do?",
       "faqAppNotWorkingAnswer": "First, try closing and reopening the app. If that doesn't help, try restarting your device. Make sure you have a stable internet connection. If the problem continues, please report it using the bug reporting section below.",
-      "reportIssues": "Report Issues & Bugs",
+      "reportIssues": "Report issues & bugs",
       "reportIssuesInstructions": "When reporting a bug or issue, please include:",
       "reportIssuesAppVersion": "App version (shown below)",
       "reportIssuesDeviceInfo": "Your device type and OS version",
@@ -1608,31 +1608,31 @@ class AppLocalizations {
       "reportIssuesScreenshots": "Screenshots if possible",
       "reportIssuesExpectedBehavior": "What you expected to happen",
       "reportIssuesNote": "Note: As a solo developer, I may not be able to respond immediately, but I review all reports and work on fixes in order of priority.",
-      "contactUs": "Contact Us",
-      "contactEmail": "Email Support",
-      "copyEmailAddress": "Copy Email Address",
+      "contactUs": "Contact us",
+      "contactEmail": "Email support",
+      "copyEmailAddress": "Copy email address",
       "copyEmailAddressSubtitle": "Copy the support email to your clipboard",
       "emailCopiedToClipboard": "Email address copied to clipboard",
-      "appInformation": "App Information",
+      "appInformation": "App information",
       "appDescription": "Your personal recipe collection and sharing platform",
       "versionCopiedToClipboard": "Version copied to clipboard",
       "tourWelcomeTitle": "Welcome to Yummy! 👋",
       "tourWelcomeDescription": "This is your home feed. Discover amazing recipes from the community and find your next meal inspiration!",
-      "tourSearchTitle": "Search Recipes 🔍",
+      "tourSearchTitle": "Search recipes 🔍",
       "tourSearchDescription": "Find recipes by name, ingredients, or cuisine type.",
-      "tourCreateTitle": "Share Your Recipes ✨",
+      "tourCreateTitle": "Share your recipes ✨",
       "tourCreateDescription": "Tap here to create and share your own recipes with the community. Add photos, ingredients, and steps!",
-      "tourNotificationsTitle": "Stay Updated 🔔",
+      "tourNotificationsTitle": "Stay updated 🔔",
       "tourNotificationsDescription": "Get notified when someone likes your recipes, follows you, or comments on your posts!",
       "tourMenuTitle": "Your profile",
       "tourMenuDescription": "Your saved recipes, shopping list and settings are all on your profile.",
-      "tourSortTitle": "Sort Your Feed 🔽",
+      "tourSortTitle": "Sort your feed 🔽",
       "tourSortDescription": "Switch between Recent (newest first) and Top (most popular) posts. Choose what matters to you!",
-      "tourViewToggleTitle": "Switch Views 👁️",
+      "tourViewToggleTitle": "Switch views 👁️",
       "tourViewToggleDescription": "Toggle between list view and full-screen immersive view for a different browsing experience!",
       "tourTapToContinue": "Tap the highlighted area to continue",
       "tourAllSet": "You're all set! Enjoy using Yummy! 🎉",
-      "attPermissionTitle": "Personalized Experience",
+      "attPermissionTitle": "Personalized experience",
       "attPermissionSubtitle": "Yummy uses ads to keep the app free. Allowing tracking helps us show you ads that are actually relevant to you.",
       "attPermissionBenefit1": "Fewer irrelevant ads",
       "attPermissionBenefit1Description": "See ads that match your interests instead of random ones",
@@ -1675,9 +1675,9 @@ class AppLocalizations {
       "timeDaysAgo": "d ago",
       "timeWeeksAgo": "w ago",
       "share": "Share",
-      "shareRecipe": "Share Recipe",
-      "shareShoppingList": "Share Shopping List",
-      "manageSharing": "Manage Sharing",
+      "shareRecipe": "Share recipe",
+      "shareShoppingList": "Share shopping list",
+      "manageSharing": "Manage sharing",
       "sharedWith": "Shared with",
       "sharedWithNPeopleSingular": "Shared with {count} person",
       "sharedWithNPeoplePlural": "Shared with {count} people",
@@ -1691,13 +1691,13 @@ class AppLocalizations {
       "shareWithNPeopleSingular": "Share with {count} person",
       "shareWithNPeoplePlural": "Share with {count} people",
       "shareType": "Share type",
-      "readOnly": "Read Only",
+      "readOnly": "Read-only",
       "collaborative": "Collaborative",
       "readOnlyDescription": "Others can view but not edit",
       "collaborativeDescription": "Others can check/uncheck items",
-      "sharedRecipes": "Shared Recipes",
+      "sharedRecipes": "Shared recipes",
       "likedRecipes": "Liked recipes",
-      "sharedShoppingLists": "Shared Shopping Lists",
+      "sharedShoppingLists": "Shared shopping lists",
       "recipesSharedWithYou": "Recipes shared with you",
       "listsSharedWithYou": "Shopping lists shared with you",
       "noSharedRecipes": "No recipes shared with you yet",
@@ -1708,30 +1708,30 @@ class AppLocalizations {
       "viewSharedWith": "View who can access",
       "shoppingListOf": "Shopping list of",
       "notSharedWithAnyone": "Not shared with anyone",
-      "removeAccess": "Remove Access",
+      "removeAccess": "Remove access",
       "removeAccessConfirm": "Are you sure you want to remove access for this user?",
-      "viewOnlyList": "View Only List",
-      "collaborativeList": "Collaborative List",
+      "viewOnlyList": "View-only list",
+      "collaborativeList": "Collaborative list",
       "cannotModifyReadOnly": "This list is view-only. You cannot modify items.",
       "canCheckItemsCollaborative": "You can check/uncheck items to help manage this list.",
-      "selectRecipesToShare": "Select Recipes to Share",
+      "selectRecipesToShare": "Select recipes to share",
       "selectRecipesDescription": "Choose which recipe ingredients to share with your followers",
       "noRecipesInShoppingList": "No recipes in shopping list",
-      "selectRecipes": "Select Recipes",
-      "shareSelectedRecipes": "Share Selected Recipes",
-      "removeSharedRecipe": "Remove Shared Recipe",
+      "selectRecipes": "Select recipes",
+      "shareSelectedRecipes": "Share selected recipes",
+      "removeSharedRecipe": "Remove shared recipe",
       "removeSharedRecipeConfirm": "Remove this recipe from your shared recipes? This won't affect the original recipe.",
       "sharedRecipeRemoved": "Recipe removed from your shared list",
-      "removeSharedList": "Remove Shared List",
+      "removeSharedList": "Remove shared list",
       "removeSharedListConfirm": "Remove this shopping list from your shared lists? This won't affect the owner's list.",
 
       // Reporting
       "report": "Report",
-      "reportRecipe": "Report Recipe",
-      "reportComment": "Report Comment",
-      "reportUser": "Report User",
-      "reportContent": "Report Content",
-      "reportReason": "Report Reason",
+      "reportRecipe": "Report recipe",
+      "reportComment": "Report comment",
+      "reportUser": "Report user",
+      "reportContent": "Report content",
+      "reportReason": "Report reason",
       "whyReporting": "Why are you reporting this?",
       "selectReportReason": "Select a reason",
       "reportReasonSpam": "Spam or misleading content",
@@ -1742,7 +1742,7 @@ class AppLocalizations {
       "reportReasonOther": "Other",
       "reportAdditionalDetails": "Additional details (optional)",
       "reportAdditionalDetailsHint": "Provide more context if needed",
-      "reportSubmit": "Submit Report",
+      "reportSubmit": "Submit report",
       "reportSubmitting": "Submitting...",
       "reportSuccess": "Report submitted successfully",
       "reportSuccessMessage": "Thank you for your report. We'll review it as soon as possible.",
@@ -1751,9 +1751,9 @@ class AppLocalizations {
       "reportLoginRequired": "Please log in to report content",
 
       // Ban / Account restrictions
-      "accountPermanentlyBanned": "Account Permanently Suspended",
+      "accountPermanentlyBanned": "Account permanently suspended",
       "accountPermanentlyBannedMessage": "Your account has been permanently suspended due to repeated violations of our community guidelines.",
-      "accountSoftBanned": "Account Temporarily Suspended",
+      "accountSoftBanned": "Account temporarily suspended",
       "accountSoftBannedUntil": "Your account is suspended until {date}. You can browse but cannot post or comment.",
       "cannotPostWhileBanned": "You cannot post while your account is suspended",
       "cannotCommentWhileBanned": "You cannot comment while your account is suspended",
@@ -1761,9 +1761,9 @@ class AppLocalizations {
       "violationWarning5": "Warning: 1 more violation will result in a permanent ban",
       "ok": "OK",
       "reportPleaseSelectReason": "Please select a reason for reporting",
-      "reportConfirmTitle": "Submit Report?",
+      "reportConfirmTitle": "Submit report?",
       "reportConfirmMessage": "Are you sure you want to report this content? This action helps keep our community safe.",
-      "flaggedContent": "Flagged Content",
+      "flaggedContent": "Flagged content",
       "flaggedContentMessage": "This content has been flagged by multiple users",
       "showAnyway": "Show anyway",
 
@@ -1779,20 +1779,20 @@ class AppLocalizations {
       "categorySoup": "Soup",
       "categorySalad": "Salad",
       "categoryDrinks": "Drinks",
-      "categoryQuickMeals": "Quick Meals",
+      "categoryQuickMeals": "Quick meals",
       "categoryHealthy": "Healthy",
 
       // Dietary Preferences
       "dietaryPreferences": "Dietary",
       "dietaryVegan": "Vegan",
       "dietaryVegetarian": "Vegetarian",
-      "dietaryGlutenFree": "Gluten-Free",
-      "dietaryDairyFree": "Dairy-Free",
+      "dietaryGlutenFree": "Gluten-free",
+      "dietaryDairyFree": "Dairy-free",
       "dietaryKeto": "Keto",
-      "dietaryLowCarb": "Low Carb",
-      "dietaryHighProtein": "High Protein",
-      "dietarySugarFree": "Sugar-Free",
-      "dietaryNutFree": "Nut-Free",
+      "dietaryLowCarb": "Low carb",
+      "dietaryHighProtein": "High protein",
+      "dietarySugarFree": "Sugar-free",
+      "dietaryNutFree": "Nut-free",
       "dietaryPaleo": "Paleo",
 
       // Comments Screen
@@ -1831,9 +1831,9 @@ class AppLocalizations {
       "emailGateButton": "Verify email",
 
       // Push notification prompt
-      "pushPromptTitle": "New Georgian Recipes",
+      "pushPromptTitle": "New Georgian recipes",
       "pushPromptDescription": "Enable notifications and never miss new Georgian dishes.",
-      "pushPromptAllow": "Enable Notifications",
+      "pushPromptAllow": "Enable notifications",
 
       // Privacy
       "followersListPrivate": "This user's followers list is private",
@@ -1871,7 +1871,7 @@ class AppLocalizations {
       "noRecipesYet": "No recipes yet",
       "createYourFirstRecipe": "Create your first recipe!",
       "userNoRecipesYet": "This user hasn't created any recipes yet",
-      "recipeCount": "{count} Recipes",
+      "recipeCount": "{count} recipes",
       "noLikedRecipesYet": "No liked recipes yet",
       "likedRecipesEmptyDescription": "Recipes you like will appear here",
       "select": "Select",
@@ -1884,10 +1884,10 @@ class AppLocalizations {
       "noFollowersFound": "No followers found",
 
       // Recipe Draft
-      "draftFound": "Draft Found",
+      "draftFound": "Draft found",
       "draftFoundMessage": "You have an unsaved recipe draft. Would you like to continue editing it?",
-      "continueDraft": "Continue Draft",
-      "startFresh": "Start Fresh",
+      "continueDraft": "Continue draft",
+      "startFresh": "Start fresh",
 
       // Create / edit recipe
       "optional": "Optional",
@@ -1971,7 +1971,7 @@ class AppLocalizations {
       "publish": "Publish",
       "edit": "Edit",
       // Nutrition
-      "nutritionFacts": "Nutrition Facts",
+      "nutritionFacts": "Nutrition facts",
       "calories": "Calories",
       "protein": "Protein",
       "fat": "Fat",
@@ -1986,15 +1986,15 @@ class AppLocalizations {
       "perIngredient": "Per ingredient",
 
       // Delete account
-      "deleteAccount": "Delete Account",
+      "deleteAccount": "Delete account",
       "deleteAccountWarning": "This will permanently delete your account and all your data. This action cannot be undone.",
       "deleteAccountConfirmTitle": "Are you sure?",
       "deleteAccountTypeDelete": "Type \"DELETE\" to confirm",
       "accountDeletedSuccessfully": "Account deleted successfully",
 
       // Block / unblock
-      "blockUser": "Block User",
-      "unblockUser": "Unblock User",
+      "blockUser": "Block user",
+      "unblockUser": "Unblock user",
       "blockUserConfirm": "Are you sure you want to block @{username}?",
       "userBlocked": "User blocked",
       "userUnblocked": "User unblocked",

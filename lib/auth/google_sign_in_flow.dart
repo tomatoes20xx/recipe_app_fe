@@ -69,7 +69,7 @@ Future<void> showBannedDialog(BuildContext context) async {
     context: context,
     barrierDismissible: false,
     builder: (ctx) => AlertDialog(
-      title: Text(localizations?.accountPermanentlyBanned ?? "Account Permanently Suspended"),
+      title: Text(localizations?.accountPermanentlyBanned ?? "Account permanently suspended"),
       content: Text(localizations?.accountPermanentlyBannedMessage ??
           "Your account has been permanently suspended due to repeated violations of our community guidelines."),
       actions: [

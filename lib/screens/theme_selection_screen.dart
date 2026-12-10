@@ -19,7 +19,7 @@ class ThemeSelectionScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppTokens.of(context).bg,
-      appBar: AppBar(title: Text(localizations?.themeMode ?? "Theme Mode")),
+      appBar: AppBar(title: Text(localizations?.themeMode ?? "Theme mode")),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

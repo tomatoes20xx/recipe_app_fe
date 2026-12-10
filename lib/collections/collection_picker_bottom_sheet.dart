@@ -72,7 +72,7 @@ class _CollectionPickerSheetState extends State<_CollectionPickerSheet> {
     final name = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(localizations?.createCollection ?? "Create Collection"),
+        title: Text(localizations?.createCollection ?? "Create collection"),
         content: TextField(
           controller: nameController,
           autofocus: true,
@@ -148,7 +148,7 @@ class _CollectionPickerSheetState extends State<_CollectionPickerSheet> {
               child: Row(
                 children: [
                   Text(
-                    localizations?.moveToCollection ?? "Move to Collection",
+                    localizations?.moveToCollection ?? "Move to collection",
                     style: theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),

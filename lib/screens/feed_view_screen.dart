@@ -17,7 +17,7 @@ class FeedViewScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppTokens.of(context).bg,
-      appBar: AppBar(title: Text(localizations?.feedViewType ?? 'Feed View')),
+      appBar: AppBar(title: Text(localizations?.feedViewType ?? 'Feed view')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -25,9 +25,9 @@ class FeedViewScreen extends StatelessWidget {
             animation: feedViewController,
             builder: (context, _) {
               final options = [
-                (false, Icons.view_agenda_outlined, localizations?.listView ?? 'List View',
+                (false, Icons.view_agenda_outlined, localizations?.listView ?? 'List view',
                     localizations?.listViewDescription ?? 'Scroll through recipe cards'),
-                (true, Icons.view_carousel_outlined, localizations?.fullScreenView ?? 'Full Screen View',
+                (true, Icons.view_carousel_outlined, localizations?.fullScreenView ?? 'Full screen view',
                     localizations?.fullScreenViewDescription ?? 'Immersive full-screen mode'),
               ];
               return TokenGroup(

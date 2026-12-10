@@ -133,7 +133,7 @@ class _SavedRecipesScreenState extends State<SavedRecipesScreen>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(localizations?.removeBookmarks ?? 'Remove Bookmarks'),
+        title: Text(localizations?.removeBookmarks ?? 'Remove bookmarks'),
         content: Text(
           localizations?.removeSelectedBookmarksConfirm(count) ??
               'Remove $count recipes from saved?',
@@ -233,7 +233,7 @@ class _SavedRecipesScreenState extends State<SavedRecipesScreen>
       context: context,
       builder: (dialogContext) => AlertDialog(
         title:
-            Text(localizations?.createCollection ?? 'Create Collection'),
+            Text(localizations?.createCollection ?? 'Create collection'),
         content: TextField(
           controller: nameController,
           autofocus: true,
@@ -304,12 +304,12 @@ class _SavedRecipesScreenState extends State<SavedRecipesScreen>
                   localizations?.nSelected(_selectedIds.length) ??
                       '${_selectedIds.length} selected',
                 )
-              : Text(localizations?.savedRecipes ?? 'Saved Recipes'),
+              : Text(localizations?.savedRecipes ?? 'Saved recipes'),
           actions: _isSelectionMode
               ? [
                   IconButton(
                     icon: const Icon(Icons.select_all),
-                    tooltip: localizations?.selectAll ?? 'Select All',
+                    tooltip: localizations?.selectAll ?? 'Select all',
                     onPressed: _toggleSelectAll,
                   ),
                 ]

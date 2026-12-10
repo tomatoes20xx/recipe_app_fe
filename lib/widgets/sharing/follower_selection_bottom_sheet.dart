@@ -219,7 +219,7 @@ class _FollowerSelectionBottomSheetState extends State<_FollowerSelectionBottomS
                         segments: [
                           ButtonSegment(
                             value: "read_only",
-                            label: Text(localizations?.readOnly ?? "Read Only"),
+                            label: Text(localizations?.readOnly ?? "Read-only"),
                             icon: const Icon(Icons.visibility),
                           ),
                           ButtonSegment(

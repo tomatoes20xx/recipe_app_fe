@@ -116,7 +116,7 @@ class _RecipeSelectionBottomSheetState extends State<_RecipeSelectionBottomSheet
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
-                  localizations?.selectRecipesToShare ?? "Select Recipes to Share",
+                  localizations?.selectRecipesToShare ?? "Select recipes to share",
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -213,7 +213,7 @@ class _RecipeSelectionBottomSheetState extends State<_RecipeSelectionBottomSheet
                   ),
                   child: Text(
                     _selectedRecipeIds.isEmpty
-                        ? (localizations?.selectRecipes ?? "Select Recipes")
+                        ? (localizations?.selectRecipes ?? "Select recipes")
                         : (localizations?.shareSelectedRecipes ?? "Share ${_selectedRecipeIds.length} ${_selectedRecipeIds.length == 1 ? 'Recipe' : 'Recipes'}"),
                   ),
                 ),

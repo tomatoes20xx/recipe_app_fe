@@ -160,7 +160,7 @@ class FeedPopularPeriodSelector extends StatelessWidget {
                   color: Theme.of(context).colorScheme.primary,
                 ),
               if (feed.popularPeriod == PopularPeriod.allTime) const SizedBox(width: 8),
-              Text(localizations?.allTime ?? "All Time"),
+              Text(localizations?.allTime ?? "All time"),
             ],
           ),
         ),
@@ -175,7 +175,7 @@ class FeedPopularPeriodSelector extends StatelessWidget {
                   color: Theme.of(context).colorScheme.primary,
                 ),
               if (feed.popularPeriod == PopularPeriod.last30Days) const SizedBox(width: 8),
-              Text(localizations?.last30Days ?? "Last 30 Days"),
+              Text(localizations?.last30Days ?? "Last 30 days"),
             ],
           ),
         ),
@@ -190,7 +190,7 @@ class FeedPopularPeriodSelector extends StatelessWidget {
                   color: Theme.of(context).colorScheme.primary,
                 ),
               if (feed.popularPeriod == PopularPeriod.last7Days) const SizedBox(width: 8),
-              Text(localizations?.last7Days ?? "Last 7 Days"),
+              Text(localizations?.last7Days ?? "Last 7 days"),
             ],
           ),
         ),
@@ -206,10 +206,10 @@ class FeedPopularPeriodSelector extends StatelessWidget {
           children: [
             Text(
               feed.popularPeriod == PopularPeriod.allTime
-                  ? (localizations?.allTime ?? "All Time")
+                  ? (localizations?.allTime ?? "All time")
                   : feed.popularPeriod == PopularPeriod.last30Days
-                      ? (localizations?.last30Days ?? "Last 30 Days")
-                      : (localizations?.last7Days ?? "Last 7 Days"),
+                      ? (localizations?.last30Days ?? "Last 30 days")
+                      : (localizations?.last7Days ?? "Last 7 days"),
               style: const TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 13,
@@ -251,7 +251,7 @@ class FeedTrendingDaysSelector extends StatelessWidget {
                   color: Theme.of(context).colorScheme.primary,
                 ),
               if (feed.trendingDays == 7) const SizedBox(width: 8),
-              Text(localizations?.last7Days ?? "Last 7 Days"),
+              Text(localizations?.last7Days ?? "Last 7 days"),
             ],
           ),
         ),
@@ -266,7 +266,7 @@ class FeedTrendingDaysSelector extends StatelessWidget {
                   color: Theme.of(context).colorScheme.primary,
                 ),
               if (feed.trendingDays == 30) const SizedBox(width: 8),
-              Text(localizations?.last30Days ?? "Last 30 Days"),
+              Text(localizations?.last30Days ?? "Last 30 days"),
             ],
           ),
         ),
@@ -282,8 +282,8 @@ class FeedTrendingDaysSelector extends StatelessWidget {
           children: [
             Text(
               feed.trendingDays == 7
-                  ? (localizations?.last7Days ?? "Last 7 Days")
-                  : (localizations?.last30Days ?? "Last 30 Days"),
+                  ? (localizations?.last7Days ?? "Last 7 days")
+                  : (localizations?.last30Days ?? "Last 30 days"),
               style: const TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 13,
@@ -365,8 +365,8 @@ class _ViewToggleButton extends StatelessWidget {
           onPressed: onViewToggle,
           icon: Icon(isFullScreenView ? Icons.view_list_rounded : Icons.view_carousel_rounded),
           tooltip: isFullScreenView
-              ? (localizations?.listView ?? "List View")
-              : (localizations?.fullScreenView ?? "Full Screen View"),
+              ? (localizations?.listView ?? "List view")
+              : (localizations?.fullScreenView ?? "Full screen view"),
           style: IconButton.styleFrom(
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),

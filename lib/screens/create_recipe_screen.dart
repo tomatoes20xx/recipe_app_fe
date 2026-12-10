@@ -247,7 +247,7 @@ class _CreateRecipeScreenState extends State<CreateRecipeScreen>
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
-        title: Text(localizations?.draftFound ?? 'Draft Found'),
+        title: Text(localizations?.draftFound ?? 'Draft found'),
         content: Text(
           localizations?.draftFoundMessage ??
               'You have an unsaved recipe draft. Would you like to continue editing it?',
@@ -255,11 +255,11 @@ class _CreateRecipeScreenState extends State<CreateRecipeScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(localizations?.startFresh ?? 'Start Fresh'),
+            child: Text(localizations?.startFresh ?? 'Start fresh'),
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(localizations?.continueDraft ?? 'Continue Draft'),
+            child: Text(localizations?.continueDraft ?? 'Continue draft'),
           ),
         ],
       ),
@@ -1061,7 +1061,7 @@ class _CreateRecipeScreenState extends State<CreateRecipeScreen>
   // Preview
 
   String _primaryLabel(AppLocalizations? l) =>
-      _isEditMode ? (l?.saveChanges ?? "Save Changes") : (l?.publish ?? "Publish");
+      _isEditMode ? (l?.saveChanges ?? "Save changes") : (l?.publish ?? "Publish");
 
   Future<RecipePreviewAuthor?> _loadPreviewAuthor() async {
     final recipe = widget.recipe;
@@ -1231,8 +1231,8 @@ class _CreateRecipeScreenState extends State<CreateRecipeScreen>
           Expanded(
             child: Text(
               _isEditMode
-                  ? (l?.editRecipe ?? "Edit Recipe")
-                  : (l?.createRecipe ?? "Create Recipe"),
+                  ? (l?.editRecipe ?? "Edit recipe")
+                  : (l?.createRecipe ?? "Create recipe"),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: t.ink),

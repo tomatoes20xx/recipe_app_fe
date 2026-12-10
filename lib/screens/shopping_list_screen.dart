@@ -109,7 +109,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> with SingleTick
           builder: (context, _) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(localizations?.shoppingList ?? "Shopping List"),
+              Text(localizations?.shoppingList ?? "Shopping list"),
               if (widget.controller.isSyncing)
                 Text(
                   localizations?.syncing ?? "Syncing…",
@@ -143,7 +143,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> with SingleTick
                     IconButton(
                       icon: const Icon(Icons.person_add),
                       onPressed: _onShareTap,
-                      tooltip: localizations?.shareShoppingList ?? "Share Shopping List",
+                      tooltip: localizations?.shareShoppingList ?? "Share shopping list",
                     ),
                   if (!syncing && items.any((i) => i.isChecked))
                     // Icon only: a text label squeezed the title.
@@ -171,7 +171,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> with SingleTick
                                 Icon(Icons.people_outline, size: 20, color: theme.colorScheme.primary),
                                 const SizedBox(width: 12),
                                 Text(
-                                  localizations?.manageSharing ?? "Manage Sharing",
+                                  localizations?.manageSharing ?? "Manage sharing",
                                   style: TextStyle(color: theme.colorScheme.primary),
                                 ),
                               ],
@@ -186,7 +186,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> with SingleTick
                               Icon(Icons.delete_outline, color: theme.colorScheme.error, size: 20),
                               const SizedBox(width: 12),
                               Text(
-                                localizations?.clearAll ?? "Clear All",
+                                localizations?.clearAll ?? "Clear all",
                                 style: TextStyle(color: theme.colorScheme.error),
                               ),
                             ],
@@ -566,7 +566,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> with SingleTick
       title: localizations?.clearAllItems ?? "Clear all items?",
       message: localizations?.clearAllItemsMessage ??
           "This will remove all items from your shopping list. This action cannot be undone.",
-      action: localizations?.clearAll ?? "Clear All",
+      action: localizations?.clearAll ?? "Clear all",
     )) {
       await widget.controller.clearAll(manual: manual);
     }
@@ -962,7 +962,7 @@ class _RecipeGroupCardState extends State<_RecipeGroupCard> {
                           children: [
                             const Icon(Icons.check_box, size: 20),
                             const SizedBox(width: 12),
-                            Text(AppLocalizations.of(context)?.checkAll ?? "Check All"),
+                            Text(AppLocalizations.of(context)?.checkAll ?? "Check all"),
                           ],
                         ),
                       ),
@@ -972,7 +972,7 @@ class _RecipeGroupCardState extends State<_RecipeGroupCard> {
                           children: [
                             const Icon(Icons.check_box_outline_blank, size: 20),
                             const SizedBox(width: 12),
-                            Text(AppLocalizations.of(context)?.uncheckAll ?? "Uncheck All"),
+                            Text(AppLocalizations.of(context)?.uncheckAll ?? "Uncheck all"),
                           ],
                         ),
                       ),
@@ -985,7 +985,7 @@ class _RecipeGroupCardState extends State<_RecipeGroupCard> {
                               Icon(Icons.people_outline, size: 20, color: theme.colorScheme.primary),
                               const SizedBox(width: 12),
                               Text(
-                                AppLocalizations.of(context)?.manageSharing ?? "Manage Sharing",
+                                AppLocalizations.of(context)?.manageSharing ?? "Manage sharing",
                                 style: TextStyle(color: theme.colorScheme.primary),
                               ),
                             ],
@@ -1000,7 +1000,7 @@ class _RecipeGroupCardState extends State<_RecipeGroupCard> {
                             Icon(Icons.delete_outline, size: 20, color: theme.colorScheme.error),
                             const SizedBox(width: 12),
                             Text(
-                              AppLocalizations.of(context)?.removeRecipe ?? "Remove Recipe",
+                              AppLocalizations.of(context)?.removeRecipe ?? "Remove recipe",
                               style: TextStyle(color: theme.colorScheme.error),
                             ),
                           ],

@@ -188,7 +188,7 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(localizations?.verifyEmail ?? "Verify Email"),
+        title: Text(localizations?.verifyEmail ?? "Verify email"),
       ),
       body: Column(
         children: [
@@ -236,7 +236,7 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
         ),
         const SizedBox(height: 24),
         Text(
-          localizations?.verifyEmailTitle ?? "Verify Your Email",
+          localizations?.verifyEmailTitle ?? "Verify your email",
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           textAlign: TextAlign.center,
         ),
@@ -275,7 +275,7 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
         ),
         const SizedBox(height: 24),
         Text(
-          localizations?.checkYourEmail ?? "Check Your Email",
+          localizations?.checkYourEmail ?? "Check your email",
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           textAlign: TextAlign.center,
         ),
@@ -290,7 +290,7 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
         TextField(
           controller: _codeController,
           decoration: tokenInputDecoration(AppTokens.of(context), onPage: true).copyWith(
-            labelText: localizations?.verificationCode ?? "Verification Code",
+            labelText: localizations?.verificationCode ?? "Verification code",
             hintText: localizations?.enterVerificationCode ?? "Enter the 6-digit code",
           ),
           textAlign: TextAlign.center,
@@ -312,7 +312,7 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
           onPressed: _isResending ? null : _resendEmail,
           child: _isResending
               ? const SizedBox(height: 16, width: 16, child: CircularProgressIndicator(strokeWidth: 2))
-              : Text(localizations?.resendVerificationCode ?? "Resend Code"),
+              : Text(localizations?.resendVerificationCode ?? "Resend code"),
         ),
         const SizedBox(height: 16),
       ],

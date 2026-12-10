@@ -39,7 +39,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
           builder: (context) {
             final localizations = AppLocalizations.of(context);
             return Text(
-              localizations?.helpAndSupport ?? "Help & Support",
+              localizations?.helpAndSupport ?? "Help & support",
             );
           },
         ),
@@ -65,7 +65,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          localizations?.helpWelcomeTitle ?? "Welcome to Help & Support",
+                          localizations?.helpWelcomeTitle ?? "Welcome to Help & support",
                           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.w600,
                                 color: Theme.of(context).colorScheme.onSurface,
@@ -91,7 +91,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
 
           // Frequently Asked Questions
           SectionTitleWidget(
-            text: localizations?.faq ?? "Frequently Asked Questions",
+            text: localizations?.faq ?? "Frequently asked questions",
             variant: SectionTitleVariant.large,
           ),
           const SizedBox(height: 16),
@@ -100,7 +100,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
 
           // How to Report Issues
           SectionTitleWidget(
-            text: localizations?.reportIssues ?? "Report Issues & Bugs",
+            text: localizations?.reportIssues ?? "Report issues & bugs",
             variant: SectionTitleVariant.large,
           ),
           const SizedBox(height: 16),
@@ -109,7 +109,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
 
           // Contact Information
           SectionTitleWidget(
-            text: localizations?.contactUs ?? "Contact Us",
+            text: localizations?.contactUs ?? "Contact us",
             variant: SectionTitleVariant.large,
           ),
           const SizedBox(height: 16),
@@ -118,7 +118,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
 
           // App Information
           SectionTitleWidget(
-            text: localizations?.appInformation ?? "App Information",
+            text: localizations?.appInformation ?? "App information",
             variant: SectionTitleVariant.large,
           ),
           const SizedBox(height: 16),
@@ -299,7 +299,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
               Icons.email_outlined,
               color: Theme.of(context).colorScheme.primary,
             ),
-            title: Text(localizations?.contactEmail ?? "Email Support"),
+            title: Text(localizations?.contactEmail ?? "Email support"),
             subtitle: Text(
               supportEmail,
               style: TextStyle(
@@ -351,7 +351,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
               Icons.content_copy_outlined,
               color: Theme.of(context).colorScheme.primary,
             ),
-            title: Text(localizations?.copyEmailAddress ?? "Copy Email Address"),
+            title: Text(localizations?.copyEmailAddress ?? "Copy email address"),
             subtitle: Text(
               localizations?.copyEmailAddressSubtitle ?? 
               "Copy the support email to your clipboard",

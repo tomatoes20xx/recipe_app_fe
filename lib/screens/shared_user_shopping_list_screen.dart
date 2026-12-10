@@ -156,7 +156,7 @@ class _SharedUserShoppingListScreenState extends State<SharedUserShoppingListScr
     final result = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(localizations?.removeSharedRecipe ?? "Remove Shared Recipe"),
+        title: Text(localizations?.removeSharedRecipe ?? "Remove shared recipe"),
         content: Text(
           "Remove \"$recipeName\" from your shared lists? This won't affect the owner's list.",
         ),
@@ -223,7 +223,7 @@ class _SharedUserShoppingListScreenState extends State<SharedUserShoppingListScr
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(localizations?.shoppingList ?? "Shopping List"),
+            Text(localizations?.shoppingList ?? "Shopping list"),
             Text(
               "@${freshUserShares.ownerUsername}",
               style: theme.textTheme.bodySmall?.copyWith(

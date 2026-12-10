@@ -170,7 +170,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       child: Scaffold(
         backgroundColor: theme.colorScheme.surface,
         appBar: AppBar(
-          title: Text(localizations?.editProfile ?? "Edit Profile"),
+          title: Text(localizations?.editProfile ?? "Edit profile"),
           actions: [
             TextButton(
               onPressed: _isLoading || !_hasChanges ? null : _saveProfile,
@@ -295,7 +295,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   label: Text(
                     _isLoading
                         ? localizations?.saving ?? "Saving..."
-                        : localizations?.saveChanges ?? "Save Changes",
+                        : localizations?.saveChanges ?? "Save changes",
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,

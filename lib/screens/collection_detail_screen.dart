@@ -149,7 +149,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(localizations?.removeBookmarks ?? "Remove Bookmarks"),
+        title: Text(localizations?.removeBookmarks ?? "Remove bookmarks"),
         content: Text(
           localizations?.removeSelectedBookmarksConfirm(count) ??
               "Remove $count recipes from saved?",
@@ -235,7 +235,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title:
-            Text(localizations?.renameCollection ?? "Rename Collection"),
+            Text(localizations?.renameCollection ?? "Rename collection"),
         content: TextField(
           controller: nameController,
           autofocus: true,
@@ -296,7 +296,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title:
-            Text(localizations?.deleteCollection ?? "Delete Collection"),
+            Text(localizations?.deleteCollection ?? "Delete collection"),
         content: Text(
           localizations?.deleteCollectionConfirm ??
               "Are you sure you want to delete this collection? Recipes will become regular bookmarks.",
@@ -360,7 +360,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
               ? [
                   IconButton(
                     icon: const Icon(Icons.select_all),
-                    tooltip: localizations?.selectAll ?? "Select All",
+                    tooltip: localizations?.selectAll ?? "Select all",
                     onPressed: _toggleSelectAll,
                   ),
                 ]
@@ -578,7 +578,7 @@ class _SelectionActionBar extends StatelessWidget {
                               size: 20),
                           label: Text(
                             localizations?.moveToCollection ??
-                                "Move to Collection",
+                                "Move to collection",
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),

@@ -482,7 +482,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
       builder: (context) {
         final localizations = AppLocalizations.of(context);
         return AlertDialog(
-          title: Text(localizations?.deleteRecipe ?? "Delete Recipe"),
+          title: Text(localizations?.deleteRecipe ?? "Delete recipe"),
           content: Text(
             "${localizations?.areYouSureDeleteRecipe ?? "Are you sure you want to delete"} \"${recipe.title}\"? ${localizations?.thisActionCannotBeUndone ?? "This action cannot be undone."}",
           ),
@@ -571,7 +571,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     if (isOwner) ...[
                       _AppBarIconButton(
                         icon: Icons.edit,
-                        tooltip: AppLocalizations.of(context)?.editRecipe ?? "Edit Recipe",
+                        tooltip: AppLocalizations.of(context)?.editRecipe ?? "Edit recipe",
                         onPressed: () async {
                           final result = await Navigator.of(context).push(
                             MaterialPageRoute(
@@ -589,14 +589,14 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       ),
                       _AppBarIconButton(
                         icon: Icons.delete_outline,
-                        tooltip: AppLocalizations.of(context)?.deleteRecipe ?? "Delete Recipe",
+                        tooltip: AppLocalizations.of(context)?.deleteRecipe ?? "Delete recipe",
                         onPressed: () => _showDeleteConfirmation(context, r),
                       ),
                     ],
                     if (!isOwner && widget.auth != null && r != null)
                       _AppBarIconButton(
                         icon: Icons.flag_outlined,
-                        tooltip: AppLocalizations.of(context)?.reportRecipe ?? "Report Recipe",
+                        tooltip: AppLocalizations.of(context)?.reportRecipe ?? "Report recipe",
                         onPressed: _handleReportRecipe,
                       ),
                   ],
@@ -1340,7 +1340,7 @@ class _NutritionPanelState extends State<_NutritionPanel> {
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          localizations?.nutritionFacts ?? "Nutrition Facts",
+                          localizations?.nutritionFacts ?? "Nutrition facts",
                           style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                         ),
                       ),
@@ -1469,7 +1469,7 @@ class _NutritionBottomSheet extends StatelessWidget {
                               Icon(Icons.local_fire_department_rounded, size: 20, color: primary),
                               const SizedBox(width: 8),
                               Text(
-                                localizations?.nutritionFacts ?? 'Nutrition Facts',
+                                localizations?.nutritionFacts ?? 'Nutrition facts',
                                 style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
                               ),
                             ],

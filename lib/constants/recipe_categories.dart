@@ -62,7 +62,7 @@ final List<RecipeCategory> recipeCategories = [
   RecipeCategory(
     tag: "quick-meals",
     icon: Icons.timer_outlined,
-    getLabel: (l) => l?.categoryQuickMeals ?? "Quick Meals",
+    getLabel: (l) => l?.categoryQuickMeals ?? "Quick meals",
   ),
   RecipeCategory(
     tag: "healthy",

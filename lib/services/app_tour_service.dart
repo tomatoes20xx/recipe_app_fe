@@ -87,7 +87,7 @@ class AppTourService {
             align: ContentAlign.top,
             builder: (context, controller) => _buildContent(
               context,
-              title: localizations?.tourSearchTitle ?? "Search Recipes 🔍",
+              title: localizations?.tourSearchTitle ?? "Search recipes 🔍",
               description: localizations?.tourSearchDescription ??
                   "Find recipes by name, ingredients, or cuisine type. You can also filter by dietary preferences!",
             ),
@@ -109,7 +109,7 @@ class AppTourService {
             align: ContentAlign.top,
             builder: (context, controller) => _buildContent(
               context,
-              title: localizations?.tourCreateTitle ?? "Share Your Recipes ✨",
+              title: localizations?.tourCreateTitle ?? "Share your recipes ✨",
               description: localizations?.tourCreateDescription ??
                   "Tap here to create and share your own recipes with the community. Add photos, ingredients, and steps!",
             ),
@@ -131,7 +131,7 @@ class AppTourService {
             align: ContentAlign.top,
             builder: (context, controller) => _buildContent(
               context,
-              title: localizations?.tourNotificationsTitle ?? "Stay Updated 🔔",
+              title: localizations?.tourNotificationsTitle ?? "Stay updated 🔔",
               description: localizations?.tourNotificationsDescription ??
                   "Get notified when someone likes your recipes, follows you, or comments on your posts!",
             ),

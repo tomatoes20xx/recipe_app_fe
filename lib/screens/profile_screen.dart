@@ -206,7 +206,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text(localizations?.blockUser ?? "Block User"),
+          title: Text(localizations?.blockUser ?? "Block user"),
           content: Text(
             localizations?.blockUserConfirm(profile.username) ??
                 "Are you sure you want to block @${profile.username}?",
@@ -460,7 +460,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               leading: Icon(Icons.flag_outlined,
                   color: Theme.of(context).colorScheme.error),
               title: Text(
-                AppLocalizations.of(context)?.reportUser ?? "Report User",
+                AppLocalizations.of(context)?.reportUser ?? "Report user",
                 style:
                     TextStyle(color: Theme.of(context).colorScheme.error),
               ),
@@ -479,9 +479,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: Text(
                 _userProfile?.viewerIsBlocked == true
                     ? (AppLocalizations.of(context)?.unblockUser ??
-                        "Unblock User")
+                        "Unblock user")
                     : (AppLocalizations.of(context)?.blockUser ??
-                        "Block User"),
+                        "Block user"),
                 style:
                     TextStyle(color: Theme.of(context).colorScheme.error),
               ),

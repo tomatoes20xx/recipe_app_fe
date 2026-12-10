@@ -207,7 +207,7 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
     final name = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(localizations?.createCollection ?? "Create Collection"),
+        title: Text(localizations?.createCollection ?? "Create collection"),
         content: TextField(
           controller: nameController,
           autofocus: true,
@@ -303,7 +303,7 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
               child: Row(
                 children: [
                   Text(
-                    localizations?.addToCollection ?? "Add to Collection",
+                    localizations?.addToCollection ?? "Add to collection",
                     style: theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -410,7 +410,7 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
         ),
       ),
       title: Text(
-        localizations?.regularBookmarks ?? "Regular Bookmarks",
+        localizations?.regularBookmarks ?? "Regular bookmarks",
         style: isSelected
             ? TextStyle(
                 color: theme.colorScheme.primary,
@@ -506,7 +506,7 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
         ),
       ),
       title: Text(
-        localizations?.removeBookmark ?? "Remove Bookmark",
+        localizations?.removeBookmark ?? "Remove bookmark",
         style: TextStyle(
           color: theme.colorScheme.error,
           fontWeight: FontWeight.w600,
