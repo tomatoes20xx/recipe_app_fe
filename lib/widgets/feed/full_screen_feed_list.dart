@@ -5,6 +5,7 @@ import "../../auth/auth_controller.dart";
 import "../../feed/feed_controller.dart";
 import "../../localization/app_localizations.dart";
 import "../../shopping/shopping_list_controller.dart";
+import "../../utils/error_utils.dart";
 import "../empty_state_widget.dart";
 import "../native_ad_card_widget.dart";
 import "full_screen_feed_card.dart";
@@ -71,7 +72,7 @@ class _FullScreenFeedListState extends State<FullScreenFeedList> {
 
     if (widget.feed.error != null && widget.feed.items.isEmpty) {
       return ErrorStateWidget(
-        message: widget.feed.error!,
+        message: ErrorUtils.getUserFriendlyMessage(widget.feed.error, context),
         onRetry: widget.feed.loadInitial,
       );
     }

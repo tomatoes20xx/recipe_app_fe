@@ -141,7 +141,7 @@ class _FollowersScreenState extends State<FollowersScreen> {
       final localizations = AppLocalizations.of(context);
       final errorMessage = controller.error == "followersListPrivate"
           ? (localizations?.followersListPrivate ?? "This user's followers list is private")
-          : controller.error!;
+          : ErrorUtils.getUserFriendlyMessage(controller.error, context);
       return ErrorStateWidget(
         message: errorMessage,
         onRetry: () => controller.loadInitial(),

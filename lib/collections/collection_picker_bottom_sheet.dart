@@ -32,7 +32,7 @@ class _CollectionPickerSheetState extends State<_CollectionPickerSheet> {
   late final CollectionApi _api;
   List<Collection> _collections = [];
   bool _isLoading = true;
-  String? _error;
+  Object? _error;
 
   @override
   void initState() {
@@ -58,7 +58,7 @@ class _CollectionPickerSheetState extends State<_CollectionPickerSheet> {
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = e.toString();
+          _error = e;
           _isLoading = false;
         });
       }
@@ -168,7 +168,7 @@ class _CollectionPickerSheetState extends State<_CollectionPickerSheet> {
                 padding: const EdgeInsets.all(32),
                 child: Column(
                   children: [
-                    Text(_error!,
+                    Text(ErrorUtils.getUserFriendlyMessage(_error, context),
                         style: TextStyle(color: theme.colorScheme.error)),
                     const SizedBox(height: 8),
                     TextButton(

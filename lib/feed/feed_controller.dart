@@ -227,7 +227,7 @@ class FeedController extends PaginatedListController<feed_models.FeedItem> {
       return null;
     } catch (e) {
       updateItemAt(i, old);
-      error = e.toString();
+      error = e;
       notifyListeners();
       return e;
     }
@@ -250,7 +250,7 @@ class FeedController extends PaginatedListController<feed_models.FeedItem> {
       return null;
     } catch (e) {
       updateItemAt(i, old);
-      error = e.toString();
+      error = e;
       notifyListeners();
       return e;
     }

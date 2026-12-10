@@ -580,7 +580,7 @@ class _AllSavedTabState extends State<_AllSavedTab>
 
     if (controller.error != null && controller.items.isEmpty) {
       return ErrorStateWidget(
-        message: controller.error!,
+        message: ErrorUtils.getUserFriendlyMessage(controller.error, context),
         onRetry: () => controller.loadInitial(),
       );
     }
@@ -820,7 +820,7 @@ class _CollectionsTabState extends State<_CollectionsTab>
 
     if (controller.error != null && controller.items.isEmpty) {
       return ErrorStateWidget(
-        message: controller.error!,
+        message: ErrorUtils.getUserFriendlyMessage(controller.error, context),
         onRetry: () => controller.loadCollections(),
       );
     }

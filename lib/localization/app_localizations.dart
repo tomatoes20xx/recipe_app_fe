@@ -561,6 +561,9 @@ class AppLocalizations {
   String get passwordNeedsUppercase => _localizedValues[locale.languageCode]?["passwordNeedsUppercase"] ?? "Password must contain at least one uppercase letter (A-Z)";
   String get passwordNeedsLowercase => _localizedValues[locale.languageCode]?["passwordNeedsLowercase"] ?? "Password must contain at least one lowercase letter (a-z)";
   String get passwordNeedsNumber => _localizedValues[locale.languageCode]?["passwordNeedsNumber"] ?? "Password must contain at least one number (0-9)";
+  String get passwordNeedsSpecial => _localizedValues[locale.languageCode]?["passwordNeedsSpecial"] ?? "Password must contain at least one special character (e.g. ! @ # ?)";
+  String get invalidCredentials => _localizedValues[locale.languageCode]?["invalidCredentials"] ?? "Incorrect email or password.";
+  String get emailOrUsernameTaken => _localizedValues[locale.languageCode]?["emailOrUsernameTaken"] ?? "This email or username is already taken.";
   String get passwordResetSuccess => _localizedValues[locale.languageCode]?["passwordResetSuccess"] ?? "Password reset successfully!";
   String get pleaseEnterResetCode => _localizedValues[locale.languageCode]?["pleaseEnterResetCode"] ?? "Please enter the reset code";
   String get pleaseEnterPassword => _localizedValues[locale.languageCode]?["pleaseEnterPassword"] ?? "Please enter a password";
@@ -1505,6 +1508,9 @@ class AppLocalizations {
       "passwordNeedsUppercase": "Password must contain at least one uppercase letter (A-Z)",
       "passwordNeedsLowercase": "Password must contain at least one lowercase letter (a-z)",
       "passwordNeedsNumber": "Password must contain at least one number (0-9)",
+      "passwordNeedsSpecial": "Password must contain at least one special character (e.g. ! @ # ?)",
+      "invalidCredentials": "Incorrect email or password.",
+      "emailOrUsernameTaken": "This email or username is already taken.",
       "passwordResetSuccess": "Password reset successfully!",
       "pleaseEnterResetCode": "Please enter the reset code",
       "pleaseEnterPassword": "Please enter a password",
@@ -2457,6 +2463,9 @@ class AppLocalizations {
       "passwordNeedsUppercase": "პაროლი უნდა შეიცავდეს მინიმუმ ერთ დიდ ასოს (A-Z)",
       "passwordNeedsLowercase": "პაროლი უნდა შეიცავდეს მინიმუმ ერთ პატარა ასოს (a-z)",
       "passwordNeedsNumber": "პაროლი უნდა შეიცავდეს მინიმუმ ერთ ციფრს (0-9)",
+      "passwordNeedsSpecial": "პაროლი უნდა შეიცავდეს მინიმუმ ერთ სპეციალურ სიმბოლოს (მაგ. ! @ # ?)",
+      "invalidCredentials": "ელფოსტა ან პაროლი არასწორია.",
+      "emailOrUsernameTaken": "ეს ელფოსტა ან მომხმარებლის სახელი უკვე დაკავებულია.",
       "passwordResetSuccess": "პაროლი წარმატებით აღდგა!",
       "pleaseEnterResetCode": "შეიყვანე აღდგენის კოდი",
       "pleaseEnterPassword": "შეიყვანე პაროლი",

@@ -50,7 +50,7 @@ class TrendingRecipesController extends PaginatedListController<FeedItem> {
       }
     } catch (e) {
       updateItemAt(i, old);
-      error = e.toString();
+      error = e;
       notifyListeners();
     }
   }
@@ -70,7 +70,7 @@ class TrendingRecipesController extends PaginatedListController<FeedItem> {
       }
     } catch (e) {
       updateItemAt(i, old);
-      error = e.toString();
+      error = e;
       notifyListeners();
     }
   }

@@ -51,7 +51,9 @@ class _LoginScreenState extends State<LoginScreen>
   bool _rememberMe = false;
   bool _termsAccepted = false;
   bool _isSubmitting = false;
-  String? error;
+
+  /// A message, or an ApiException that the build localizes via ErrorUtils.
+  Object? error;
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
@@ -149,6 +151,46 @@ class _LoginScreenState extends State<LoginScreen>
     }
   }
 
+  /// The text shown for [error] in the app language. Client-side messages are
+  /// already localized; the auth routes' own answers (wrong password, taken
+  /// email or username, rejected fields) get their own strings, and anything
+  /// else (rate limit, network, server) goes through ErrorUtils.
+  String _errorText(Object error, AppLocalizations? l) {
+    if (error is ApiException) {
+      switch (error.statusCode) {
+        case 401:
+          return l?.invalidCredentials ?? "Incorrect email or password.";
+        case 409:
+          return l?.emailOrUsernameTaken ?? "This email or username is already taken.";
+        case 400:
+          return _fieldErrorText(error, l) ??
+              (l?.invalidInput ?? "Invalid input. Please check your data and try again.");
+      }
+    }
+    return ErrorUtils.getUserFriendlyMessage(error, context);
+  }
+
+  /// Maps a 400's zod `details.fieldErrors` to the field the user can fix.
+  String? _fieldErrorText(ApiException e, AppLocalizations? l) {
+    final body = e.details;
+    final details = body is Map ? body["details"] : null;
+    final fields = details is Map ? details["fieldErrors"] : null;
+    if (fields is! Map || fields.isEmpty) return null;
+    if (fields.containsKey("email")) {
+      return l?.invalidEmail ?? "Please enter a valid email address";
+    }
+    if (fields.containsKey("password")) return _validatePassword(_passwordController.text);
+    if (fields.containsKey("username")) {
+      return _usernameController.text.trim().length < 3
+          ? (l?.usernameTooShort ?? "Username must be at least 3 characters")
+          : (l?.usernameTooLong ?? "Username must be at most 30 characters");
+    }
+    return null;
+  }
+
+  String _somethingWentWrong() =>
+      AppLocalizations.of(context)?.somethingWentWrong ?? "Something went wrong.";
+
   /// Signed in: hand control back to whoever opened this screen.
   void _finish() {
     if (mounted && widget.auth.isLoggedIn) Navigator.of(context).pop(true);
@@ -188,9 +230,9 @@ class _LoginScreenState extends State<LoginScreen>
         showBannedDialog(context);
         return;
       }
-      setState(() => error = e.message);
+      if (mounted) setState(() => error = e);
     } catch (_) {
-      setState(() => error = "Something went wrong.");
+      if (mounted) setState(() => error = _somethingWentWrong());
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }
@@ -211,6 +253,10 @@ class _LoginScreenState extends State<LoginScreen>
     }
     if (!password.contains(RegExp(r'[0-9]'))) {
       return localizations?.passwordNeedsNumber ?? "Password must contain at least one number (0-9)";
+    }
+    // Same set as passwordSchema in recipe_app_be/api/src/auth.ts.
+    if (!password.contains(RegExp(r"""[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>/?]"""))) {
+      return localizations?.passwordNeedsSpecial ?? "Password must contain at least one special character (e.g. ! @ # ?)";
     }
     return null;
   }
@@ -260,9 +306,9 @@ class _LoginScreenState extends State<LoginScreen>
       );
       _finish();
     } on ApiException catch (e) {
-      setState(() => error = e.message);
+      if (mounted) setState(() => error = e);
     } catch (_) {
-      setState(() => error = "Something went wrong.");
+      if (mounted) setState(() => error = _somethingWentWrong());
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }
@@ -332,7 +378,7 @@ class _LoginScreenState extends State<LoginScreen>
                   if (error != null) ...[
                     const SizedBox(height: 16),
                     Text(
-                      error!,
+                      _errorText(error!, localizations),
                       style: TextStyle(color: theme.colorScheme.error),
                       textAlign: TextAlign.center,
                     ),

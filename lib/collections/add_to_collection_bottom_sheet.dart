@@ -56,7 +56,7 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
   String? _currentCollectionId;
   bool _isBookmarked = false;
   bool _isLoading = true;
-  String? _error;
+  Object? _error;
   String? _processingId;
   bool _didChange = false;
 
@@ -100,7 +100,7 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = e.toString();
+          _error = e;
           _isLoading = false;
         });
       }
@@ -323,7 +323,7 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
                 padding: const EdgeInsets.all(32),
                 child: Column(
                   children: [
-                    Text(_error!,
+                    Text(ErrorUtils.getUserFriendlyMessage(_error, context),
                         style:
                             TextStyle(color: theme.colorScheme.error)),
                     const SizedBox(height: 8),

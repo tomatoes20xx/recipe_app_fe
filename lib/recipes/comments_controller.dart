@@ -14,7 +14,7 @@ class CommentsController extends ChangeNotifier {
 
   /// Set only when the list itself failed to load. A failed post or delete is
   /// rethrown to the caller instead, so it doesn't replace the list.
-  String? error;
+  Object? error;
 
   Future<void> load() async {
     isLoading = true;
@@ -26,7 +26,7 @@ class CommentsController extends ChangeNotifier {
       final loadedComments = await recipeApi.getComments(recipeId);
       comments.addAll(loadedComments);
     } catch (e) {
-      error = e.toString();
+      error = e;
     } finally {
       isLoading = false;
       notifyListeners();

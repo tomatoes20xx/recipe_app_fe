@@ -10,7 +10,7 @@ class CollectionsController extends ChangeNotifier {
 
   List<Collection> items = [];
   bool isLoading = false;
-  String? error;
+  Object? error;
 
   String? searchQuery;
   String sort = 'newest';
@@ -36,7 +36,7 @@ class CollectionsController extends ChangeNotifier {
       );
       items = res.items;
     } catch (e) {
-      error = e.toString();
+      error = e;
     } finally {
       isLoading = false;
       notifyListeners();

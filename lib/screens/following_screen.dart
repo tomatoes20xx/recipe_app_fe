@@ -143,7 +143,7 @@ class _FollowingScreenState extends State<FollowingScreen> {
       final localizations = AppLocalizations.of(context);
       final errorMessage = controller.error == "followingListPrivate"
           ? (localizations?.followingListPrivate ?? "This user's following list is private")
-          : controller.error!;
+          : ErrorUtils.getUserFriendlyMessage(controller.error, context);
       return ErrorStateWidget(
         message: errorMessage,
         onRetry: () => controller.loadInitial(),

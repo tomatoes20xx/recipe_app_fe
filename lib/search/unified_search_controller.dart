@@ -34,7 +34,7 @@ class UnifiedSearchController extends ChangeNotifier {
   bool isLoading = false;
   bool isLoadingMoreUsers = false;
   bool isLoadingMoreRecipes = false;
-  String? error;
+  Object? error;
 
   /// The query the backend actually searched for, when it corrected a typo.
   String? correctedQuery;
@@ -124,7 +124,7 @@ class UnifiedSearchController extends ChangeNotifier {
         await loadRecentSearches();
       }
     } catch (e) {
-      if (recipesGen == _recipesGen) error = e.toString();
+      if (recipesGen == _recipesGen) error = e;
     } finally {
       // A newer search, filter change or clear owns the loading state now.
       if (recipesGen == _recipesGen) isLoading = false;
@@ -161,7 +161,7 @@ class UnifiedSearchController extends ChangeNotifier {
       usersNextCursor = res.users.nextCursor;
       usersHasMore = res.users.hasMore;
     } catch (e) {
-      if (gen == _usersGen) error = e.toString();
+      if (gen == _usersGen) error = e;
     } finally {
       if (gen == _usersGen) isLoadingMoreUsers = false;
       _notify();
@@ -195,7 +195,7 @@ class UnifiedSearchController extends ChangeNotifier {
       recipesNextCursor = res.recipes.nextCursor;
       recipesHasMore = res.recipes.hasMore;
     } catch (e) {
-      if (gen == _recipesGen) error = e.toString();
+      if (gen == _recipesGen) error = e;
     } finally {
       if (gen == _recipesGen) isLoadingMoreRecipes = false;
       _notify();
@@ -237,7 +237,7 @@ class UnifiedSearchController extends ChangeNotifier {
       correctedQuery = res.recipes.correctedQuery;
       relaxedResults = res.recipes.relaxed;
     } catch (e) {
-      if (gen == _recipesGen) error = e.toString();
+      if (gen == _recipesGen) error = e;
     } finally {
       if (gen == _recipesGen) isLoading = false;
       _notify();

@@ -14,7 +14,9 @@ abstract class PaginatedListController<T> extends ChangeNotifier {
   String? nextCursor;
   bool isLoading = false;
   bool isLoadingMore = false;
-  String? error;
+
+  /// The raw error, so the screen can localize it (ErrorUtils maps status codes).
+  Object? error;
   int limit = 20;
 
   bool _disposed = false;
@@ -84,7 +86,7 @@ abstract class PaginatedListController<T> extends ChangeNotifier {
   /// Called when fetchPage throws. Override to customise error handling.
   @protected
   void onFetchError(Object e) {
-    error = e.toString();
+    error = e;
   }
 
   /// Actual load logic, without the isLoading guard.

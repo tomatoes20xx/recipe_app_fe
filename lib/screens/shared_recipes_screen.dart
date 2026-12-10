@@ -161,7 +161,7 @@ class _SharedRecipesScreenState extends State<SharedRecipesScreen> {
 
             if (controller.error != null && controller.items.isEmpty) {
               return ErrorStateWidget(
-                message: controller.error!,
+                message: ErrorUtils.getUserFriendlyMessage(controller.error, context),
                 onRetry: () => controller.refresh(),
               );
             }

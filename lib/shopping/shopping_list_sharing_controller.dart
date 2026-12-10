@@ -17,12 +17,12 @@ class ShoppingListSharingController extends ChangeNotifier {
   List<SharedWithUser> _sharedWith = [];
   bool _isLoading = false;
   bool _isSharing = false;
-  String? _error;
+  Object? _error;
 
   List<SharedWithUser> get sharedWith => _sharedWith;
   bool get isLoading => _isLoading;
   bool get isSharing => _isSharing;
-  String? get error => _error;
+  Object? get error => _error;
   int get sharedCount => _sharedWith.length;
 
   /// Check if shopping list is shared with a specific user
@@ -63,7 +63,7 @@ class ShoppingListSharingController extends ChangeNotifier {
       });
       _error = null;
     } catch (e) {
-      _error = e.toString();
+      _error = e;
       _sharedWith = [];
     } finally {
       _isLoading = false;
@@ -99,7 +99,7 @@ class ShoppingListSharingController extends ChangeNotifier {
 
       _error = null;
     } catch (e) {
-      _error = e.toString();
+      _error = e;
       rethrow;
     } finally {
       _isSharing = false;
@@ -134,7 +134,7 @@ class ShoppingListSharingController extends ChangeNotifier {
     } catch (e) {
       // Rollback on error
       _sharedWith = List.from(_sharedWith)..insert(userIndex, removedUser);
-      _error = e.toString();
+      _error = e;
       rethrow;
     } finally {
       _isSharing = false;

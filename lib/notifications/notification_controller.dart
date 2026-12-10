@@ -16,7 +16,7 @@ class NotificationController extends ChangeNotifier {
 
   bool isLoading = false;
   bool isLoadingMore = false;
-  String? error;
+  Object? error;
 
   int limit = 20;
 
@@ -38,7 +38,7 @@ class NotificationController extends ChangeNotifier {
       nextCursor = res.nextCursor;
       unreadCount = res.unreadCount;
     } catch (e) {
-      error = e.toString();
+      error = e;
     } finally {
       isLoading = false;
       _notify();
@@ -64,7 +64,7 @@ class NotificationController extends ChangeNotifier {
       nextCursor = res.nextCursor;
       unreadCount = res.unreadCount;
     } catch (e) {
-      error = e.toString();
+      error = e;
     } finally {
       isLoadingMore = false;
       _notify();

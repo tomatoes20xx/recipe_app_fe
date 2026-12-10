@@ -441,7 +441,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
 
     if (_controller.error != null && _controller.items.isEmpty) {
       return ErrorStateWidget(
-        message: _controller.error!,
+        message: ErrorUtils.getUserFriendlyMessage(_controller.error, context),
         onRetry: () => _controller.loadInitial(),
       );
     }

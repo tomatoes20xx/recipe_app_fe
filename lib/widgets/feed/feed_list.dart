@@ -8,6 +8,7 @@ import "../../feed/feed_controller.dart";
 import "../../localization/app_localizations.dart";
 import "../../recipes/recipe_detail_screen.dart";
 import "../../shopping/shopping_list_controller.dart";
+import "../../utils/error_utils.dart";
 import "../empty_state_widget.dart";
 import "../native_ad_card_widget.dart";
 import "feed_card.dart";
@@ -102,7 +103,7 @@ class _FeedListState extends State<FeedList> {
         children: [
           const SizedBox(height: 120),
           ErrorStateWidget(
-            message: feed.error!,
+            message: ErrorUtils.getUserFriendlyMessage(feed.error, context),
             onRetry: feed.loadInitial,
           ),
         ],

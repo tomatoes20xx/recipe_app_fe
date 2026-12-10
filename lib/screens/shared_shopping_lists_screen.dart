@@ -77,7 +77,6 @@ class _SharedShoppingListsScreenState extends State<SharedShoppingListsScreen> {
   }
 
   Future<void> _dismissAllFromUser(String ownerId) async {
-    final localizations = AppLocalizations.of(context);
     try {
       await controller.dismissAllFromUser(ownerId);
     } catch (e) {
@@ -123,7 +122,7 @@ class _SharedShoppingListsScreenState extends State<SharedShoppingListsScreen> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 32),
                       child: Text(
-                        controller.error!,
+                        ErrorUtils.getUserFriendlyMessage(controller.error, context),
                         style: theme.textTheme.bodySmall,
                         textAlign: TextAlign.center,
                       ),

@@ -1,12 +1,11 @@
 import "package:flutter/material.dart";
-import "package:cached_network_image/cached_network_image.dart";
 
 import "../../api/api_client.dart";
 import "../../auth/auth_controller.dart";
-import "../../config.dart";
 import "../../localization/app_localizations.dart";
 import "../../users/user_api.dart";
 import "../../users/user_models.dart";
+import "../../utils/error_utils.dart";
 import "../../utils/ui_utils.dart";
 import "../common/app_bottom_sheet.dart";
 
@@ -59,7 +58,7 @@ class _FollowerSelectionBottomSheetState extends State<_FollowerSelectionBottomS
   List<UserSearchResult> _followers = [];
   List<UserSearchResult> _filteredFollowers = [];
   bool _isLoading = true;
-  String? _error;
+  Object? _error;
 
   final Set<String> _selectedUserIds = {};
   String _shareType = "read_only"; // For shopping lists
@@ -90,7 +89,7 @@ class _FollowerSelectionBottomSheetState extends State<_FollowerSelectionBottomS
       });
     } catch (e) {
       setState(() {
-        _error = e.toString();
+        _error = e;
         _isLoading = false;
       });
     }
@@ -322,7 +321,7 @@ class _FollowerSelectionBottomSheetState extends State<_FollowerSelectionBottomS
             ),
             const SizedBox(height: 8),
             Text(
-              _error!,
+              ErrorUtils.getUserFriendlyMessage(_error, context),
               style: theme.textTheme.bodySmall,
               textAlign: TextAlign.center,
             ),

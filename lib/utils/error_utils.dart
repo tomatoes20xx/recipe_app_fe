@@ -89,7 +89,17 @@ class ErrorUtils {
       case 503:
         return localizations?.serverError ?? "Server error. Please try again later.";
       case 0:
-        // Network/connection error
+        // Network/connection error. ApiClient throws these with an
+        // ApiErrorKeys sentinel as the message.
+        switch (e.message) {
+          case ApiErrorKeys.noInternet:
+          case ApiErrorKeys.networkError:
+            return localizations?.unableToConnect ?? "Unable to connect to the server. Please check your internet connection.";
+          case ApiErrorKeys.requestTimeout:
+            return localizations?.requestTimedOut ?? "Request timed out. Please try again.";
+          case ApiErrorKeys.uploadCancelled:
+            return localizations?.uploadCancelled ?? "Upload was cancelled. Please try again.";
+        }
         if (e.message.contains("Connection failed") || e.message.contains("Network error")) {
           return localizations?.unableToConnect ?? "Unable to connect to the server. Please check your internet connection.";
         }

@@ -51,7 +51,7 @@ class PopularRecipesController extends PaginatedListController<FeedItem> {
       }
     } catch (e) {
       updateItemAt(i, old);
-      error = e.toString();
+      error = e;
       notifyListeners();
     }
   }
@@ -71,7 +71,7 @@ class PopularRecipesController extends PaginatedListController<FeedItem> {
       }
     } catch (e) {
       updateItemAt(i, old);
-      error = e.toString();
+      error = e;
       notifyListeners();
     }
   }

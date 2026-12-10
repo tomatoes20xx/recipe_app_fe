@@ -48,7 +48,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   bool _isLoadingProfile = false;
   bool _isFollowing = false;
   UserProfile? _userProfile;
-  String? _error;
+  Object? _error;
 
   late final UserRecipesController _recipesController;
 
@@ -109,7 +109,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       });
     } catch (e) {
       setState(() {
-        _error = e.toString();
+        _error = e;
         _isLoadingProfile = false;
       });
     }
@@ -295,7 +295,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         body: _isLoadingProfile
             ? Center(child: CircularProgressIndicator(color: t.brandInk))
             : ErrorStateWidget(
-                message: _error ?? (l?.userNotFound ?? "User not found"),
+                message: _error == null ||
+                        (_error is ApiException && (_error as ApiException).statusCode == 404)
+                    ? (l?.userNotFound ?? "User not found")
+                    : ErrorUtils.getUserFriendlyMessage(_error, context),
                 onRetry: _loadUserProfile,
               ),
       );
@@ -514,7 +517,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (controller.error != null && items.isEmpty) {
       return [
         SliverToBoxAdapter(
-          child: ErrorStateWidget(message: controller.error!, onRetry: controller.loadInitial),
+          child: ErrorStateWidget(
+            message: ErrorUtils.getUserFriendlyMessage(controller.error, context),
+            onRetry: controller.loadInitial,
+          ),
         ),
       ];
     }

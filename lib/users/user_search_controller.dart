@@ -14,7 +14,7 @@ class UserSearchController extends ChangeNotifier {
 
   bool isLoading = false;
   bool isLoadingMore = false;
-  String? error;
+  Object? error;
 
   int limit = 20;
 
@@ -40,7 +40,7 @@ class UserSearchController extends ChangeNotifier {
       items.addAll(res.items);
       nextCursor = res.nextCursor;
     } catch (e) {
-      error = e.toString();
+      error = e;
     } finally {
       isLoading = false;
       notifyListeners();
@@ -64,7 +64,7 @@ class UserSearchController extends ChangeNotifier {
       items.addAll(res.items);
       nextCursor = res.nextCursor;
     } catch (e) {
-      error = e.toString();
+      error = e;
     } finally {
       isLoadingMore = false;
       notifyListeners();
@@ -103,7 +103,7 @@ class UserSearchController extends ChangeNotifier {
     } catch (e) {
       // Rollback on error
       items[i] = old;
-      error = e.toString();
+      error = e;
       notifyListeners();
     }
   }

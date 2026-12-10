@@ -70,6 +70,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
       passwordError = localizations?.passwordNeedsLowercase ?? "Password must contain at least one lowercase letter (a-z)";
     } else if (!password.contains(RegExp(r'[0-9]'))) {
       passwordError = localizations?.passwordNeedsNumber ?? "Password must contain at least one number (0-9)";
+    } else if (!password.contains(RegExp(r"""[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>/?]"""))) {
+      // Same set as passwordSchema in recipe_app_be/api/src/auth.ts.
+      passwordError = localizations?.passwordNeedsSpecial ?? "Password must contain at least one special character (e.g. ! @ # ?)";
     }
 
     final confirmError = password != confirmPassword
@@ -221,6 +224,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     },
                   ),
                   errorText: _passwordError,
+                  // The password rules are long in Georgian; don't cut them off.
+                  errorMaxLines: 3,
                 ),
               ),
               const SizedBox(height: 16),

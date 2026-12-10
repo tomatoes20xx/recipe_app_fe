@@ -22,12 +22,12 @@ class SharedUserShoppingListController extends ChangeNotifier {
   SharedUserShoppingList? _list;
   bool _isLoading = false;
   bool _isUpdating = false;
-  String? _error;
+  Object? _error;
 
   SharedUserShoppingList? get list => _list;
   bool get isLoading => _isLoading;
   bool get isUpdating => _isUpdating;
-  String? get error => _error;
+  Object? get error => _error;
   bool get canEdit => shareType == "collaborative";
   bool get isEmpty => _list == null || _list!.items.isEmpty;
 
@@ -43,7 +43,7 @@ class SharedUserShoppingListController extends ChangeNotifier {
       _list = await shoppingListApi.getUserShoppingList(userId);
       _error = null;
     } catch (e) {
-      _error = e.toString();
+      _error = e;
       _list = null;
     } finally{
       _isLoading = false;
@@ -104,7 +104,7 @@ class SharedUserShoppingListController extends ChangeNotifier {
         items: rolledBackItems,
       );
 
-      _error = e.toString();
+      _error = e;
       rethrow;
     } finally {
       _isUpdating = false;

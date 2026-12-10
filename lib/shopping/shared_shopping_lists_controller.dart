@@ -41,11 +41,11 @@ class SharedShoppingListsController extends ChangeNotifier {
   List<SharedRecipeShoppingList> _allShares = [];
   List<UserShares> _groupedShares = [];
   bool _isLoading = false;
-  String? _error;
+  Object? _error;
 
   List<UserShares> get lists => _groupedShares;
   bool get isLoading => _isLoading;
-  String? get error => _error;
+  Object? get error => _error;
   bool get isEmpty => _groupedShares.isEmpty;
 
   /// Load shopping lists shared with the current user
@@ -61,7 +61,7 @@ class SharedShoppingListsController extends ChangeNotifier {
       _groupSharesByUser();
       _error = null;
     } catch (e) {
-      _error = e.toString();
+      _error = e;
       _allShares = [];
       _groupedShares = [];
     } finally {
