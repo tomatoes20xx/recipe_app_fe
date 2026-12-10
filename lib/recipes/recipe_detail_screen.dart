@@ -1076,12 +1076,15 @@ class _IngredientsPlaceholder extends StatelessWidget {
 // Error View widget
 class _ErrorView extends StatelessWidget {
   const _ErrorView({required this.error, required this.onRetry});
-  final String error;
+  final Object error;
   final Future<void> Function() onRetry;
 
   @override
   Widget build(BuildContext context) {
-    return ErrorStateWidget(message: error, onRetry: () => onRetry());
+    return ErrorStateWidget(
+      message: ErrorUtils.getUserFriendlyMessage(error, context),
+      onRetry: () => onRetry(),
+    );
   }
 }
 

@@ -10,7 +10,8 @@ class RecipeDetailController extends ChangeNotifier {
   final String recipeId;
 
   bool isLoading = false;
-  String? error;
+  /// The raw error, so the screen can localize it (ErrorUtils maps status codes).
+  Object? error;
   RecipeDetail? recipe;
 
   Future<void> load() async {
@@ -21,7 +22,7 @@ class RecipeDetailController extends ChangeNotifier {
     try {
       recipe = await api.getRecipeDetail(recipeId);
     } catch (e) {
-      error = e.toString();
+      error = e;
     } finally {
       isLoading = false;
       notifyListeners();
