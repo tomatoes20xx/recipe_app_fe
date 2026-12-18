@@ -1606,6 +1606,8 @@ class _NutritionIngredientRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final found = ingredient.isFound;
+    final noAmount = ingredient.hasNoAmount;
+    final orange = Colors.orange.shade600;
     final gram = localizations?.gram ?? 'g';
 
     final grams = ingredient.grams != null ? (ingredient.grams! * scaleFactor).round() : null;
@@ -1620,8 +1622,11 @@ class _NutritionIngredientRow extends StatelessWidget {
       decoration: BoxDecoration(
         color: found
             ? theme.colorScheme.surfaceContainerHighest
-            : theme.colorScheme.errorContainer.withValues(alpha: 0.25),
+            : noAmount
+                ? orange.withValues(alpha: 0.08)
+                : theme.colorScheme.errorContainer.withValues(alpha: 0.25),
         borderRadius: BorderRadius.circular(14),
+        border: noAmount ? Border.all(color: orange.withValues(alpha: 0.7)) : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1651,7 +1656,7 @@ class _NutritionIngredientRow extends StatelessWidget {
                     color: theme.colorScheme.primary,
                   ),
                 ),
-              if (!found) ...[
+              if (!found && !noAmount) ...[
                 if (grams != null) const SizedBox(width: 8),
                 Tooltip(
                   message: localizations?.nutritionNotFoundTooltip ?? 'We were not able to find the nutrition values for this ingredient in the USDA database',
@@ -1666,23 +1671,27 @@ class _NutritionIngredientRow extends StatelessWidget {
             ],
           ),
           if (found) ...[
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 6,
-              runSpacing: 4,
-              children: [
-                _MiniMacro(label: localizations?.protein ?? 'P', value: '$protein$gram', color: Colors.blue.shade600),
-                _MiniMacro(label: localizations?.fat ?? 'F', value: '$fat$gram', color: Colors.orange.shade600),
-                _MiniMacro(label: localizations?.carbs ?? 'C', value: '$carbs$gram', color: Colors.green.shade600),
-                _MiniMacro(label: localizations?.sugar ?? 'S', value: '$sugar$gram', color: Colors.teal.shade600),
-              ],
-            ),
+            if (ingredient.hasNutrients) ...[
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  _MiniMacro(label: localizations?.protein ?? 'P', value: '$protein$gram', color: Colors.blue.shade600),
+                  _MiniMacro(label: localizations?.fat ?? 'F', value: '$fat$gram', color: Colors.orange.shade600),
+                  _MiniMacro(label: localizations?.carbs ?? 'C', value: '$carbs$gram', color: Colors.green.shade600),
+                  _MiniMacro(label: localizations?.sugar ?? 'S', value: '$sugar$gram', color: Colors.teal.shade600),
+                ],
+              ),
+            ],
           ] else ...[
             const SizedBox(height: 4),
             Text(
-              localizations?.nutritionNotFound ?? 'Data not available',
+              noAmount
+                  ? localizations?.nutritionNoAmount ?? "The recipe doesn't give an exact amount"
+                  : localizations?.nutritionNotFound ?? 'Data not available',
               style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
+                color: noAmount ? AppTokens.of(context).warning : theme.colorScheme.onSurface.withValues(alpha: 0.45),
               ),
             ),
           ],

@@ -1012,6 +1012,7 @@ class AppLocalizations {
   String get calories => _localizedValues[locale.languageCode]?["calories"] ?? "Calories";
   String get protein => _localizedValues[locale.languageCode]?["protein"] ?? "Protein";
   String get fat => _localizedValues[locale.languageCode]?["fat"] ?? "Fat";
+  String get nutritionNoAmount => _localizedValues[locale.languageCode]?["nutritionNoAmount"] ?? "The recipe doesn't give an exact amount";
   String get carbs => _localizedValues[locale.languageCode]?["carbs"] ?? "Carbs";
   String get sugar => _localizedValues[locale.languageCode]?["sugar"] ?? "Sugar";
   String get kcal => _localizedValues[locale.languageCode]?["kcal"] ?? "kcal";
@@ -1975,6 +1976,7 @@ class AppLocalizations {
       "calories": "Calories",
       "protein": "Protein",
       "fat": "Fat",
+      "nutritionNoAmount": "The recipe doesn't give an exact amount",
       "carbs": "Carbs",
       "sugar": "Sugar",
       "kcal": "kcal",
@@ -2932,6 +2934,7 @@ class AppLocalizations {
       "protein": "ცილა",
       "fat": "ცხიმი",
       "carbs": "ნახშირწყალი",
+      "nutritionNoAmount": "რეცეპტში ზუსტი რაოდენობა არ არის მითითებული",
       "sugar": "შაქარი",
       "kcal": "კკალ",
       "gram": "გ",

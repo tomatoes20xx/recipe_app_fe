@@ -135,12 +135,20 @@ class NutritionIngredient {
     required this.status,
   });
 
-  bool get isFound => status == 'ok' &&
-      ((calories ?? 0) != 0 ||
-       (protein ?? 0) != 0 ||
-       (fat ?? 0) != 0 ||
-       (carbs ?? 0) != 0 ||
-       (sugar ?? 0) != 0);
+  /// We know the calories. Zero counts too: water, salt and soda have none.
+  bool get isFound => status == 'ok';
+
+  /// False for water, salt and soda, where a line of zeros says nothing.
+  bool get hasNutrients =>
+      (calories ?? 0) != 0 ||
+      (protein ?? 0) != 0 ||
+      (fat ?? 0) != 0 ||
+      (carbs ?? 0) != 0 ||
+      (sugar ?? 0) != 0;
+
+  /// The recipe gives no exact amount ("to taste", "a pinch" or nothing), so
+  /// there is nothing to count. Different from having no data for the food.
+  bool get hasNoAmount => status == 'no_quantity';
 
   factory NutritionIngredient.fromJson(Map<String, dynamic> json) {
     return NutritionIngredient(
