@@ -175,6 +175,11 @@ class SearchApi {
           .whereType<Map>()
           .map((c) => SearchCorrection(from: c["from"].toString(), to: c["to"].toString()))
           .toList(),
+      entries: (meta["entries"] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
+      unmatched: (meta["unmatched"] as List<dynamic>? ?? [])
+          .whereType<Map>()
+          .map((u) => UnmatchedEntry(entry: u["entry"].toString(), hasRecipes: u["has_recipes"] == true))
+          .toList(),
     );
   }
 }

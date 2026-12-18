@@ -339,10 +339,7 @@ class AppLocalizations {
   // Pantry Search (Cook with What I Have)
   String get cookWithWhatIHave => _localizedValues[locale.languageCode]?["cookWithWhatIHave"] ?? "Cook with what you have";
   String get findRecipesWithIngredients => _localizedValues[locale.languageCode]?["findRecipesWithIngredients"] ?? "Find recipes based on ingredients you have";
-  String get addIngredientsToStart => _localizedValues[locale.languageCode]?["addIngredientsToStart"] ?? "Add ingredients to start";
-  String get addIngredientsDescription => _localizedValues[locale.languageCode]?["addIngredientsDescription"] ?? "Add the ingredients you have and we'll find recipes you can make";
-  String get tryDifferentIngredients => _localizedValues[locale.languageCode]?["tryDifferentIngredients"] ?? "Try adding different ingredients or lowering the match threshold";
-  String get enterIngredient => _localizedValues[locale.languageCode]?["enterIngredient"] ?? "Enter an ingredient...";
+  String get enterIngredient => _localizedValues[locale.languageCode]?["enterIngredient"] ?? "e.g. onion, tomato";
   String get matchThreshold => _localizedValues[locale.languageCode]?["matchThreshold"] ?? "Match threshold:";
   String get findRecipes => _localizedValues[locale.languageCode]?["findRecipes"] ?? "Find recipes";
   String get missing => _localizedValues[locale.languageCode]?["missing"] ?? "Missing";
@@ -625,22 +622,14 @@ class AppLocalizations {
   String get view => _localizedValues[locale.languageCode]?["view"] ?? "View";
 
   // App Tour
-  String get tourWelcomeTitle => _localizedValues[locale.languageCode]?["tourWelcomeTitle"] ?? "Welcome to Yummy! 👋";
-  String get tourWelcomeDescription => _localizedValues[locale.languageCode]?["tourWelcomeDescription"] ?? "This is your home feed. Discover amazing recipes from the community and find your next meal inspiration!";
-  String get tourSearchTitle => _localizedValues[locale.languageCode]?["tourSearchTitle"] ?? "Search recipes 🔍";
-  String get tourSearchDescription => _localizedValues[locale.languageCode]?["tourSearchDescription"] ?? "Find recipes by name, ingredients, or cuisine type.";
-  String get tourCreateTitle => _localizedValues[locale.languageCode]?["tourCreateTitle"] ?? "Share your recipes ✨";
-  String get tourCreateDescription => _localizedValues[locale.languageCode]?["tourCreateDescription"] ?? "Tap here to create and share your own recipes with the community. Add photos, ingredients, and steps!";
-  String get tourNotificationsTitle => _localizedValues[locale.languageCode]?["tourNotificationsTitle"] ?? "Stay updated 🔔";
-  String get tourNotificationsDescription => _localizedValues[locale.languageCode]?["tourNotificationsDescription"] ?? "Get notified when someone likes your recipes, follows you, or comments on your posts!";
-  String get tourMenuTitle => _localizedValues[locale.languageCode]?["tourMenuTitle"] ?? "Your profile";
-  String get tourMenuDescription => _localizedValues[locale.languageCode]?["tourMenuDescription"] ?? "Your saved recipes, shopping list and settings are all on your profile.";
-  String get tourSortTitle => _localizedValues[locale.languageCode]?["tourSortTitle"] ?? "Sort your feed 🔽";
-  String get tourSortDescription => _localizedValues[locale.languageCode]?["tourSortDescription"] ?? "Switch between Recent (newest first) and Top (most popular) posts. Choose what matters to you!";
-  String get tourViewToggleTitle => _localizedValues[locale.languageCode]?["tourViewToggleTitle"] ?? "Switch views 👁️";
-  String get tourViewToggleDescription => _localizedValues[locale.languageCode]?["tourViewToggleDescription"] ?? "Toggle between list view and full-screen immersive view for a different browsing experience!";
-  String get tourTapToContinue => _localizedValues[locale.languageCode]?["tourTapToContinue"] ?? "Tap the highlighted area to continue";
-  String get tourAllSet => _localizedValues[locale.languageCode]?["tourAllSet"] ?? "You're all set! Enjoy using Yummy! 🎉";
+  String get tourWelcomeTitle => _localizedValues[locale.languageCode]?["tourWelcomeTitle"] ?? "Welcome to Yummy!";
+  String get tourPickIngredients => _localizedValues[locale.languageCode]?["tourPickIngredients"] ?? "What do you have at home? Pick a few and we'll show you what you can cook.";
+  String get tourShowRecipes => _localizedValues[locale.languageCode]?["tourShowRecipes"] ?? "Show recipes";
+  String get tourAnythingElse => _localizedValues[locale.languageCode]?["tourAnythingElse"] ?? "Have anything else?";
+  String get tourDoneTitle => _localizedValues[locale.languageCode]?["tourDoneTitle"] ?? "You're all set";
+  String get tourDoneDescription => _localizedValues[locale.languageCode]?["tourDoneDescription"] ?? "“Cook with what you have” is always here.";
+  String get howYummyWorks => _localizedValues[locale.languageCode]?["howYummyWorks"] ?? "How Yummy works";
+  String get gotIt => _localizedValues[locale.languageCode]?["gotIt"] ?? "Got it";
 
   // Email verification gate (bottom sheet shown before gated actions)
   String get emailGateTitle => _localizedValues[locale.languageCode]?["emailGateTitle"] ?? "Verify your email first";
@@ -1012,7 +1001,6 @@ class AppLocalizations {
   String get calories => _localizedValues[locale.languageCode]?["calories"] ?? "Calories";
   String get protein => _localizedValues[locale.languageCode]?["protein"] ?? "Protein";
   String get fat => _localizedValues[locale.languageCode]?["fat"] ?? "Fat";
-  String get nutritionNoAmount => _localizedValues[locale.languageCode]?["nutritionNoAmount"] ?? "The recipe doesn't give an exact amount";
   String get carbs => _localizedValues[locale.languageCode]?["carbs"] ?? "Carbs";
   String get sugar => _localizedValues[locale.languageCode]?["sugar"] ?? "Sugar";
   String get kcal => _localizedValues[locale.languageCode]?["kcal"] ?? "kcal";
@@ -1024,6 +1012,7 @@ class AppLocalizations {
   String get nutritionUnavailable => _localizedValues[locale.languageCode]?["nutritionUnavailable"] ?? "Nutrition data unavailable";
   String get nutritionNotFound => _localizedValues[locale.languageCode]?["nutritionNotFound"] ?? "Data not available";
   String get nutritionNotFoundTooltip => _localizedValues[locale.languageCode]?["nutritionNotFoundTooltip"] ?? "We were not able to find the nutrition values for this ingredient in the USDA database";
+  String get nutritionNoAmount => _localizedValues[locale.languageCode]?["nutritionNoAmount"] ?? "The recipe doesn't give an exact amount";
   String get perIngredient => _localizedValues[locale.languageCode]?["perIngredient"] ?? "Per ingredient";
 
   // Cook streak
@@ -1084,6 +1073,20 @@ class AppLocalizations {
   String pantryRelaxedNotice(int n) => (_localizedValues[locale.languageCode]?["pantryRelaxedNotice"] ?? "No recipe reaches {n}% — showing the closest matches").replaceAll("{n}", "$n");
   String pantryCorrection(String from, String to) => (_localizedValues[locale.languageCode]?["pantryCorrection"] ?? "Searched for “{to}” instead of “{from}”").replaceAll("{from}", from).replaceAll("{to}", to);
   String pantryStaples(String list) => (_localizedValues[locale.languageCode]?["pantryStaples"] ?? "You probably have: {list}").replaceAll("{list}", list);
+  String get pantryTipTitle => _localizedValues[locale.languageCode]?["pantryTipTitle"] ?? "Type what you have";
+  String get pantryTipDescription => _localizedValues[locale.languageCode]?["pantryTipDescription"] ?? "Type an ingredient and tap +. Adding several? Separate them with commas: onion, tomato";
+  String get pantryGuideTitle => _localizedValues[locale.languageCode]?["pantryGuideTitle"] ?? "What do you have at home?";
+  String get pantryGuideDescription => _localizedValues[locale.languageCode]?["pantryGuideDescription"] ?? "Type ingredients, not a dish:";
+  String get pantryGuideGood => _localizedValues[locale.languageCode]?["pantryGuideGood"] ?? "onion, tomato, eggs";
+  String get pantryGuideBad => _localizedValues[locale.languageCode]?["pantryGuideBad"] ?? "tomato salad";
+  String get pantryGuidePick => _localizedValues[locale.languageCode]?["pantryGuidePick"] ?? "Or pick from here:";
+  String get pantrySeparated => _localizedValues[locale.languageCode]?["pantrySeparated"] ?? "We searched for each ingredient separately";
+  String get pantrySeeRecipe => _localizedValues[locale.languageCode]?["pantrySeeRecipe"] ?? "See recipe";
+  String pantryUnmatched(String entry) => (_localizedValues[locale.languageCode]?["pantryUnmatched"] ?? "No recipe uses “{entry}” as an ingredient.").replaceAll("{entry}", entry);
+  String pantryUnmatchedDish(String entry) => (_localizedValues[locale.languageCode]?["pantryUnmatchedDish"] ?? "No recipe uses “{entry}” as an ingredient, but we have a recipe with that name.").replaceAll("{entry}", entry);
+
+  /// Common ingredients to tap instead of typing, comma-separated in the map.
+  List<String> get pantryQuickPicks => (_localizedValues[locale.languageCode]?["pantryQuickPicks"] ?? "eggs,cheese,flour,potatoes,onion,tomatoes,butter,milk,chicken,garlic,rice,mushrooms").split(",");
 
   static const Map<String, Map<String, String>> _localizedValues = {
     "en": {
@@ -1338,10 +1341,7 @@ class AppLocalizations {
       "searchUsers": "Search users...",
       "cookWithWhatIHave": "Cook with what you have",
       "findRecipesWithIngredients": "Find recipes based on ingredients you have",
-      "addIngredientsToStart": "Add ingredients to start",
-      "addIngredientsDescription": "Add the ingredients you have and we'll find recipes you can make",
-      "tryDifferentIngredients": "Try adding different ingredients or lowering the match threshold",
-      "enterIngredient": "Enter an ingredient...",
+      "enterIngredient": "e.g. onion, tomato",
       "matchThreshold": "Match threshold:",
       "findRecipes": "Find recipes",
       "missing": "Missing",
@@ -1617,22 +1617,14 @@ class AppLocalizations {
       "appInformation": "App information",
       "appDescription": "Your personal recipe collection and sharing platform",
       "versionCopiedToClipboard": "Version copied to clipboard",
-      "tourWelcomeTitle": "Welcome to Yummy! 👋",
-      "tourWelcomeDescription": "This is your home feed. Discover amazing recipes from the community and find your next meal inspiration!",
-      "tourSearchTitle": "Search recipes 🔍",
-      "tourSearchDescription": "Find recipes by name, ingredients, or cuisine type.",
-      "tourCreateTitle": "Share your recipes ✨",
-      "tourCreateDescription": "Tap here to create and share your own recipes with the community. Add photos, ingredients, and steps!",
-      "tourNotificationsTitle": "Stay updated 🔔",
-      "tourNotificationsDescription": "Get notified when someone likes your recipes, follows you, or comments on your posts!",
-      "tourMenuTitle": "Your profile",
-      "tourMenuDescription": "Your saved recipes, shopping list and settings are all on your profile.",
-      "tourSortTitle": "Sort your feed 🔽",
-      "tourSortDescription": "Switch between Recent (newest first) and Top (most popular) posts. Choose what matters to you!",
-      "tourViewToggleTitle": "Switch views 👁️",
-      "tourViewToggleDescription": "Toggle between list view and full-screen immersive view for a different browsing experience!",
-      "tourTapToContinue": "Tap the highlighted area to continue",
-      "tourAllSet": "You're all set! Enjoy using Yummy! 🎉",
+      "tourWelcomeTitle": "Welcome to Yummy!",
+      "tourPickIngredients": "What do you have at home? Pick a few and we'll show you what you can cook.",
+      "tourShowRecipes": "Show recipes",
+      "tourAnythingElse": "Have anything else?",
+      "tourDoneTitle": "You're all set",
+      "tourDoneDescription": "“Cook with what you have” is always here.",
+      "howYummyWorks": "How Yummy works",
+      "gotIt": "Got it",
       "attPermissionTitle": "Personalized experience",
       "attPermissionSubtitle": "Yummy uses ads to keep the app free. Allowing tracking helps us show you ads that are actually relevant to you.",
       "attPermissionBenefit1": "Fewer irrelevant ads",
@@ -1976,7 +1968,6 @@ class AppLocalizations {
       "calories": "Calories",
       "protein": "Protein",
       "fat": "Fat",
-      "nutritionNoAmount": "The recipe doesn't give an exact amount",
       "carbs": "Carbs",
       "sugar": "Sugar",
       "kcal": "kcal",
@@ -1985,6 +1976,7 @@ class AppLocalizations {
       "nutritionUnavailable": "Nutrition data unavailable",
       "nutritionNotFound": "Data not available",
       "nutritionNotFoundTooltip": "We were not able to find the nutrition values for this ingredient in the USDA database",
+      "nutritionNoAmount": "The recipe doesn't give an exact amount",
       "perIngredient": "Per ingredient",
 
       // Delete account
@@ -2041,6 +2033,18 @@ class AppLocalizations {
       "pantryRelaxedNotice": "No recipe reaches {n}% — showing the closest matches",
       "pantryCorrection": "Searched for “{to}” instead of “{from}”",
       "pantryStaples": "You probably have: {list}",
+      "pantryTipTitle": "Type what you have",
+      "pantryTipDescription": "Type an ingredient and tap +. Adding several? Separate them with commas: onion, tomato",
+      "pantryGuideTitle": "What do you have at home?",
+      "pantryGuideDescription": "Type ingredients, not a dish:",
+      "pantryGuideGood": "onion, tomato, eggs",
+      "pantryGuideBad": "tomato salad",
+      "pantryGuidePick": "Or pick from here:",
+      "pantrySeparated": "We searched for each ingredient separately",
+      "pantrySeeRecipe": "See recipe",
+      "pantryUnmatched": "No recipe uses “{entry}” as an ingredient.",
+      "pantryUnmatchedDish": "No recipe uses “{entry}” as an ingredient, but we have a recipe with that name.",
+      "pantryQuickPicks": "eggs,cheese,flour,potatoes,onion,tomatoes,butter,milk,chicken,garlic,rice,mushrooms",
     },
     "ka": {
       "appTitle": "Yummy",
@@ -2294,10 +2298,7 @@ class AppLocalizations {
       "searchUsers": "მომხმარებლების ძიება...",
       "cookWithWhatIHave": "მოამზადე იმით, რაც გაქვს",
       "findRecipesWithIngredients": "იპოვე რეცეპტები იმ ინგრედიენტებით, რაც გაქვს",
-      "addIngredientsToStart": "დასაწყებად დაამატე ინგრედიენტები",
-      "addIngredientsDescription": "დაამატე ინგრედიენტები, რომლებიც გაქვს, და ჩვენ გიპოვით რეცეპტებს, რომელთა მომზადებაც შეგიძლია",
-      "tryDifferentIngredients": "სცადე სხვა ინგრედიენტების დამატება ან შეამცირე შესაბამისობის ზღვარი",
-      "enterIngredient": "შეიყვანე ინგრედიენტი...",
+      "enterIngredient": "მაგ.: ხახვი, პომიდორი",
       "matchThreshold": "შესაბამისობის ზღვარი:",
       "findRecipes": "რეცეპტების პოვნა",
       "missing": "აკლია",
@@ -2574,22 +2575,14 @@ class AppLocalizations {
       "appInformation": "აპლიკაციის ინფორმაცია",
       "appDescription": "შენი პირადი რეცეპტების კოლექცია და გაზიარების პლატფორმა",
       "versionCopiedToClipboard": "ვერსია დაკოპირდა ბუფერში",
-      "tourWelcomeTitle": "კეთილი იყოს შენი მობრძანება Yummy-ში! 👋",
-      "tourWelcomeDescription": "ეს შენი მთავარი ლენტაა. აღმოაჩინე რეცეპტები სხვა მზარეულებისგან და იპოვე შემდეგი კერძის იდეა!",
-      "tourSearchTitle": "რეცეპტების ძიება 🔍",
-      "tourSearchDescription": "იპოვე რეცეპტები სახელით, ინგრედიენტებით ან სამზარეულოს ტიპით.",
-      "tourCreateTitle": "გააზიარე შენი რეცეპტები ✨",
-      "tourCreateDescription": "დააჭირე აქ შენი რეცეპტის შესაქმნელად და სხვებისთვის გასაზიარებლად. დაამატე ფოტოები, ინგრედიენტები და ნაბიჯები!",
-      "tourNotificationsTitle": "იყავი საქმის კურსში 🔔",
-      "tourNotificationsDescription": "მიიღე შეტყობინება, როცა ვინმე მოიწონებს შენს რეცეპტს, გამოგიწერს ან კომენტარს დაგიწერს!",
-      "tourMenuTitle": "შენი პროფილი",
-      "tourMenuDescription": "შენახული რეცეპტები, საყიდლების სია და პარამეტრები შენს პროფილზეა.",
-      "tourSortTitle": "დაალაგე შენი ლენტა 🔽",
-      "tourSortDescription": "გადართე უახლეს (ჯერ ახალი) და ტოპ (ყველაზე პოპულარული) პოსტებს შორის. აირჩიე, რაც შენთვის მნიშვნელოვანია!",
-      "tourViewToggleTitle": "გადართე ხედი 👁️",
-      "tourViewToggleDescription": "გადართე სიის ხედსა და სრულეკრანიან ხედს შორის — როგორც შენ გირჩევნია!",
-      "tourTapToContinue": "გასაგრძელებლად შეეხე მონიშნულ არეს",
-      "tourAllSet": "ყველაფერი მზადაა! ისიამოვნე Yummy-თი! 🎉",
+      "tourWelcomeTitle": "კეთილი იყოს შენი მობრძანება Yummy-ში!",
+      "tourPickIngredients": "რა გაქვს ახლა სახლში? მონიშნე რამდენიმე და გაჩვენებთ, რისი მომზადება შეგიძლია.",
+      "tourShowRecipes": "მაჩვენე რეცეპტები",
+      "tourAnythingElse": "სხვა რამეც გაქვს?",
+      "tourDoneTitle": "ყველაფერი მზადაა!",
+      "tourDoneDescription": "„მოამზადე იმით, რაც გაქვს“ ყოველთვის აქ არის.",
+      "howYummyWorks": "როგორ მუშაობს Yummy",
+      "gotIt": "გასაგებია",
       "attPermissionTitle": "პერსონალიზებული გამოცდილება",
       "attPermissionSubtitle": "Yummy რეკლამების წყალობით რჩება უფასო. თრექინგის ნებართვა გვეხმარება, გაჩვენოთ რეკლამები, რომლებიც შენთვის საინტერესოა.",
       "attPermissionBenefit1": "ნაკლები შეუსაბამო რეკლამა",
@@ -2934,7 +2927,6 @@ class AppLocalizations {
       "protein": "ცილა",
       "fat": "ცხიმი",
       "carbs": "ნახშირწყალი",
-      "nutritionNoAmount": "რეცეპტში ზუსტი რაოდენობა არ არის მითითებული",
       "sugar": "შაქარი",
       "kcal": "კკალ",
       "gram": "გ",
@@ -2942,6 +2934,7 @@ class AppLocalizations {
       "nutritionUnavailable": "კვებითი მონაცემები მიუწვდომელია",
       "nutritionNotFound": "მონაცემები მიუწვდომელია",
       "nutritionNotFoundTooltip": "ამ ინგრედიენტის კვებითი მაჩვენებლები USDA-ს მონაცემთა ბაზაში ვერ მოიძებნა",
+      "nutritionNoAmount": "რეცეპტში ზუსტი რაოდენობა არ არის მითითებული",
       "perIngredient": "ინგრედიენტების მიხედვით",
 
       // Delete account
@@ -2998,6 +2991,18 @@ class AppLocalizations {
       "pantryRelaxedNotice": "{n}%-იან დამთხვევას რეცეპტი ვერ აღწევს — გაჩვენებთ ყველაზე ახლოს მყოფებს",
       "pantryCorrection": "„{from}“-ის ნაცვლად მოიძებნა „{to}“",
       "pantryStaples": "ალბათ გაქვს: {list}",
+      "pantryTipTitle": "დაწერე, რა გაქვს",
+      "pantryTipDescription": "დაწერე ინგრედიენტი და დააჭირე +-ს. რამდენიმეს ერთად თუ წერ, მძიმით გამოყავი: ხახვი, პომიდორი",
+      "pantryGuideTitle": "რა გაქვს სახლში?",
+      "pantryGuideDescription": "დაწერე ინგრედიენტები და არა კერძი:",
+      "pantryGuideGood": "ხახვი, პომიდორი, კვერცხი",
+      "pantryGuideBad": "პომიდვრის სალათი",
+      "pantryGuidePick": "ან აირჩიე აქედან:",
+      "pantrySeparated": "ინგრედიენტები ცალ-ცალკე მოვძებნეთ",
+      "pantrySeeRecipe": "ნახე რეცეპტი",
+      "pantryUnmatched": "„{entry}“ ინგრედიენტებში ვერ ვიპოვეთ.",
+      "pantryUnmatchedDish": "„{entry}“ ინგრედიენტებში ვერ ვიპოვეთ, მაგრამ ასეთი რეცეპტი გვაქვს.",
+      "pantryQuickPicks": "კვერცხი,ყველი,ფქვილი,კარტოფილი,ხახვი,პომიდორი,კარაქი,რძე,ქათამი,ნიორი,ბრინჯი,ლობიო",
     },
   };
 }

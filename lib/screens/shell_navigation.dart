@@ -11,6 +11,9 @@ enum ShellRequest {
 
   /// The create-recipe flow (with its verified-account and ban checks).
   create,
+
+  /// The first-launch tour again ("How Yummy works" in Settings).
+  tour,
 }
 
 /// Lets any screen ask the shell (FeedShellScreen) to switch tabs or start

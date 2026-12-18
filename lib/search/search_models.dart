@@ -92,6 +92,16 @@ class SearchCorrection {
   SearchCorrection({required this.from, required this.to});
 }
 
+/// A pantry entry that no recipe uses as an ingredient.
+class UnmatchedEntry {
+  final String entry;
+
+  /// Recipes are named that, so it is probably a dish ("ლობიანი").
+  final bool hasRecipes;
+
+  UnmatchedEntry({required this.entry, required this.hasRecipes});
+}
+
 class SearchResponse {
   final List<SearchResult> items;
   final String? nextCursor;
@@ -103,11 +113,20 @@ class SearchResponse {
   /// Pantry search: entries corrected for typos.
   final List<SearchCorrection> corrections;
 
+  /// Pantry search: the entries as searched, one ingredient each ("ჭარხალი
+  /// ხახვი" comes back as two). Empty on backends older than 2026-12-18.
+  final List<String> entries;
+
+  /// Pantry search, first page only.
+  final List<UnmatchedEntry> unmatched;
+
   SearchResponse({
     required this.items,
     required this.nextCursor,
     this.relaxed = false,
     this.corrections = const [],
+    this.entries = const [],
+    this.unmatched = const [],
   });
 
   factory SearchResponse.fromJson(Map<String, dynamic> json) {

@@ -20,6 +20,7 @@ import "../search/search_filters.dart";
 import "../search/search_history_storage.dart";
 import "../search/search_models.dart";
 import "../search/unified_search_controller.dart";
+import "../services/app_tour_service.dart";
 import "../shopping/shopping_list_controller.dart";
 import "../users/user_api.dart";
 import "../users/user_models.dart";
@@ -54,16 +55,18 @@ class SearchScreen extends StatefulWidget {
   final ValueListenable<int>? focusRequests;
 
   @override
-  State<SearchScreen> createState() => _SearchScreenState();
+  State<SearchScreen> createState() => SearchScreenState();
 }
 
-class _SearchScreenState extends State<SearchScreen> {
+/// Public so the shell can open the pantry search during the tour.
+class SearchScreenState extends State<SearchScreen> {
   late final AnalyticsApi analyticsApi;
   late final UnifiedSearchController searchController;
   late final UserApi userApi;
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchTextController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
+  final GlobalKey _pantryCardKey = GlobalKey();
 
   /// Searches run while typing, this long after the last keystroke.
   static const _typingDelay = Duration(milliseconds: 350);
@@ -140,6 +143,53 @@ class _SearchScreenState extends State<SearchScreen> {
         ErrorUtils.showError(context, e);
       }
     }
+  }
+
+  /// Opens "Cook with what you have", and searches here for a dish the user
+  /// typed there by mistake. In the [tour], starts from a clean Search tab and
+  /// completes with whether to go on to [showPantryCardTip].
+  Future<bool> openPantry({List<String> ingredients = const [], bool tour = false}) async {
+    if (tour) {
+      _typingTimer?.cancel();
+      _searchTextController.clear();
+      _lastSearchedQuery = null;
+      searchController.clear();
+    }
+    var skipped = false;
+    final dish = await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) => PantrySearchScreen(
+          apiClient: widget.apiClient,
+          auth: widget.auth,
+          shoppingListController: widget.shoppingListController,
+          initialIngredients: ingredients,
+          onTourSkipped: tour ? () => skipped = true : null,
+        ),
+      ),
+    );
+    if (!mounted) return false;
+    if (dish != null) {
+      _searchTextController.text = dish;
+      _performSearch(dish);
+    }
+    return tour && !skipped && dish == null;
+  }
+
+  /// The tour's last step: where to find the pantry search again.
+  Future<void> showPantryCardTip() async {
+    // After the pantry page has slid away.
+    await Future.delayed(const Duration(milliseconds: 400));
+    if (!mounted || _pantryCardKey.currentContext == null) return;
+    final localizations = AppLocalizations.of(context);
+    final done = Completer<void>();
+    AppTourService.showTip(
+      context,
+      target: _pantryCardKey,
+      title: localizations?.tourDoneTitle ?? "You're all set",
+      description: localizations?.tourDoneDescription ?? "“Cook with what you have” is always here.",
+      onDone: () => done.isCompleted ? null : done.complete(),
+    );
+    await done.future;
   }
 
   void _focusSearch() {
@@ -335,19 +385,7 @@ class _SearchScreenState extends State<SearchScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Cook with What I Have card
-          _CookWithIngredientsCard(
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => PantrySearchScreen(
-                    apiClient: widget.apiClient,
-                    auth: widget.auth,
-                    shoppingListController: widget.shoppingListController,
-                  ),
-                ),
-              );
-            },
-          ),
+          _CookWithIngredientsCard(key: _pantryCardKey, onTap: openPantry),
           const SizedBox(height: 24),
 
           // Recent searches section
@@ -1244,6 +1282,7 @@ class _FilterSection extends StatelessWidget {
 
 class _CookWithIngredientsCard extends StatelessWidget {
   const _CookWithIngredientsCard({
+    super.key,
     required this.onTap,
   });
 

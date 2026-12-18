@@ -6,6 +6,7 @@ import "package:firebase_messaging/firebase_messaging.dart";
 import "package:flutter/material.dart";
 import "package:flutter_timezone/flutter_timezone.dart";
 
+import "../analytics/analytics_service.dart";
 import "../api/api_client.dart";
 import "../auth/auth_controller.dart";
 import "../auth/require_account.dart";
@@ -37,6 +38,7 @@ import "profile_screen.dart";
 import "profile_tab_screen.dart";
 import "search_screen.dart";
 import "shared_shopping_lists_screen.dart";
+import "welcome_screen.dart";
 import "../recipes/recipe_detail_screen.dart";
 
 // IndexedStack pages, in bottom-nav order. Add opens a screen, not a page.
@@ -85,12 +87,8 @@ class _FeedShellScreenState extends State<FeedShellScreen>
   /// Auth state the shell last reacted to (see [_onAuthChanged]).
   late bool _wasSignedIn;
 
-  // Tour keys
-  final GlobalKey _feedKey = GlobalKey();
-  final GlobalKey _searchKey = GlobalKey();
-  final GlobalKey _createKey = GlobalKey();
-  final GlobalKey _notificationsKey = GlobalKey();
-  final GlobalKey _menuKey = GlobalKey(); // the Profile tab item
+  /// For the tour, which opens the pantry search from the Search tab.
+  final GlobalKey<SearchScreenState> _searchScreenKey = GlobalKey();
 
   @override
   void initState() {
@@ -208,21 +206,36 @@ class _FeedShellScreenState extends State<FeedShellScreen>
 
   Future<void> _checkAndShowTour() async {
     final tourCompleted = await AppTourService.hasTourCompleted();
-    if (!tourCompleted && mounted) {
-      // Delay to ensure widgets are built
-      Future.delayed(const Duration(seconds: 1), () {
-        if (mounted) {
-          AppTourService.showTour(
-            context,
-            feedKey: _feedKey,
-            searchKey: _searchKey,
-            createKey: _createKey,
-            notificationsKey: _notificationsKey,
-            menuKey: _menuKey,
-          );
-        }
-      });
+    if (!mounted) return;
+    if (tourCompleted) {
+      AppTourService.showPendingAttSheet(context);
+    } else {
+      _runTour();
     }
+  }
+
+  /// The tour, on first launch and from Settings: pick what you have at home,
+  /// see real recipes for it with a tip on the input, then a tip on where to
+  /// find that screen again. Each step can be skipped.
+  Future<void> _runTour() async {
+    AnalyticsService().logOnboardingStepView(1);
+    final picked = await Navigator.of(context).push<List<String>>(
+      MaterialPageRoute(builder: (_) => const WelcomeScreen()),
+    );
+    if (picked != null && mounted) {
+      _setPage(_searchPage);
+      final pantry = _searchScreenKey.currentState?.openPantry(ingredients: picked, tour: true);
+      await AppTourService.markTourCompleted();
+      final goOn = await pantry ?? false;
+      if (goOn && mounted && _currentIndex == _searchPage) {
+        AnalyticsService().logOnboardingStepView(3);
+        await _searchScreenKey.currentState?.showPantryCardTip();
+        AnalyticsService().logOnboardingComplete();
+      }
+    } else {
+      await AppTourService.markTourCompleted();
+    }
+    if (mounted) AppTourService.showPendingAttSheet(context);
   }
 
   @override
@@ -362,6 +375,8 @@ class _FeedShellScreenState extends State<FeedShellScreen>
         WidgetsBinding.instance.addPostFrameCallback((_) => _searchFocusRequests.value++);
       case ShellRequest.create:
         _onAddRecipeTap();
+      case ShellRequest.tour:
+        _runTour();
     }
   }
 
@@ -460,6 +475,7 @@ class _FeedShellScreenState extends State<FeedShellScreen>
           ),
           StatusBarInset(
             child: SearchScreen(
+              key: _searchScreenKey,
               apiClient: widget.apiClient,
               auth: widget.auth,
               shoppingListController: widget.shoppingListController,
@@ -504,11 +520,6 @@ class _FeedShellScreenState extends State<FeedShellScreen>
               if (widget.auth.isLoggedIn) _notificationController.silentRefresh();
             },
             onProfileTap: () => _setPage(_profilePage),
-            feedKey: _feedKey,
-            searchKey: _searchKey,
-            createKey: _createKey,
-            notificationsKey: _notificationsKey,
-            menuKey: _menuKey,
           );
         },
       ),
@@ -529,11 +540,6 @@ class _BottomShellNavBar extends StatelessWidget {
     required this.onAddRecipeTap,
     required this.onNotificationsTap,
     required this.onProfileTap,
-    required this.feedKey,
-    required this.searchKey,
-    required this.createKey,
-    required this.notificationsKey,
-    required this.menuKey,
   });
 
   final int currentIndex;
@@ -546,11 +552,6 @@ class _BottomShellNavBar extends StatelessWidget {
   final VoidCallback onAddRecipeTap;
   final VoidCallback onNotificationsTap;
   final VoidCallback onProfileTap;
-  final GlobalKey feedKey;
-  final GlobalKey searchKey;
-  final GlobalKey createKey;
-  final GlobalKey notificationsKey;
-  final GlobalKey menuKey;
 
   @override
   Widget build(BuildContext context) {
@@ -573,7 +574,6 @@ class _BottomShellNavBar extends StatelessWidget {
           child: Row(
             children: [
               _NavSlot(
-                key: feedKey,
                 label: localizations?.home ?? "Home",
                 isActive: currentIndex == _homePage,
                 onTap: onHomeTap,
@@ -584,14 +584,12 @@ class _BottomShellNavBar extends StatelessWidget {
                 ),
               ),
               _NavSlot(
-                key: searchKey,
                 label: localizations?.search ?? "Search",
                 isActive: currentIndex == _searchPage,
                 onTap: onSearchTap,
                 child: Icon(Icons.search_rounded, size: 24, color: iconColor(_searchPage)),
               ),
               _NavSlot(
-                key: createKey,
                 label: localizations?.add ?? "Add",
                 onTap: onAddRecipeTap,
                 child: Container(
@@ -602,7 +600,6 @@ class _BottomShellNavBar extends StatelessWidget {
                 ),
               ),
               _NavSlot(
-                key: notificationsKey,
                 label: unreadCount > 0 ? "$notificationsLabel ($unreadCount)" : notificationsLabel,
                 isActive: currentIndex == _notificationsPage,
                 onTap: onNotificationsTap,
@@ -639,7 +636,6 @@ class _BottomShellNavBar extends StatelessWidget {
                 ),
               ),
               _NavSlot(
-                key: menuKey,
                 label: localizations?.profile ?? "Profile",
                 isActive: profileActive,
                 onTap: onProfileTap,
@@ -672,7 +668,6 @@ class _BottomShellNavBar extends StatelessWidget {
 /// no dot and no selected state.
 class _NavSlot extends StatelessWidget {
   const _NavSlot({
-    super.key,
     required this.label,
     required this.onTap,
     required this.child,

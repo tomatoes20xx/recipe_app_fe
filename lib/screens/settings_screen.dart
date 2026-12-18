@@ -14,6 +14,7 @@ import "theme_selection_screen.dart";
 import "language_selection_screen.dart";
 import "terms_and_privacy_screen.dart";
 import "help_and_support_screen.dart";
+import "shell_navigation.dart";
 import "../api/api_client.dart";
 import "../users/user_api.dart";
 import "../users/user_models.dart";
@@ -203,6 +204,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 TokenSectionLabel(localizations?.about ?? "Support"),
                 TokenGroup(
                   children: [
+                    TokenListRow(
+                      icon: Icons.lightbulb_outline_rounded,
+                      label: localizations?.howYummyWorks ?? "How Yummy works",
+                      showDivider: true,
+                      onTap: () => ShellNavigation.go(context, ShellRequest.tour),
+                    ),
                     TokenListRow(
                       icon: Icons.help_outline_rounded,
                       label: localizations?.helpAndSupport ?? "Help & support",
