@@ -61,7 +61,7 @@ class SearchScreen extends StatefulWidget {
 }
 
 /// Public so the shell can run the tour here.
-class SearchScreenState extends State<SearchScreen> {
+class SearchScreenState extends State<SearchScreen> with SingleTickerProviderStateMixin {
   late final AnalyticsApi analyticsApi;
   late final UnifiedSearchController searchController;
   late final UserApi userApi;
@@ -74,6 +74,10 @@ class SearchScreenState extends State<SearchScreen> {
 
   /// The side the switch is on.
   bool _byIngredients = false;
+
+  /// Moves the switch and both sides together: 0 by name, 1 by ingredients.
+  late final AnimationController _sidePosition =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 320));
 
   /// The query whose ingredients are already on the ingredients side.
   String? _carriedQuery;
@@ -162,6 +166,7 @@ class SearchScreenState extends State<SearchScreen> {
     if (byIngredients == _byIngredients) return;
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _byIngredients = byIngredients);
+    _sidePosition.animateTo(byIngredients ? 1 : 0, curve: Curves.easeInOutCubic);
   }
 
   void _onSwitched(bool byIngredients) {
@@ -303,6 +308,7 @@ class SearchScreenState extends State<SearchScreen> {
   @override
   void dispose() {
     _typingTimer?.cancel();
+    _sidePosition.dispose();
     widget.focusRequests?.removeListener(_focusSearch);
     _searchFocus.dispose();
     _scrollController.dispose();
@@ -395,20 +401,27 @@ class SearchScreenState extends State<SearchScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-              child: _SideSwitch(key: _switchKey, byIngredients: _byIngredients, onChanged: _onSwitched),
+              child: _SideSwitch(
+                key: _switchKey,
+                byIngredients: _byIngredients,
+                position: _sidePosition,
+                onChanged: _onSwitched,
+              ),
             ),
             Expanded(
-              child: IndexedStack(
-                index: _byIngredients ? 1 : 0,
-                sizing: StackFit.expand,
+              child: Stack(
+                fit: StackFit.expand,
                 children: [
-                  _buildNameSide(),
-                  PantrySearchScreen(
-                    key: _pantryKey,
-                    apiClient: widget.apiClient,
-                    auth: widget.auth,
-                    shoppingListController: widget.shoppingListController,
-                    onSearchDish: _searchDish,
+                  _buildSide(byIngredients: false, child: _buildNameSide()),
+                  _buildSide(
+                    byIngredients: true,
+                    child: PantrySearchScreen(
+                      key: _pantryKey,
+                      apiClient: widget.apiClient,
+                      auth: widget.auth,
+                      shoppingListController: widget.shoppingListController,
+                      onSearchDish: _searchDish,
+                    ),
                   ),
                 ],
               ),
@@ -416,6 +429,35 @@ class SearchScreenState extends State<SearchScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  /// One side below the switch. The old one fades out and then the new one
+  /// fades in, both moving a little the way the switch does. Hidden, it keeps
+  /// its state.
+  Widget _buildSide({required bool byIngredients, required Widget child}) {
+    final active = byIngredients == _byIngredients;
+    return AnimatedBuilder(
+      animation: _sidePosition,
+      child: child,
+      builder: (context, child) {
+        final shown = byIngredients ? _sidePosition.value : 1 - _sidePosition.value;
+        return Visibility(
+          visible: active || shown > 0,
+          maintainState: true,
+          maintainAnimation: true,
+          child: IgnorePointer(
+            ignoring: !active,
+            child: Opacity(
+              opacity: (shown * 2 - 1).clamp(0.0, 1.0),
+              child: Transform.translate(
+                offset: Offset((1 - shown) * (byIngredients ? 40 : -40), 0),
+                child: child,
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -1382,12 +1424,20 @@ class _FilterSection extends StatelessWidget {
   }
 }
 
-/// By name or by ingredients. The ingredients side is green here and below,
-/// so the two are easy to tell apart.
+/// By name or by ingredients: two equal halves with a green pill that slides
+/// to the chosen one.
 class _SideSwitch extends StatelessWidget {
-  const _SideSwitch({super.key, required this.byIngredients, required this.onChanged});
+  const _SideSwitch({
+    super.key,
+    required this.byIngredients,
+    required this.position,
+    required this.onChanged,
+  });
 
   final bool byIngredients;
+
+  /// Where the pill is: 0 by name, 1 by ingredients.
+  final Animation<double> position;
   final ValueChanged<bool> onChanged;
 
   @override
@@ -1395,49 +1445,28 @@ class _SideSwitch extends StatelessWidget {
     final t = AppTokens.of(context);
     final l = AppLocalizations.of(context);
 
-    Widget side({required bool value, required int flex, required IconData icon, required String label}) {
-      final selected = value == byIngredients;
-      final color = !selected
-          ? t.ink2
-          : value
-              ? Colors.white
-              : t.ink;
+    Widget half({required bool value, required IconData icon, required String label}) {
       return Expanded(
-        flex: flex,
         child: Semantics(
           button: true,
-          selected: selected,
+          selected: value == byIngredients,
           inMutuallyExclusiveGroup: true,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => onChanged(value),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
-              height: 40,
+            child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: !selected
-                    ? Colors.transparent
-                    : value
-                        ? t.primary
-                        : t.card,
-                borderRadius: BorderRadius.circular(12),
-              ),
               // Shrinks instead of cutting the word off, e.g. with large text.
               child: FittedBox(
                 fit: BoxFit.scaleDown,
+                // White here; the mask below gives the real color.
                 child: Row(
                   children: [
-                    Icon(icon, size: 18, color: color),
+                    Icon(icon, size: 18, color: Colors.white),
                     const SizedBox(width: 7),
                     Text(
                       label,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-                        color: color,
-                      ),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white),
                     ),
                   ],
                 ),
@@ -1449,14 +1478,45 @@ class _SideSwitch extends StatelessWidget {
     }
 
     return Container(
+      height: 48,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(color: t.line, borderRadius: BorderRadius.circular(16)),
-      child: Row(
-        children: [
-          side(value: false, flex: 3, icon: Icons.search_rounded, label: l?.searchByName ?? "By name"),
-          const SizedBox(width: 4),
-          side(value: true, flex: 4, icon: Icons.kitchen_outlined, label: l?.searchByIngredients ?? "By ingredients"),
-        ],
+      child: AnimatedBuilder(
+        animation: position,
+        builder: (context, labels) {
+          final left = position.value / 2;
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              Align(
+                alignment: Alignment(position.value * 2 - 1, 0),
+                child: FractionallySizedBox(
+                  widthFactor: 0.5,
+                  heightFactor: 1,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(12)),
+                  ),
+                ),
+              ),
+              // Letters are white exactly where the pill is under them.
+              ShaderMask(
+                blendMode: BlendMode.srcIn,
+                shaderCallback: LinearGradient(
+                  colors: [t.ink2, t.ink2, Colors.white, Colors.white, t.ink2, t.ink2],
+                  stops: [0, left, left, left + 0.5, left + 0.5, 1],
+                ).createShader,
+                child: labels,
+              ),
+            ],
+          );
+        },
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            half(value: false, icon: Icons.search_rounded, label: l?.searchByName ?? "By name"),
+            half(value: true, icon: Icons.kitchen_outlined, label: l?.searchByIngredients ?? "By ingredients"),
+          ],
+        ),
       ),
     );
   }

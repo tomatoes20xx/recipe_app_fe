@@ -117,6 +117,17 @@ void main() {
     expect(find.byIcon(Icons.close_rounded), findsNothing);
   });
 
+  testWidgets("the switch can be flipped back halfway through its animation", (tester) async {
+    await pump(tester);
+    await tester.tap(find.text("ინგრედიენტებით"));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 120));
+    await tester.tap(find.text("სახელით"));
+    await tester.pumpAndSettle();
+    expect(nameBox().hitTestable(), findsOneWidget);
+    expect(find.text("რა გაქვს სახლში?"), findsNothing);
+  });
+
   testWidgets("“Find people” focuses the search box from the ingredients side", (tester) async {
     await pump(tester);
     await flip(tester);
