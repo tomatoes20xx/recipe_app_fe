@@ -14,6 +14,9 @@ class WelcomeScreen extends StatefulWidget {
 }
 
 class _WelcomeScreenState extends State<WelcomeScreen> {
+  /// With fewer, recipes that match well are rare. Asked for, not required.
+  static const int _enough = 4;
+
   final Set<String> _picked = {};
 
   void _toggle(String ingredient) {
@@ -62,7 +65,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                       const SizedBox(height: 12),
                       Text(
                         l?.tourPickIngredients ??
-                            "What do you have at home? Pick a few and we'll show you what you can cook.",
+                            "What do you have at home? Pick at least four and we'll show you what you can cook.",
                         style: TextStyle(fontSize: 16, height: 1.45, color: t.ink2),
                       ),
                       const SizedBox(height: 24),
@@ -71,6 +74,15 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   ),
                 ),
               ),
+              if (_picked.isNotEmpty && _picked.length < _enough)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Text(
+                    l?.tourPickMore(_enough - _picked.length) ??
+                        "Pick ${_enough - _picked.length} more for better matches",
+                    style: TextStyle(fontSize: 14, height: 1.4, color: t.ink2),
+                  ),
+                ),
               const SizedBox(height: 16),
               SizedBox(
                 width: double.infinity,

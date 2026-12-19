@@ -78,6 +78,9 @@ class PantrySearchScreenState extends State<PantrySearchScreen> {
 
   /// Nothing reached the threshold; showing the closest recipes below it.
   bool _relaxed = false;
+
+  /// The results are the tour's, for someone who hasn't seen the threshold yet.
+  bool _inTour = false;
   List<SearchCorrection> _corrections = const [];
   List<UnmatchedEntry> _unmatched = const [];
 
@@ -89,6 +92,7 @@ class PantrySearchScreenState extends State<PantrySearchScreen> {
 
   final GlobalKey _inputKey = GlobalKey();
   final GlobalKey _haveKey = GlobalKey();
+  final GlobalKey _firstMatchKey = GlobalKey();
   TutorialCoachMark? _tip;
 
   @override
@@ -112,11 +116,11 @@ class PantrySearchScreenState extends State<PantrySearchScreen> {
   }
 
   /// Searches for exactly [ingredients].
-  Future<void> searchFor(List<String> ingredients, {bool fromSearchBox = false}) {
+  Future<void> searchFor(List<String> ingredients, {bool fromSearchBox = false, bool inTour = false}) {
     _ingredientController.clear();
     _selectedIngredients.clear();
     ingredients.forEach(_select);
-    return _search(fromSearchBox: fromSearchBox);
+    return _search(fromSearchBox: fromSearchBox, inTour: inTour);
   }
 
   void _select(String ingredient) {
@@ -133,10 +137,10 @@ class PantrySearchScreenState extends State<PantrySearchScreen> {
     _showTip(inTour: false);
   }
 
-  /// The tour's step here: recipes for [ingredients], then a tip on adding
-  /// more. Completes with whether to go on with the tour.
+  /// The tour's step here: recipes for [ingredients], then a tip on reading
+  /// the first one. Completes with whether to go on with the tour.
   Future<bool> runTour(List<String> ingredients) async {
-    await searchFor(ingredients);
+    await searchFor(ingredients, inTour: true);
     // The recipes are what's seen first.
     await Future.delayed(const Duration(milliseconds: 900));
     if (!mounted || !_onScreen) return false;
@@ -154,17 +158,37 @@ class PantrySearchScreenState extends State<PantrySearchScreen> {
       if (!goOn.isCompleted) goOn.complete(result);
     }
 
-    _tip = AppTourService.showTip(
-      context,
-      target: _editing ? _inputKey : _haveKey,
-      title: inTour
+    // Null without results (offline, say) or once scrolled away: then the tip
+    // is about adding ingredients.
+    final match = inTour && _firstMatchKey.currentContext != null ? _results.firstOrNull?.ingredientMatch : null;
+    final GlobalKey target;
+    final String title;
+    final String description;
+    if (match != null) {
+      target = _firstMatchKey;
+      title = localizations?.tourMatchTitle(match.percentage, match.matchedCount, match.totalCount) ??
+          "${match.percentage}%: you have ${match.matchedCount} of ${match.totalCount} ingredients";
+      description = [
+        if (match.missing.isNotEmpty) localizations?.tourMatchMissing ?? "What's missing is in red.",
+        localizations?.tourMatchMore ?? "Tap “Change” and add what else you have for better matches.",
+      ].join(" ");
+    } else {
+      target = _editing ? _inputKey : _haveKey;
+      title = inTour
           ? (localizations?.tourAnythingElse ?? "Have anything else?")
-          : (localizations?.pantryTipTitle ?? "Type what you have"),
-      description: _editing
+          : (localizations?.pantryTipTitle ?? "Type what you have");
+      description = _editing
           ? (localizations?.pantryTipDescription ??
               "Type an ingredient and tap +. Adding several? Separate them with commas: onion, tomato")
           : (localizations?.tourAddMore ??
-              "Tap “Change” and add it. Adding several? Separate them with commas: onion, tomato"),
+              "Tap “Change” and add it. Adding several? Separate them with commas: onion, tomato");
+    }
+
+    _tip = AppTourService.showTip(
+      context,
+      target: target,
+      title: title,
+      description: description,
       onDone: () => closed(true),
       onSkip: inTour ? () => closed(false) : null,
     );
@@ -225,7 +249,7 @@ class PantrySearchScreenState extends State<PantrySearchScreen> {
     }
   }
 
-  Future<void> _search({bool fromSearchBox = false}) async {
+  Future<void> _search({bool fromSearchBox = false, bool inTour = false}) async {
     // Text still in the box counts too: no need to press + first.
     _addIngredient(_ingredientController.text);
     if (_selectedIngredients.isEmpty) {
@@ -245,6 +269,7 @@ class PantrySearchScreenState extends State<PantrySearchScreen> {
       _results = [];
       _nextCursor = null;
       _relaxed = false;
+      _inTour = inTour;
       _corrections = const [];
       _unmatched = const [];
       _separated = false;
@@ -398,6 +423,7 @@ class PantrySearchScreenState extends State<PantrySearchScreen> {
 
         final recipe = _results[index];
         return _RecipeMatchCard(
+          cardKey: index == 0 ? _firstMatchKey : null,
           recipe: recipe,
           onTap: () => _openRecipeDetail(recipe),
         );
@@ -427,8 +453,10 @@ class PantrySearchScreenState extends State<PantrySearchScreen> {
       for (final c in _corrections)
         localizations?.pantryCorrection(c.from, c.to) ?? "Searched for “${c.to}” instead of “${c.from}”",
       if (_relaxed && _results.isNotEmpty)
-        localizations?.pantryRelaxedNotice(_searchedThreshold) ??
-            "No recipe reaches $_searchedThreshold% — showing the closest matches",
+        _inTour
+            ? (localizations?.tourClosest ?? "These are the closest to what you have")
+            : (localizations?.pantryRelaxedNotice(_searchedThreshold) ??
+                "No recipe reaches $_searchedThreshold% — showing the closest matches"),
     ];
 
     return [
@@ -738,10 +766,13 @@ class _HavePanel extends StatelessWidget {
 
 class _RecipeMatchCard extends StatelessWidget {
   const _RecipeMatchCard({
+    required this.cardKey,
     required this.recipe,
     required this.onTap,
   });
 
+  /// On the card itself, without the gap below it: the tour points at it.
+  final Key? cardKey;
   final SearchResult recipe;
   final VoidCallback onTap;
 
@@ -758,6 +789,7 @@ class _RecipeMatchCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
+      key: cardKey,
       color: t.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: t.line)),
       clipBehavior: Clip.antiAlias,

@@ -875,14 +875,19 @@ class _ProfileTabScreenState extends State<ProfileTabScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l?.streakCardTitle(n) ?? "$n-day streak",
+                      n == 0
+                          ? (l?.streakStartTitle ?? "Start a streak")
+                          : (l?.streakCardTitle(n) ?? "$n-day streak"),
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: t.ink),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      doneToday
-                          ? (l?.streakDoneToday ?? "You cooked today. See you tomorrow!")
-                          : (l?.streakKeepGoing ?? "Keep your streak going today"),
+                      n == 0
+                          ? (l?.streakStartBody ??
+                              "Cook a recipe and tap “Made it!”. Your streak counts how many days in a row you cook.")
+                          : doneToday
+                              ? (l?.streakDoneToday ?? "You cooked today. See you tomorrow!")
+                              : (l?.streakKeepGoing ?? "Keep your streak going today"),
                       style: TextStyle(fontSize: 13, color: t.ink2),
                     ),
                   ],

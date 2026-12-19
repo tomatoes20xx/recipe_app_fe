@@ -12,7 +12,8 @@ import "../widgets/att_permission_sheet.dart";
 ///
 /// The tour itself runs in the shell (FeedShellScreen): the welcome screen
 /// asks what the user has at home, the pantry search opens with real recipes
-/// for it and a tip on the input, and a last tip shows where to find it again.
+/// for it and a tip on how to read them, and a last tip shows where to find it
+/// again.
 class AppTourService {
   static const _storage = FlutterSecureStorage();
 
@@ -57,14 +58,16 @@ class AppTourService {
     await _storage.delete(key: _attPendingKey);
   }
 
-  /// The tip on the pantry input is shown once, in the tour or the first time
-  /// someone opens the screen.
+  /// The tip on the pantry input is shown once, the first time someone opens
+  /// the screen. The tour has its own tip there and counts as having seen it.
   static Future<bool> hasSeenPantryTip() async => await _storage.read(key: _pantryTipKey) == 'true';
 
   static Future<void> markPantryTipSeen() => _storage.write(key: _pantryTipKey, value: 'true');
 
   /// Points at [target] with a short explanation. "Got it" or a tap anywhere
   /// outside the bubble calls [onDone]; [onSkip] adds a "Skip" button.
+  ///
+  /// The bubble goes below [target], or above it when it wouldn't fit there.
   ///
   /// The tip is an overlay, not a route: a page that can close while it shows
   /// has to close it first (`finish()`).
@@ -76,6 +79,10 @@ class AppTourService {
     required VoidCallback onDone,
     VoidCallback? onSkip,
   }) {
+    const bubbleHeight = 240.0;
+    final box = target.currentContext!.findRenderObject()! as RenderBox;
+    final above = box.localToGlobal(Offset.zero).dy;
+    final below = MediaQuery.sizeOf(context).height - above - box.size.height;
     final tip = TutorialCoachMark(
       targets: [
         TargetFocus(
@@ -86,7 +93,7 @@ class AppTourService {
           enableOverlayTab: true,
           contents: [
             TargetContent(
-              align: ContentAlign.bottom,
+              align: below < bubbleHeight && above > below ? ContentAlign.top : ContentAlign.bottom,
               builder: (context, controller) => _TipCard(
                 title: title,
                 description: description,
@@ -150,8 +157,9 @@ class _TipCard extends StatelessWidget {
             child: Text(description, style: TextStyle(fontSize: 15, height: 1.45, color: t.ink)),
           ),
           const SizedBox(height: 4),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
+          OverflowBar(
+            alignment: MainAxisAlignment.end,
+            overflowAlignment: OverflowBarAlignment.end,
             children: [
               if (onSkip != null)
                 TextButton(

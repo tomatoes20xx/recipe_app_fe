@@ -2,6 +2,7 @@ import "package:flutter/material.dart";
 
 import "../api/api_client.dart";
 import "../localization/app_localizations.dart";
+import "../recipes/recipe_api.dart";
 import "../utils/error_utils.dart";
 import "../widgets/common/app_bottom_sheet.dart";
 import "collection_api.dart";
@@ -16,21 +17,24 @@ class CollectionSheetResult {
   final bool isBookmarked;
 }
 
-/// Shows the add-to-collection bottom sheet.
+/// Shows the add-to-collection bottom sheet. [isBookmarked]: the recipe is
+/// saved already, in a collection or not.
 /// Returns a [CollectionSheetResult] with change and bookmark info.
 Future<CollectionSheetResult> showAddToCollectionBottomSheet({
   required BuildContext context,
   required ApiClient apiClient,
   required String recipeId,
+  required bool isBookmarked,
 }) async {
   final result = await showAppBottomSheet<CollectionSheetResult>(
     context: context,
     builder: (context) => _AddToCollectionSheet(
       apiClient: apiClient,
       recipeId: recipeId,
+      isBookmarked: isBookmarked,
     ),
   );
-  return result ?? const CollectionSheetResult(changed: false, isBookmarked: true);
+  return result ?? CollectionSheetResult(changed: false, isBookmarked: isBookmarked);
 }
 
 /// Sentinel value meaning "regular bookmarks (no collection)".
@@ -40,10 +44,12 @@ class _AddToCollectionSheet extends StatefulWidget {
   const _AddToCollectionSheet({
     required this.apiClient,
     required this.recipeId,
+    required this.isBookmarked,
   });
 
   final ApiClient apiClient;
   final String recipeId;
+  final bool isBookmarked;
 
   @override
   State<_AddToCollectionSheet> createState() => _AddToCollectionSheetState();
@@ -54,7 +60,7 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
   List<Collection> _collections = [];
   /// null = regular bookmark or not bookmarked, collection ID = in that collection
   String? _currentCollectionId;
-  bool _isBookmarked = false;
+  late bool _isBookmarked = widget.isBookmarked;
   bool _isLoading = true;
   Object? _error;
   String? _processingId;
@@ -91,9 +97,7 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
         setState(() {
           _collections = collectionsRes.items;
           _currentCollectionId = currentCollection?.collectionId;
-          // If in a collection or this sheet was opened (bookmark long-press),
-          // the recipe is bookmarked
-          _isBookmarked = true;
+          if (_currentCollectionId != null) _isBookmarked = true;
           _isLoading = false;
         });
       }
@@ -136,18 +140,25 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
     }
   }
 
+  /// Saves the recipe without a collection, or takes it out of its collection.
   Future<void> _moveToRegularBookmarks() async {
     if (_processingId != null) return;
-    if (_currentCollectionId == null) return; // already regular
+    final collectionId = _currentCollectionId;
+    if (_isBookmarked && collectionId == null) return; // already there
 
     setState(() => _processingId = _regularBookmarks);
 
     try {
-      await _api.moveToBookmarks(_currentCollectionId!, widget.recipeId);
+      if (collectionId != null) {
+        await _api.moveToBookmarks(collectionId, widget.recipeId);
+      } else {
+        await RecipeApi(widget.apiClient).bookmark(widget.recipeId);
+      }
       if (mounted) {
         _didChange = true;
         setState(() {
           _currentCollectionId = null;
+          _isBookmarked = true;
           _processingId = null;
         });
         final localizations = AppLocalizations.of(context);
@@ -164,39 +175,31 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
     }
   }
 
+  /// Unsaves the recipe, whether or not it is in a collection, and closes.
   Future<void> _removeBookmark() async {
     if (_processingId != null) return;
+    final collectionId = _currentCollectionId;
 
-    final localizations = AppLocalizations.of(context);
-
-    // If in a collection, we need the collection ID for the DELETE call
-    if (_currentCollectionId != null) {
-      setState(() => _processingId = "__remove__");
-      try {
-        await _api.removeRecipe(_currentCollectionId!, widget.recipeId);
-        if (mounted) {
-          _didChange = true;
-          setState(() {
-            _isBookmarked = false;
-            _currentCollectionId = null;
-            _processingId = null;
-          });
-          ErrorUtils.showSuccess(
-            context,
-            localizations?.bookmarkRemoved ?? "Removed from saved recipes",
-          );
-        }
-      } catch (e) {
-        if (mounted) {
-          setState(() => _processingId = null);
-          ErrorUtils.showError(context, e);
-        }
+    setState(() => _processingId = "__remove__");
+    try {
+      if (collectionId != null) {
+        await _api.removeRecipe(collectionId, widget.recipeId);
+      } else {
+        await RecipeApi(widget.apiClient).unbookmark(widget.recipeId);
       }
-    } else {
-      // Regular bookmark — just close and let the caller handle unbookmark
-      // via the normal bookmark toggle
+      if (!mounted) return;
       _didChange = true;
-      if (mounted) Navigator.of(context).pop(_buildResult());
+      _isBookmarked = false;
+      ErrorUtils.showSuccess(
+        context,
+        AppLocalizations.of(context)?.bookmarkRemoved ?? "Removed from saved recipes",
+      );
+      Navigator.of(context).pop(_buildResult());
+    } catch (e) {
+      if (mounted) {
+        setState(() => _processingId = null);
+        ErrorUtils.showError(context, e);
+      }
     }
   }
 
@@ -280,13 +283,14 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
         }
       },
       child: Container(
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainerHigh,
-          borderRadius: sheetTopRadius,
-        ),
         constraints: BoxConstraints(
           maxHeight: MediaQuery.of(context).size.height * 0.65,
         ),
+        // A Material, so that the rows show their taps.
+        child: Material(
+        color: theme.colorScheme.surfaceContainerHigh,
+        borderRadius: sheetTopRadius,
+        clipBehavior: Clip.antiAlias,
         child: SafeArea(
           top: false,
           child: Column(
@@ -383,6 +387,7 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
           ],
         ),
         ),
+        ),
       ),
     );
   }
@@ -429,7 +434,7 @@ class _AddToCollectionSheetState extends State<_AddToCollectionSheet> {
               : Icon(Icons.circle_outlined,
                   color:
                       theme.colorScheme.onSurface.withValues(alpha: 0.3)),
-      onTap: _currentCollectionId != null ? _moveToRegularBookmarks : null,
+      onTap: isSelected ? null : _moveToRegularBookmarks,
     );
   }
 

@@ -140,12 +140,32 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
       {
         "question": localizations?.faqHowToSaveRecipe ?? "How do I save a recipe?",
         "answer": localizations?.faqHowToSaveRecipeAnswer ?? 
-          "When viewing a recipe, tap the bookmark icon to save it. You can view all your saved recipes from the menu under 'Saved Recipes'.",
+          "Tap the bookmark icon on a recipe. Your saved recipes are on your profile, under 'Saved recipes'. To put a recipe in a collection, press and hold the bookmark icon.",
       },
       {
         "question": localizations?.faqHowToSearch ?? "How do I search for recipes?",
         "answer": localizations?.faqHowToSearchAnswer ?? 
           "Use the search icon in the navigation bar. You can search by recipe name, ingredients, or cuisine type. Use filters to narrow down your search results.",
+      },
+      {
+        "question": localizations?.faqPantry ?? "How do I find recipes for what I have at home?",
+        "answer": localizations?.faqPantryAnswer ??
+          "Open Search and choose 'By ingredients'. Enter what you have and you'll see the recipes that match best. The percentage is how much of a recipe you already have: 50% means 3 of 6 ingredients. What's missing is in red. Salt, water and oil don't count.",
+      },
+      {
+        "question": localizations?.faqCookingMode ?? "How do I cook a recipe step by step?",
+        "answer": localizations?.faqCookingModeAnswer ??
+          "Tap 'Start cooking' on a recipe. You'll see one step at a time and the screen stays on. On some Android phones you can also wave your hand over the top of the phone to go to the next step. Tap the hand icon to turn that on or off.",
+      },
+      {
+        "question": localizations?.faqCalories ?? "Are the calories for the whole dish or one serving?",
+        "answer": localizations?.faqCaloriesAnswer ??
+          "If the recipe says how many servings it makes, the calories are for one serving. If not, they are for the whole dish. The label next to the number tells you which. Calories are an estimate based on the ingredients and their amounts.",
+      },
+      {
+        "question": localizations?.faqShoppingList ?? "How does the shopping list work?",
+        "answer": localizations?.faqShoppingListAnswer ??
+          "On a recipe, tick what you already have, then tap 'Add to shopping list' above the ingredients. Only the rest is added. Your list is on your profile, and you can also add things to it yourself under 'Manual'.",
       },
       {
         "question": localizations?.faqHowToFollowUser ?? "How do I follow other users?",

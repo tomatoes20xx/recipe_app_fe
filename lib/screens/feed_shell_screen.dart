@@ -215,8 +215,8 @@ class _FeedShellScreenState extends State<FeedShellScreen>
   }
 
   /// The tour, on first launch and from Settings: pick what you have at home,
-  /// see real recipes for it with a tip on the input, then a tip on where to
-  /// find that screen again. Each step can be skipped.
+  /// see real recipes for it with a tip on how to read them, then a tip on
+  /// where to find that screen again. Each step can be skipped.
   Future<void> _runTour() async {
     AnalyticsService().logOnboardingStepView(1);
     final picked = await Navigator.of(context).push<List<String>>(

@@ -6,7 +6,6 @@ import "package:wakelock_plus/wakelock_plus.dart";
 import "../localization/app_localizations.dart";
 import "../services/proximity_sensor.dart";
 import "../theme/app_tokens.dart";
-import "../utils/error_utils.dart";
 import "../widgets/common/app_bottom_sheet.dart";
 import "cooking_mode_prefs.dart";
 import "hand_wave_detector.dart";
@@ -69,6 +68,8 @@ class CookingModeScreen extends StatefulWidget {
   State<CookingModeScreen> createState() => _CookingModeScreenState();
 }
 
+enum _HandWaveNote { howTo, turnedOff }
+
 class _CookingModeScreenState extends State<CookingModeScreen> {
   final PageController _pages = PageController();
   late Set<String> _ticked = {...widget.tickedIds};
@@ -80,6 +81,10 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
   StreamSubscription<bool>? _proximity;
   bool _handWaveAvailable = false;
   bool _handWaveOn = false;
+
+  /// Shown above the step, where it covers neither the text nor Back/Next.
+  _HandWaveNote? _note;
+  Timer? _noteTimer;
   bool _appVisible = true;
   bool _sheetOpen = false;
 
@@ -102,6 +107,7 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
   void dispose() {
     WakelockPlus.disable();
     _lifecycle.dispose();
+    _noteTimer?.cancel();
     _proximity?.cancel();
     _pages.dispose();
     super.dispose();
@@ -123,7 +129,7 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
     if (!on || await CookingModePrefs.handWaveHintSeen()) return;
     if (!mounted) return;
     CookingModePrefs.markHandWaveHintSeen();
-    _showHandWaveHint();
+    _showNote(_HandWaveNote.howTo);
   }
 
   void _setAppVisible(bool visible) {
@@ -155,6 +161,7 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
     final gesture = _handWave.onReading(near: near, at: _clock.elapsed);
     // While the ingredients sheet is up, a wave would turn the page behind it.
     if (gesture == null || _sheetOpen || !mounted) return;
+    _hideNote(); // a gesture that works needs no explaining
     switch (gesture) {
       case HandGesture.wave:
         if (!_onDonePage) _goTo(_page + 1);
@@ -165,35 +172,24 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
 
   void _toggleHandWave() {
     final on = !_handWaveOn;
-    _applyHandWave(on);
-    if (on) {
-      _showHandWaveHint();
-    } else {
-      final l = AppLocalizations.of(context);
-      ErrorUtils.showInfo(context, l?.handWaveTurnedOff ?? "Hand wave turned off");
-    }
-  }
-
-  /// Saves the setting even if cooking mode has closed meanwhile (the hint's
-  /// "Turn off" can still be tapped on the recipe page).
-  void _applyHandWave(bool on) {
     CookingModePrefs.setHandWaveEnabled(on);
     if (on) CookingModePrefs.markHandWaveHintSeen();
-    if (!mounted) return;
     setState(() => _handWaveOn = on);
     _syncProximity();
+    _showNote(on ? _HandWaveNote.howTo : _HandWaveNote.turnedOff);
   }
 
-  void _showHandWaveHint() {
-    final l = AppLocalizations.of(context);
-    ErrorUtils.showInfo(
-      context,
-      l?.handWaveHint ??
-          "Wave over the top of the phone for the next step. To go back, cover it with your hand for a second.",
-      duration: const Duration(seconds: 8),
-      actionLabel: l?.turnOff ?? "Turn off",
-      onActionPressed: () => _applyHandWave(false),
-    );
+  /// The explanation stays until it's answered or a gesture works; "turned
+  /// off" goes away by itself.
+  void _showNote(_HandWaveNote note) {
+    _noteTimer?.cancel();
+    setState(() => _note = note);
+    if (note == _HandWaveNote.turnedOff) _noteTimer = Timer(const Duration(seconds: 3), _hideNote);
+  }
+
+  void _hideNote() {
+    _noteTimer?.cancel();
+    if (_note != null) setState(() => _note = null);
   }
 
   void _toggleTick(String id) {
@@ -319,6 +315,29 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
               ),
             ),
           ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            alignment: Alignment.topCenter,
+            child: switch (_note) {
+              null => const SizedBox(width: double.infinity),
+              _HandWaveNote.howTo => _NoteCard(
+                  text: l?.handWaveHint ??
+                      "Wave over the top of the phone for the next step. To go back, cover it with your hand for a second.",
+                  actions: [
+                    TextButton(
+                      onPressed: _toggleHandWave,
+                      child: Text(l?.turnOff ?? "Turn off", style: TextStyle(color: t.ink2)),
+                    ),
+                    TextButton(
+                      onPressed: _hideNote,
+                      child: Text(l?.gotIt ?? "Got it", style: const TextStyle(fontWeight: FontWeight.w700)),
+                    ),
+                  ],
+                ),
+              _HandWaveNote.turnedOff => _NoteCard(text: l?.handWaveTurnedOff ?? "Hand wave turned off"),
+            },
+          ),
           Expanded(
             child: PageView.builder(
               controller: _pages,
@@ -369,6 +388,43 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _NoteCard extends StatelessWidget {
+  const _NoteCard({required this.text, this.actions = const []});
+
+  final String text;
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppTokens.of(context);
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      child: Container(
+        width: double.infinity,
+        margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+        padding: EdgeInsets.fromLTRB(16, 12, 8, actions.isEmpty ? 12 : 4),
+        decoration: BoxDecoration(color: t.soft, borderRadius: BorderRadius.circular(16)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Text(text, style: TextStyle(fontSize: 14, height: 1.45, color: t.ink)),
+            ),
+            if (actions.isNotEmpty)
+              OverflowBar(
+                alignment: MainAxisAlignment.end,
+                overflowAlignment: OverflowBarAlignment.end,
+                children: actions,
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -439,7 +495,7 @@ class _DonePage extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               canMarkCooked
-                  ? (l?.cookingDoneBody ?? "Mark it as cooked to keep your streak going.")
+                  ? (l?.cookingDoneBody ?? "Mark it as cooked. Your streak counts how many days in a row you cook.")
                   : (l?.alreadyCookedToday ?? "Cooked today ✓"),
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 15, height: 1.5, color: t.ink2),

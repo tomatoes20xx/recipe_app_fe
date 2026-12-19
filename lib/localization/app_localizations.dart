@@ -98,6 +98,8 @@ class AppLocalizations {
   String get followingTopDesc => _localizedValues[locale.languageCode]?["followingTopDesc"] ?? "Their most liked recipes";
   String get streakKeepGoing => _localizedValues[locale.languageCode]?["streakKeepGoing"] ?? "Keep your streak going today";
   String get streakDoneToday => _localizedValues[locale.languageCode]?["streakDoneToday"] ?? "You cooked today. See you tomorrow!";
+  String get streakStartTitle => _localizedValues[locale.languageCode]?["streakStartTitle"] ?? "Start a streak";
+  String get streakStartBody => _localizedValues[locale.languageCode]?["streakStartBody"] ?? "Cook a recipe and tap “Made it!”. Your streak counts how many days in a row you cook.";
   String streakCardTitle(int n) => (_localizedValues[locale.languageCode]?["streakCardTitle"] ?? "{n}-day streak").replaceAll("{n}", n.toString());
   String get myRecipes => _localizedValues[locale.languageCode]?["myRecipes"] ?? "My recipes";
 
@@ -248,6 +250,7 @@ class AppLocalizations {
   String get minuteAbbreviation => _localizedValues[locale.languageCode]?["minuteAbbreviation"] ?? "min";
   String get servingSize => _localizedValues[locale.languageCode]?["servingSize"] ?? "Servings";
   String get perServing => _localizedValues[locale.languageCode]?["perServing"] ?? "per serving";
+  String get wholeDish => _localizedValues[locale.languageCode]?["wholeDish"] ?? "whole dish";
 
   // Collections
   String get collections => _localizedValues[locale.languageCode]?["collections"] ?? "Collections";
@@ -274,7 +277,7 @@ class AppLocalizations {
   String get noCollections => _localizedValues[locale.languageCode]?["noCollections"] ?? "No collections yet";
   String get createFirstCollection => _localizedValues[locale.languageCode]?["createFirstCollection"] ?? "Create your first collection to organize your saved recipes";
   String get emptyCollection => _localizedValues[locale.languageCode]?["emptyCollection"] ?? "No recipes in this collection";
-  String get addRecipesToCollection => _localizedValues[locale.languageCode]?["addRecipesToCollection"] ?? "Add recipes to this collection by bookmarking them";
+  String get addRecipesToCollection => _localizedValues[locale.languageCode]?["addRecipesToCollection"] ?? "To add a recipe, press and hold its bookmark icon, then choose this collection";
   String nRecipes(int count) => count == 1
       ? (_localizedValues[locale.languageCode]?["nRecipesSingular"]?.replaceAll("{count}", count.toString()) ?? "$count recipe")
       : (_localizedValues[locale.languageCode]?["nRecipesPlural"]?.replaceAll("{count}", count.toString()) ?? "$count recipes");
@@ -443,9 +446,17 @@ class AppLocalizations {
   String get faqHowToCreateRecipe => _localizedValues[locale.languageCode]?["faqHowToCreateRecipe"] ?? "How do I create a recipe?";
   String get faqHowToCreateRecipeAnswer => _localizedValues[locale.languageCode]?["faqHowToCreateRecipeAnswer"] ?? "Tap the '+' button in the navigation bar. Fill in the recipe details including title, description, ingredients, steps, and images, then save.";
   String get faqHowToSaveRecipe => _localizedValues[locale.languageCode]?["faqHowToSaveRecipe"] ?? "How do I save a recipe?";
-  String get faqHowToSaveRecipeAnswer => _localizedValues[locale.languageCode]?["faqHowToSaveRecipeAnswer"] ?? "When viewing a recipe, tap the bookmark icon to save it. You can view all your saved recipes from the menu under 'Saved Recipes'.";
+  String get faqHowToSaveRecipeAnswer => _localizedValues[locale.languageCode]?["faqHowToSaveRecipeAnswer"] ?? "Tap the bookmark icon on a recipe. Your saved recipes are on your profile, under 'Saved recipes'. To put a recipe in a collection, press and hold the bookmark icon.";
   String get faqHowToSearch => _localizedValues[locale.languageCode]?["faqHowToSearch"] ?? "How do I search for recipes?";
   String get faqHowToSearchAnswer => _localizedValues[locale.languageCode]?["faqHowToSearchAnswer"] ?? "Use the search icon in the navigation bar. You can search by recipe name, ingredients, or cuisine type. Use filters to narrow down your search results.";
+  String get faqPantry => _localizedValues[locale.languageCode]?["faqPantry"] ?? "How do I find recipes for what I have at home?";
+  String get faqPantryAnswer => _localizedValues[locale.languageCode]?["faqPantryAnswer"] ?? "Open Search and choose 'By ingredients'. Enter what you have and you'll see the recipes that match best. The percentage is how much of a recipe you already have: 50% means 3 of 6 ingredients. What's missing is in red. Salt, water and oil don't count.";
+  String get faqCookingMode => _localizedValues[locale.languageCode]?["faqCookingMode"] ?? "How do I cook a recipe step by step?";
+  String get faqCookingModeAnswer => _localizedValues[locale.languageCode]?["faqCookingModeAnswer"] ?? "Tap 'Start cooking' on a recipe. You'll see one step at a time and the screen stays on. On some Android phones you can also wave your hand over the top of the phone to go to the next step. Tap the hand icon to turn that on or off.";
+  String get faqCalories => _localizedValues[locale.languageCode]?["faqCalories"] ?? "Are the calories for the whole dish or one serving?";
+  String get faqCaloriesAnswer => _localizedValues[locale.languageCode]?["faqCaloriesAnswer"] ?? "If the recipe says how many servings it makes, the calories are for one serving. If not, they are for the whole dish. The label next to the number tells you which. Calories are an estimate based on the ingredients and their amounts.";
+  String get faqShoppingList => _localizedValues[locale.languageCode]?["faqShoppingList"] ?? "How does the shopping list work?";
+  String get faqShoppingListAnswer => _localizedValues[locale.languageCode]?["faqShoppingListAnswer"] ?? "On a recipe, tick what you already have, then tap 'Add to shopping list' above the ingredients. Only the rest is added. Your list is on your profile, and you can also add things to it yourself under 'Manual'.";
   String get faqHowToFollowUser => _localizedValues[locale.languageCode]?["faqHowToFollowUser"] ?? "How do I follow other users?";
   String get faqHowToFollowUserAnswer => _localizedValues[locale.languageCode]?["faqHowToFollowUserAnswer"] ?? "Visit a user's profile and tap the 'Follow' button. You'll see their recipes in your 'Following' feed.";
   String get faqAccountIssues => _localizedValues[locale.languageCode]?["faqAccountIssues"] ?? "I'm having trouble with my account. What should I do?";
@@ -619,8 +630,17 @@ class AppLocalizations {
 
   // App Tour
   String get tourWelcomeTitle => _localizedValues[locale.languageCode]?["tourWelcomeTitle"] ?? "Welcome to Yummy!";
-  String get tourPickIngredients => _localizedValues[locale.languageCode]?["tourPickIngredients"] ?? "What do you have at home? Pick a few and we'll show you what you can cook.";
+  String get tourPickIngredients => _localizedValues[locale.languageCode]?["tourPickIngredients"] ?? "What do you have at home? Pick at least four and we'll show you what you can cook.";
+  String tourPickMore(int n) => (_localizedValues[locale.languageCode]?["tourPickMore"] ?? "Pick {n} more for better matches").replaceAll("{n}", "$n");
   String get tourShowRecipes => _localizedValues[locale.languageCode]?["tourShowRecipes"] ?? "Show recipes";
+  String get tourClosest => _localizedValues[locale.languageCode]?["tourClosest"] ?? "These are the closest to what you have";
+  String tourMatchTitle(int percent, int have, int total) =>
+      (_localizedValues[locale.languageCode]?["tourMatchTitle"] ?? "{percent}%: you have {have} of {total} ingredients")
+          .replaceAll("{percent}", "$percent")
+          .replaceAll("{have}", "$have")
+          .replaceAll("{total}", "$total");
+  String get tourMatchMissing => _localizedValues[locale.languageCode]?["tourMatchMissing"] ?? "What's missing is in red.";
+  String get tourMatchMore => _localizedValues[locale.languageCode]?["tourMatchMore"] ?? "Tap “Change” and add what else you have for better matches.";
   String get tourAnythingElse => _localizedValues[locale.languageCode]?["tourAnythingElse"] ?? "Have anything else?";
   String get tourAddMore => _localizedValues[locale.languageCode]?["tourAddMore"] ?? "Tap “Change” and add it. Adding several? Separate them with commas: onion, tomato";
   String get tourDoneTitle => _localizedValues[locale.languageCode]?["tourDoneTitle"] ?? "You're all set";
@@ -946,13 +966,14 @@ class AppLocalizations {
   String get previousStep => _localizedValues[locale.languageCode]?["previousStep"] ?? "Back";
   String get finishCooking => _localizedValues[locale.languageCode]?["finishCooking"] ?? "Finish";
   String get cookingDoneTitle => _localizedValues[locale.languageCode]?["cookingDoneTitle"] ?? "Done!";
-  String get cookingDoneBody => _localizedValues[locale.languageCode]?["cookingDoneBody"] ?? "Mark it as cooked to keep your streak going.";
+  String get cookingDoneBody => _localizedValues[locale.languageCode]?["cookingDoneBody"] ?? "Mark it as cooked. Your streak counts how many days in a row you cook.";
   String get handWaveOnTooltip => _localizedValues[locale.languageCode]?["handWaveOnTooltip"] ?? "Hand wave: on";
   String get handWaveOffTooltip => _localizedValues[locale.languageCode]?["handWaveOffTooltip"] ?? "Hand wave: off";
   String get handWaveTurnedOff => _localizedValues[locale.languageCode]?["handWaveTurnedOff"] ?? "Hand wave turned off";
   String get handWaveHint => _localizedValues[locale.languageCode]?["handWaveHint"] ?? "Wave over the top of the phone for the next step. To go back, cover it with your hand for a second.";
   String get turnOff => _localizedValues[locale.languageCode]?["turnOff"] ?? "Turn off";
   String get addIngredientsToShoppingList => _localizedValues[locale.languageCode]?["addIngredientsToShoppingList"] ?? "Add to shopping list";
+  String get tickWhatYouHave => _localizedValues[locale.languageCode]?["tickWhatYouHave"] ?? "Tick what you already have";
   String get addNItems => _localizedValues[locale.languageCode]?["addNItems"] ?? "Add {n} items";
   String get deselectAll => _localizedValues[locale.languageCode]?["deselectAll"] ?? "Deselect all";
   String get photosReorderHint => _localizedValues[locale.languageCode]?["photosReorderHint"] ?? "Tap a photo to crop it. To reorder, press and hold a photo for 1–2 seconds and drag it where you want.";
@@ -1160,6 +1181,8 @@ class AppLocalizations {
       "followingTopDesc": "Their most liked recipes",
       "streakKeepGoing": "Keep your streak going today",
       "streakDoneToday": "You cooked today. See you tomorrow!",
+      "streakStartTitle": "Start a streak",
+      "streakStartBody": "Cook a recipe and tap “Made it!”. Your streak counts how many days in a row you cook.",
       "streakCardTitle": "{n}-day streak",
       "myRecipes": "My recipes",
       "feedDiscoveryEmptyTitle": "You're all caught up!",
@@ -1272,6 +1295,7 @@ class AppLocalizations {
       "minuteAbbreviation": "min",
       "servingSize": "Servings",
       "perServing": "per serving",
+      "wholeDish": "whole dish",
       "collections": "Collections",
       "allSaved": "All",
       "nSaved": "{count} saved",
@@ -1296,7 +1320,7 @@ class AppLocalizations {
       "noCollections": "No collections yet",
       "createFirstCollection": "Create your first collection to organize your saved recipes",
       "emptyCollection": "No recipes in this collection",
-      "addRecipesToCollection": "Add recipes to this collection by bookmarking them",
+      "addRecipesToCollection": "To add a recipe, press and hold its bookmark icon, then choose this collection",
       "nRecipesSingular": "{count} recipe",
       "nRecipesPlural": "{count} recipes",
       "nServingsSingular": "{count} serving",
@@ -1589,9 +1613,17 @@ class AppLocalizations {
       "faqHowToCreateRecipe": "How do I create a recipe?",
       "faqHowToCreateRecipeAnswer": "Tap the '+' button in the navigation bar. Fill in the recipe details including title, description, ingredients, steps, and images, then save.",
       "faqHowToSaveRecipe": "How do I save a recipe?",
-      "faqHowToSaveRecipeAnswer": "When viewing a recipe, tap the bookmark icon to save it. You can view all your saved recipes from the menu under 'Saved Recipes'.",
+      "faqHowToSaveRecipeAnswer": "Tap the bookmark icon on a recipe. Your saved recipes are on your profile, under 'Saved recipes'. To put a recipe in a collection, press and hold the bookmark icon.",
       "faqHowToSearch": "How do I search for recipes?",
       "faqHowToSearchAnswer": "Use the search icon in the navigation bar. You can search by recipe name, ingredients, or cuisine type. Use filters to narrow down your search results.",
+      "faqPantry": "How do I find recipes for what I have at home?",
+      "faqPantryAnswer": "Open Search and choose 'By ingredients'. Enter what you have and you'll see the recipes that match best. The percentage is how much of a recipe you already have: 50% means 3 of 6 ingredients. What's missing is in red. Salt, water and oil don't count.",
+      "faqCookingMode": "How do I cook a recipe step by step?",
+      "faqCookingModeAnswer": "Tap 'Start cooking' on a recipe. You'll see one step at a time and the screen stays on. On some Android phones you can also wave your hand over the top of the phone to go to the next step. Tap the hand icon to turn that on or off.",
+      "faqCalories": "Are the calories for the whole dish or one serving?",
+      "faqCaloriesAnswer": "If the recipe says how many servings it makes, the calories are for one serving. If not, they are for the whole dish. The label next to the number tells you which. Calories are an estimate based on the ingredients and their amounts.",
+      "faqShoppingList": "How does the shopping list work?",
+      "faqShoppingListAnswer": "On a recipe, tick what you already have, then tap 'Add to shopping list' above the ingredients. Only the rest is added. Your list is on your profile, and you can also add things to it yourself under 'Manual'.",
       "faqHowToFollowUser": "How do I follow other users?",
       "faqHowToFollowUserAnswer": "Visit a user's profile and tap the 'Follow' button. You'll see their recipes in your 'Following' feed.",
       "faqAccountIssues": "I'm having trouble with my account. What should I do?",
@@ -1615,8 +1647,13 @@ class AppLocalizations {
       "appDescription": "Your personal recipe collection and sharing platform",
       "versionCopiedToClipboard": "Version copied to clipboard",
       "tourWelcomeTitle": "Welcome to Yummy!",
-      "tourPickIngredients": "What do you have at home? Pick a few and we'll show you what you can cook.",
+      "tourPickIngredients": "What do you have at home? Pick at least four and we'll show you what you can cook.",
+      "tourPickMore": "Pick {n} more for better matches",
       "tourShowRecipes": "Show recipes",
+      "tourClosest": "These are the closest to what you have",
+      "tourMatchTitle": "{percent}%: you have {have} of {total} ingredients",
+      "tourMatchMissing": "What's missing is in red.",
+      "tourMatchMore": "Tap “Change” and add what else you have for better matches.",
       "tourAnythingElse": "Have anything else?",
       "tourAddMore": "Tap “Change” and add it. Adding several? Separate them with commas: onion, tomato",
       "tourDoneTitle": "You're all set",
@@ -1915,13 +1952,14 @@ class AppLocalizations {
       "previousStep": "Back",
       "finishCooking": "Finish",
       "cookingDoneTitle": "Done!",
-      "cookingDoneBody": "Mark it as cooked to keep your streak going.",
+      "cookingDoneBody": "Mark it as cooked. Your streak counts how many days in a row you cook.",
       "handWaveOnTooltip": "Hand wave: on",
       "handWaveOffTooltip": "Hand wave: off",
       "handWaveTurnedOff": "Hand wave turned off",
       "handWaveHint": "Wave over the top of the phone for the next step. To go back, cover it with your hand for a second.",
       "turnOff": "Turn off",
       "addIngredientsToShoppingList": "Add to shopping list",
+      "tickWhatYouHave": "Tick what you already have",
       "addNItems": "Add {n} items",
       "deselectAll": "Deselect all",
       "photosReorderHint": "Tap a photo to crop it. To reorder, press and hold a photo for 1–2 seconds and drag it where you want.",
@@ -2118,6 +2156,8 @@ class AppLocalizations {
       "followingTopDesc": "მათი ყველაზე მოწონებული რეცეპტები",
       "streakKeepGoing": "გააგრძელე სერია დღესაც",
       "streakDoneToday": "დღეს უკვე მოამზადე. ხვალ გააგრძელე!",
+      "streakStartTitle": "დაიწყე სერია",
+      "streakStartBody": "მოამზადე რეცეპტი და დააჭირე ღილაკს „მოვამზადე!“. სერია ითვლის, ზედიზედ რამდენი დღე ამზადებ.",
       "streakCardTitle": "{n}-დღიანი სერია",
       "myRecipes": "ჩემი რეცეპტები",
       "feedDiscoveryEmptyTitle": "ყველაფერი ნანახია!",
@@ -2230,6 +2270,7 @@ class AppLocalizations {
       "minuteAbbreviation": "წთ",
       "servingSize": "პორცია",
       "perServing": "1 პორციაზე",
+      "wholeDish": "მთელ კერძზე",
       "collections": "კოლექციები",
       "allSaved": "ყველა",
       "nSaved": "{count} შენახული",
@@ -2254,7 +2295,7 @@ class AppLocalizations {
       "noCollections": "კოლექციები ჯერ არ არის",
       "createFirstCollection": "შექმენი პირველი კოლექცია და დაალაგე შენახული რეცეპტები",
       "emptyCollection": "ამ კოლექციაში რეცეპტი არ არის",
-      "addRecipesToCollection": "დაამატე რეცეპტები ამ კოლექციაში სანიშნის დაჭერით",
+      "addRecipesToCollection": "რეცეპტის დასამატებლად სანიშნის ხატულას დიდხანს დააჭირე და აირჩიე ეს კოლექცია",
       "nRecipesSingular": "{count} რეცეპტი",
       "nRecipesPlural": "{count} რეცეპტი",
       "nServingsSingular": "{count} პორცია",
@@ -2548,9 +2589,17 @@ class AppLocalizations {
       "faqHowToCreateRecipe": "როგორ შევქმნა რეცეპტი?",
       "faqHowToCreateRecipeAnswer": "დააჭირე '+' ღილაკს ნავიგაციის ზოლში. შეავსე რეცეპტის დეტალები — სათაური, აღწერა, ინგრედიენტები, ნაბიჯები, ფოტოები — და შეინახე.",
       "faqHowToSaveRecipe": "როგორ შევინახო რეცეპტი?",
-      "faqHowToSaveRecipeAnswer": "რეცეპტის ნახვისას დააჭირე სანიშნის ხატულას და რეცეპტი შეინახება. ყველა შენახულ რეცეპტს მენიუში, 'შენახული რეცეპტების' განყოფილებაში ნახავ.",
+      "faqHowToSaveRecipeAnswer": "რეცეპტზე დააჭირე სანიშნის ხატულას. შენახულ რეცეპტებს პროფილში, 'შენახულ რეცეპტებში' ნახავ. კოლექციაში ჩასამატებლად ხატულას დიდხანს დააჭირე.",
       "faqHowToSearch": "როგორ ვიპოვო რეცეპტი?",
       "faqHowToSearchAnswer": "გამოიყენე ძიების ხატულა ნავიგაციის ზოლში. შეგიძლია მოძებნო რეცეპტის სახელით, ინგრედიენტებით ან სამზარეულოს ტიპით. შედეგების დასავიწროებლად გამოიყენე ფილტრები.",
+      "faqPantry": "როგორ ვიპოვო რეცეპტი იმით, რაც სახლში მაქვს?",
+      "faqPantryAnswer": "გახსენი ძიება და აირჩიე 'ინგრედიენტებით'. დაწერე, რა გაქვს, და ნახავ რეცეპტებს, რომლებიც ყველაზე მეტად შეესაბამება. პროცენტი გეუბნება, რეცეპტის რა ნაწილი უკვე გაქვს: 50% ნიშნავს, რომ 6 ინგრედიენტიდან 3 გაქვს. რაც აკლია, წითლად წერია. მარილი, წყალი და ზეთი არ ითვლება.",
+      "faqCookingMode": "როგორ მოვამზადო რეცეპტი ნაბიჯ-ნაბიჯ?",
+      "faqCookingModeAnswer": "რეცეპტზე დააჭირე 'მომზადების დაწყებას'. ნაბიჯებს სათითაოდ ნახავ და ეკრანი არ ჩაქრება. ზოგ Android ტელეფონზე შემდეგ ნაბიჯზე ხელის გადატარებითაც გადახვალ: ხელი ტელეფონის ზედა ნაწილს გადაატარე. ამას ხელის ხატულით ჩართავ ან გამორთავ.",
+      "faqCalories": "კალორიები მთელ კერძზეა თუ ერთ პორციაზე?",
+      "faqCaloriesAnswer": "თუ რეცეპტში წერია, რამდენი პორცია გამოდის, კალორიები ერთ პორციაზეა. თუ არ წერია, მთელ კერძზე. რიცხვის გვერდით ყოველთვის წერია, რომელია. კალორიები სავარაუდოა და ინგრედიენტებისა და მათი რაოდენობის მიხედვით ითვლება.",
+      "faqShoppingList": "როგორ მუშაობს საყიდლების სია?",
+      "faqShoppingListAnswer": "რეცეპტზე მონიშნე, რაც უკვე გაქვს, და ინგრედიენტების თავზე დააჭირე 'საყიდლების სიაში'. სიაში მხოლოდ დანარჩენი დაემატება. სიას პროფილში ნახავ. 'ხელით დამატებულში' შეგიძლია შენც ჩაამატო, რაც გინდა.",
       "faqHowToFollowUser": "როგორ გამოვიწერო სხვა მომხმარებელი?",
       "faqHowToFollowUserAnswer": "გადადი მზარეულის პროფილზე და დააჭირე 'გამოწერა' ღილაკს. მის რეცეპტებს შენს 'გამოწერილი' ლენტაში ნახავ.",
       "faqAccountIssues": "პრობლემა მაქვს ჩემს ანგარიშთან. რა უნდა გავაკეთო?",
@@ -2574,8 +2623,13 @@ class AppLocalizations {
       "appDescription": "შენი პირადი რეცეპტების კოლექცია და გაზიარების პლატფორმა",
       "versionCopiedToClipboard": "ვერსია დაკოპირდა ბუფერში",
       "tourWelcomeTitle": "კეთილი იყოს შენი მობრძანება Yummy-ში!",
-      "tourPickIngredients": "რა გაქვს ახლა სახლში? მონიშნე რამდენიმე და გაჩვენებთ, რისი მომზადება შეგიძლია.",
+      "tourPickIngredients": "რა გაქვს ახლა სახლში? მონიშნე ოთხი მაინც და გაჩვენებთ, რისი მომზადება შეგიძლია.",
+      "tourPickMore": "მონიშნე კიდევ {n} და უკეთეს რეცეპტებს გაჩვენებთ",
       "tourShowRecipes": "მაჩვენე რეცეპტები",
+      "tourClosest": "ეს რეცეპტები ყველაზე ახლოსაა იმასთან, რაც გაქვს",
+      "tourMatchTitle": "{percent}%: {total} ინგრედიენტიდან {have} გაქვს",
+      "tourMatchMissing": "რაც აკლია, წითლად წერია.",
+      "tourMatchMore": "დააჭირე „შეცვლას“, დაამატე, რაც კიდევ გაქვს, და უკეთეს რეცეპტებს იპოვი.",
       "tourAnythingElse": "სხვა რამეც გაქვს?",
       "tourAddMore": "დააჭირე „შეცვლას“ და დაამატე. რამდენიმეს ერთად თუ წერ, მძიმით გამოყავი: ხახვი, პომიდორი",
       "tourDoneTitle": "ყველაფერი მზადაა!",
@@ -2874,13 +2928,14 @@ class AppLocalizations {
       "previousStep": "უკან",
       "finishCooking": "დასრულება",
       "cookingDoneTitle": "მზადაა!",
-      "cookingDoneBody": "მონიშნე მომზადებულად და გააგრძელე სერია.",
+      "cookingDoneBody": "მონიშნე მომზადებულად. სერია ითვლის, ზედიზედ რამდენი დღე ამზადებ.",
       "handWaveOnTooltip": "ხელის აქნევა: ჩართულია",
       "handWaveOffTooltip": "ხელის აქნევა: გამორთულია",
       "handWaveTurnedOff": "ხელის აქნევა გამოირთო",
       "handWaveHint": "შემდეგ ნაბიჯზე გადასასვლელად ხელი გადაატარე ტელეფონის ზედა ნაწილს. უკან დასაბრუნებლად ერთი წამით დააფარე ხელი.",
       "turnOff": "გამორთვა",
       "addIngredientsToShoppingList": "საყიდლების სიაში",
+      "tickWhatYouHave": "მონიშნე, რაც უკვე გაქვს",
       "addNItems": "{n} პროდუქტის დამატება",
       "deselectAll": "მონიშვნის მოხსნა",
       "photosReorderHint": "ფოტოს მოსაჭრელად შეეხე მას. ადგილის შესაცვლელად დააჭირე 1-2 წამით და სასურველ ადგილას გადაიტანე.",

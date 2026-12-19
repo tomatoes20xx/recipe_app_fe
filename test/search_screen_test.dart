@@ -20,9 +20,15 @@ void main() {
   late ValueNotifier<int> focusRequests;
 
   /// [ingredients] is what the backend finds in the query; null is an older
-  /// backend, which doesn't send the field.
-  Future<void> pump(WidgetTester tester, {List<String>? ingredients = const []}) async {
-    tester.view.physicalSize = const Size(1080, 2400);
+  /// backend, which doesn't send the field. [recipes] are the results.
+  Future<void> pump(
+    WidgetTester tester, {
+    List<String>? ingredients = const [],
+    List<Map<String, dynamic>> recipes = const [],
+    bool relaxed = false,
+    Size size = const Size(1080, 2400),
+  }) async {
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 2.5;
     addTearDown(tester.view.reset);
     FlutterSecureStorage.setMockInitialValues({"pantry_tip_seen": "true"});
@@ -37,10 +43,10 @@ void main() {
           jsonEncode({
             "results": {
               "recipes": {
-                "items": [],
+                "items": recipes,
                 "nextCursor": null,
                 "hasMore": false,
-                "meta": {"correctedQuery": null, "relaxed": false, "ingredients": ?ingredients},
+                "meta": {"correctedQuery": null, "relaxed": relaxed, "ingredients": ?ingredients},
               },
             },
           }),
@@ -134,6 +140,75 @@ void main() {
     focusRequests.value++;
     await tester.pumpAndSettle();
     expect(tester.widget<TextField>(nameBox()).focusNode!.hasFocus, isTrue);
+  });
+
+  Map<String, dynamic> omelette({List<String> missing = const ["ოხრახუში", "ხახვი", "ზეთისხილი"]}) => {
+        "id": "1",
+        "title": "ომლეტი",
+        "created_at": "2026-12-19T10:00:00Z",
+        "author_username": "yummy",
+        "ingredient_match": {
+          "percentage": missing.isEmpty ? 100 : 50,
+          "matched_count": 3,
+          "total_count": 3 + missing.length,
+          "matched": ["კვერცხი", "ყველი", "პომიდორი"],
+          "missing": missing,
+        },
+      };
+
+  /// Up to the tour's tip. Completes the returned future when it's answered.
+  Future<bool> startTour(WidgetTester tester) async {
+    final done = tester
+        .state<SearchScreenState>(find.byType(SearchScreen))
+        .startPantryTour(["კვერცხი", "ყველი", "პომიდორი"]);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 1000));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text("გასაგებია"));
+    await tester.pumpAndSettle();
+    return done;
+  }
+
+  testWidgets("the tour explains the first recipe's match, not the threshold", (tester) async {
+    await pump(tester, recipes: [omelette()], relaxed: true);
+    final done = tester
+        .state<SearchScreenState>(find.byType(SearchScreen))
+        .startPantryTour(["კვერცხი", "ყველი", "პომიდორი"]);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 1000));
+    await tester.pumpAndSettle();
+    expect(find.text("50%: 6 ინგრედიენტიდან 3 გაქვს"), findsOneWidget);
+    expect(find.textContaining("რაც აკლია, წითლად წერია."), findsOneWidget);
+    expect(find.text("ეს რეცეპტები ყველაზე ახლოსაა იმასთან, რაც გაქვს"), findsOneWidget);
+    expect(find.textContaining("70%"), findsNothing);
+    // The bubble leaves the recipe it explains uncovered.
+    expect(
+      tester.getTopLeft(find.text("50%: 6 ინგრედიენტიდან 3 გაქვს")).dy,
+      greaterThan(tester.getBottomLeft(find.textContaining("ოხრახუში")).dy),
+    );
+
+    await tester.tap(find.text("გასაგებია"));
+    await tester.pumpAndSettle();
+    expect(await done, isTrue);
+
+    // The user's own search later does name the threshold.
+    await tester.tap(find.text("შეცვლა"));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text("მაჩვენე რეცეპტები"));
+    await tester.tap(find.text("მაჩვენე რეცეპტები"));
+    await tester.pumpAndSettle();
+    expect(find.textContaining("70%-იან დამთხვევას"), findsOneWidget);
+  });
+
+  testWidgets("the tour's tip fits on a small phone and without anything missing", (tester) async {
+    await pump(tester, recipes: [omelette(missing: [])], size: const Size(800, 1420));
+    expect(await startTour(tester), isTrue); // taps the bubble's button: it is on screen
+  });
+
+  testWidgets("the tour without results points at the ingredients", (tester) async {
+    await pump(tester);
+    final done = startTour(tester);
+    expect(await done, isTrue);
   });
 
   testWidgets("Back on the ingredients side returns to the name side", (tester) async {

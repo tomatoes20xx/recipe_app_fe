@@ -453,7 +453,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
         title: localizations?.emptyCollection ??
             "No recipes in this collection",
         description: localizations?.addRecipesToCollection ??
-            "Add recipes to this collection by bookmarking them",
+            "To add a recipe, press and hold its bookmark icon, then choose this collection",
         actionLabel: localizations?.exploreRecipes ?? "Explore recipes",
         actionIcon: Icons.explore_outlined,
         onAction: () => ShellNavigation.go(context, ShellRequest.home),

@@ -4,6 +4,7 @@ import "package:flutter/material.dart";
 
 import "../localization/app_localizations.dart";
 import "../search/filter_terms.dart";
+import "../theme/app_tokens.dart";
 import "../utils/ui_utils.dart";
 import "../widgets/common/app_bottom_sheet.dart";
 import "../widgets/common/skeletons.dart";
@@ -780,7 +781,8 @@ class RecipeIngredientLine {
 ///
 /// Tapping a line ticks it off ([onToggle]: "I have it" / done while cooking).
 /// [onAddToShoppingList] shows the always-visible "Add to shopping list"
-/// button, and [onClearTicks] a "Clear" link while anything is ticked.
+/// button and says what the ticks are for (ticked lines stay off the list),
+/// and [onClearTicks] a "Clear" link while anything is ticked.
 /// Without callbacks the list is read-only.
 class RecipeIngredientsSection extends StatelessWidget {
   const RecipeIngredientsSection({
@@ -837,6 +839,14 @@ class RecipeIngredientsSection extends StatelessWidget {
                   child: Text(localizations?.clear ?? "Clear"),
                 ),
             ],
+          ),
+        if (onAddToShoppingList != null && onToggle != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 4, bottom: 4),
+            child: Text(
+              localizations?.tickWhatYouHave ?? "Tick what you already have",
+              style: TextStyle(fontSize: 14, height: 1.4, color: AppTokens.of(context).ink2),
+            ),
           ),
         const SizedBox(height: 8),
         ...lines.map((line) => Padding(

@@ -416,9 +416,10 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
       context: context,
       apiClient: widget.apiClient,
       recipeId: r.id,
+      isBookmarked: _viewerHasBookmarked ?? false,
     );
     if (result.changed && mounted) {
-      final wasBookmarked = _viewerHasBookmarked ?? r.viewerHasBookmarked;
+      final wasBookmarked = _viewerHasBookmarked ?? false;
       if (result.isBookmarked != wasBookmarked) {
         setState(() {
           _viewerHasBookmarked = result.isBookmarked;
@@ -1260,16 +1261,15 @@ class _NutritionPanelState extends State<_NutritionPanel> {
                       ),
                     ),
                   ),
-                  if (widget.isPerServing) ...[
-                    const Spacer(),
-                    Text(
-                      localizations?.perServing ?? "per serving",
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
-                        fontStyle: FontStyle.italic,
-                      ),
+                  const Spacer(),
+                  Text(
+                    widget.isPerServing
+                        ? (localizations?.perServing ?? "per serving")
+                        : (localizations?.wholeDish ?? "whole dish"),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                     ),
-                  ],
+                  ),
                 ],
               ),
               const SizedBox(height: 12),
@@ -1507,26 +1507,17 @@ class _NutritionBottomSheet extends StatelessWidget {
                                       ),
                                     ),
                                     const Spacer(),
-                                    if (isPerServing)
-                                      Text(
-                                        localizations?.perServing ?? 'per serving',
-                                        style: theme.textTheme.bodySmall?.copyWith(
-                                          color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
-                                          fontStyle: FontStyle.italic,
-                                        ),
-                                      )
-                                    else if (nutrition.isPartial)
-                                      Text(
-                                        localizations?.nutritionPartialNote(nutrition.matched, nutrition.total) ??
-                                            '${nutrition.matched}/${nutrition.total} ingredients',
-                                        style: theme.textTheme.bodySmall?.copyWith(
-                                          color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
-                                          fontStyle: FontStyle.italic,
-                                        ),
+                                    Text(
+                                      isPerServing
+                                          ? (localizations?.perServing ?? 'per serving')
+                                          : (localizations?.wholeDish ?? 'whole dish'),
+                                      style: theme.textTheme.bodyMedium?.copyWith(
+                                        color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                                       ),
+                                    ),
                                   ],
                                 ),
-                                if (isPerServing && nutrition.isPartial) ...[
+                                if (nutrition.isPartial) ...[
                                   const SizedBox(height: 4),
                                   Text(
                                     localizations?.nutritionPartialNote(nutrition.matched, nutrition.total) ??

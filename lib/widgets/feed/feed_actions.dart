@@ -61,10 +61,12 @@ Future<bool> openCollectionsFromFeed(
 }) async {
   if (!await requireAccount(context, auth, AccountReason.collections)) return false;
   if (!context.mounted) return false;
+  final i = feed.items.indexWhere((x) => x.id == recipeId);
   final result = await showAddToCollectionBottomSheet(
     context: context,
     apiClient: apiClient,
     recipeId: recipeId,
+    isBookmarked: i >= 0 && feed.items[i].viewerHasBookmarked,
   );
   if (!result.changed) return false;
   feed.updateBookmarkState(recipeId, result.isBookmarked);
