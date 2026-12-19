@@ -87,7 +87,7 @@ class _FeedShellScreenState extends State<FeedShellScreen>
   /// Auth state the shell last reacted to (see [_onAuthChanged]).
   late bool _wasSignedIn;
 
-  /// For the tour, which opens the pantry search from the Search tab.
+  /// For the tour, which runs on the Search tab, and a second tap on the tab.
   final GlobalKey<SearchScreenState> _searchScreenKey = GlobalKey();
 
   @override
@@ -224,12 +224,12 @@ class _FeedShellScreenState extends State<FeedShellScreen>
     );
     if (picked != null && mounted) {
       _setPage(_searchPage);
-      final pantry = _searchScreenKey.currentState?.openPantry(ingredients: picked, tour: true);
+      final pantry = _searchScreenKey.currentState?.startPantryTour(picked);
       await AppTourService.markTourCompleted();
       final goOn = await pantry ?? false;
       if (goOn && mounted && _currentIndex == _searchPage) {
         AnalyticsService().logOnboardingStepView(3);
-        await _searchScreenKey.currentState?.showPantryCardTip();
+        await _searchScreenKey.currentState?.showSwitchTip();
         AnalyticsService().logOnboardingComplete();
       }
     } else {
@@ -358,7 +358,7 @@ class _FeedShellScreenState extends State<FeedShellScreen>
     });
   }
 
-  /// Bumped to focus the Search tab's box (a second tap on Search).
+  /// Bumped to focus the Search tab's box ("Find people").
   final ValueNotifier<int> _searchFocusRequests = ValueNotifier(0);
 
   /// A request from a screen deep in the stack (e.g. an empty state's
@@ -382,7 +382,7 @@ class _FeedShellScreenState extends State<FeedShellScreen>
 
   void _onSearchTap() {
     if (_currentIndex == _searchPage) {
-      _searchFocusRequests.value++;
+      _searchScreenKey.currentState?.onTabReselected();
     } else {
       _setPage(_searchPage);
     }

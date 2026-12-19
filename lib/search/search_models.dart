@@ -149,12 +149,17 @@ class UnifiedSearchTypeResult<T> {
   /// True when no recipe matched every word, so these are partial matches.
   final bool relaxed;
 
+  /// The query's ingredients when it names nothing else ("კარტოფილი, ხახვი").
+  /// Empty for dishes, and on backends older than 2026-12-19.
+  final List<String> ingredients;
+
   UnifiedSearchTypeResult({
     required this.items,
     this.nextCursor,
     required this.hasMore,
     this.correctedQuery,
     this.relaxed = false,
+    this.ingredients = const [],
   });
 }
 
@@ -184,6 +189,7 @@ class UnifiedSearchResponse {
         hasMore: recipesData["hasMore"] as bool? ?? false,
         correctedQuery: recipesMeta["correctedQuery"]?.toString(),
         relaxed: recipesMeta["relaxed"] as bool? ?? false,
+        ingredients: (recipesMeta["ingredients"] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
       ),
       users: UnifiedSearchTypeResult<UserSearchResult>(
         items: (usersData["items"] as List<dynamic>? ?? [])

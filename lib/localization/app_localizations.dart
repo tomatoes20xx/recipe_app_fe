@@ -333,15 +333,11 @@ class AppLocalizations {
   String get switchToUsers => _localizedValues[locale.languageCode]?["switchToUsers"] ?? "Switch to users";
   String get switchToRecipes => _localizedValues[locale.languageCode]?["switchToRecipes"] ?? "Switch to recipes";
   String get filters => _localizedValues[locale.languageCode]?["filters"] ?? "Filters";
-  String get searchRecipes => _localizedValues[locale.languageCode]?["searchRecipes"] ?? "Search recipes...";
   String get searchUsers => _localizedValues[locale.languageCode]?["searchUsers"] ?? "Search users...";
 
   // Pantry Search (Cook with What I Have)
-  String get cookWithWhatIHave => _localizedValues[locale.languageCode]?["cookWithWhatIHave"] ?? "Cook with what you have";
-  String get findRecipesWithIngredients => _localizedValues[locale.languageCode]?["findRecipesWithIngredients"] ?? "Find recipes based on ingredients you have";
   String get enterIngredient => _localizedValues[locale.languageCode]?["enterIngredient"] ?? "e.g. onion, tomato";
   String get matchThreshold => _localizedValues[locale.languageCode]?["matchThreshold"] ?? "Match threshold:";
-  String get findRecipes => _localizedValues[locale.languageCode]?["findRecipes"] ?? "Find recipes";
   String get missing => _localizedValues[locale.languageCode]?["missing"] ?? "Missing";
 
   // Analytics
@@ -626,8 +622,9 @@ class AppLocalizations {
   String get tourPickIngredients => _localizedValues[locale.languageCode]?["tourPickIngredients"] ?? "What do you have at home? Pick a few and we'll show you what you can cook.";
   String get tourShowRecipes => _localizedValues[locale.languageCode]?["tourShowRecipes"] ?? "Show recipes";
   String get tourAnythingElse => _localizedValues[locale.languageCode]?["tourAnythingElse"] ?? "Have anything else?";
+  String get tourAddMore => _localizedValues[locale.languageCode]?["tourAddMore"] ?? "Tap “Change” and add it. Adding several? Separate them with commas: onion, tomato";
   String get tourDoneTitle => _localizedValues[locale.languageCode]?["tourDoneTitle"] ?? "You're all set";
-  String get tourDoneDescription => _localizedValues[locale.languageCode]?["tourDoneDescription"] ?? "“Cook with what you have” is always here.";
+  String get tourDoneDescription => _localizedValues[locale.languageCode]?["tourDoneDescription"] ?? "You can always search by ingredients here.";
   String get howYummyWorks => _localizedValues[locale.languageCode]?["howYummyWorks"] ?? "How Yummy works";
   String get gotIt => _localizedValues[locale.languageCode]?["gotIt"] ?? "Got it";
 
@@ -1075,11 +1072,15 @@ class AppLocalizations {
   String pantryStaples(String list) => (_localizedValues[locale.languageCode]?["pantryStaples"] ?? "You probably have: {list}").replaceAll("{list}", list);
   String get pantryTipTitle => _localizedValues[locale.languageCode]?["pantryTipTitle"] ?? "Type what you have";
   String get pantryTipDescription => _localizedValues[locale.languageCode]?["pantryTipDescription"] ?? "Type an ingredient and tap +. Adding several? Separate them with commas: onion, tomato";
+  String get searchByName => _localizedValues[locale.languageCode]?["searchByName"] ?? "By name";
+  String get searchByIngredients => _localizedValues[locale.languageCode]?["searchByIngredients"] ?? "By ingredients";
+  String get searchNameHint => _localizedValues[locale.languageCode]?["searchNameHint"] ?? "e.g. khachapuri, satsivi";
+  String get searchNoticeTitle => _localizedValues[locale.languageCode]?["searchNoticeTitle"] ?? "Do you have these at home?";
+  String get searchNoticeDescription => _localizedValues[locale.languageCode]?["searchNoticeDescription"] ?? "We'll show you what you can cook and what's missing.";
+  String get searchNoticeAction => _localizedValues[locale.languageCode]?["searchNoticeAction"] ?? "Search by ingredients";
+  String get pantryYouHave => _localizedValues[locale.languageCode]?["pantryYouHave"] ?? "You have";
+  String get pantryChange => _localizedValues[locale.languageCode]?["pantryChange"] ?? "Change";
   String get pantryGuideTitle => _localizedValues[locale.languageCode]?["pantryGuideTitle"] ?? "What do you have at home?";
-  String get pantryGuideDescription => _localizedValues[locale.languageCode]?["pantryGuideDescription"] ?? "Type ingredients, not a dish:";
-  String get pantryGuideGood => _localizedValues[locale.languageCode]?["pantryGuideGood"] ?? "onion, tomato, eggs";
-  String get pantryGuideBad => _localizedValues[locale.languageCode]?["pantryGuideBad"] ?? "tomato salad";
-  String get pantryGuidePick => _localizedValues[locale.languageCode]?["pantryGuidePick"] ?? "Or pick from here:";
   String get pantrySeparated => _localizedValues[locale.languageCode]?["pantrySeparated"] ?? "We searched for each ingredient separately";
   String get pantrySeeRecipe => _localizedValues[locale.languageCode]?["pantrySeeRecipe"] ?? "See recipe";
   String pantryUnmatched(String entry) => (_localizedValues[locale.languageCode]?["pantryUnmatched"] ?? "No recipe uses “{entry}” as an ingredient.").replaceAll("{entry}", entry);
@@ -1337,13 +1338,9 @@ class AppLocalizations {
       "switchToUsers": "Switch to users",
       "switchToRecipes": "Switch to recipes",
       "filters": "Filters",
-      "searchRecipes": "Search recipes...",
       "searchUsers": "Search users...",
-      "cookWithWhatIHave": "Cook with what you have",
-      "findRecipesWithIngredients": "Find recipes based on ingredients you have",
       "enterIngredient": "e.g. onion, tomato",
       "matchThreshold": "Match threshold:",
-      "findRecipes": "Find recipes",
       "missing": "Missing",
       "statistics": "Statistics",
       "events": "Events",
@@ -1621,8 +1618,9 @@ class AppLocalizations {
       "tourPickIngredients": "What do you have at home? Pick a few and we'll show you what you can cook.",
       "tourShowRecipes": "Show recipes",
       "tourAnythingElse": "Have anything else?",
+      "tourAddMore": "Tap “Change” and add it. Adding several? Separate them with commas: onion, tomato",
       "tourDoneTitle": "You're all set",
-      "tourDoneDescription": "“Cook with what you have” is always here.",
+      "tourDoneDescription": "You can always search by ingredients here.",
       "howYummyWorks": "How Yummy works",
       "gotIt": "Got it",
       "attPermissionTitle": "Personalized experience",
@@ -2035,11 +2033,15 @@ class AppLocalizations {
       "pantryStaples": "You probably have: {list}",
       "pantryTipTitle": "Type what you have",
       "pantryTipDescription": "Type an ingredient and tap +. Adding several? Separate them with commas: onion, tomato",
+      "searchByName": "By name",
+      "searchByIngredients": "By ingredients",
+      "searchNameHint": "e.g. khachapuri, satsivi",
+      "searchNoticeTitle": "Do you have these at home?",
+      "searchNoticeDescription": "We'll show you what you can cook and what's missing.",
+      "searchNoticeAction": "Search by ingredients",
+      "pantryYouHave": "You have",
+      "pantryChange": "Change",
       "pantryGuideTitle": "What do you have at home?",
-      "pantryGuideDescription": "Type ingredients, not a dish:",
-      "pantryGuideGood": "onion, tomato, eggs",
-      "pantryGuideBad": "tomato salad",
-      "pantryGuidePick": "Or pick from here:",
       "pantrySeparated": "We searched for each ingredient separately",
       "pantrySeeRecipe": "See recipe",
       "pantryUnmatched": "No recipe uses “{entry}” as an ingredient.",
@@ -2294,13 +2296,9 @@ class AppLocalizations {
       "switchToUsers": "მომხმარებლებზე გადართვა",
       "switchToRecipes": "რეცეპტებზე გადართვა",
       "filters": "ფილტრები",
-      "searchRecipes": "რეცეპტების ძიება...",
       "searchUsers": "მომხმარებლების ძიება...",
-      "cookWithWhatIHave": "მოამზადე იმით, რაც გაქვს",
-      "findRecipesWithIngredients": "იპოვე რეცეპტები იმ ინგრედიენტებით, რაც გაქვს",
       "enterIngredient": "მაგ.: ხახვი, პომიდორი",
       "matchThreshold": "შესაბამისობის ზღვარი:",
-      "findRecipes": "რეცეპტების პოვნა",
       "missing": "აკლია",
       "statistics": "სტატისტიკა",
       "events": "მოვლენები",
@@ -2579,8 +2577,9 @@ class AppLocalizations {
       "tourPickIngredients": "რა გაქვს ახლა სახლში? მონიშნე რამდენიმე და გაჩვენებთ, რისი მომზადება შეგიძლია.",
       "tourShowRecipes": "მაჩვენე რეცეპტები",
       "tourAnythingElse": "სხვა რამეც გაქვს?",
+      "tourAddMore": "დააჭირე „შეცვლას“ და დაამატე. რამდენიმეს ერთად თუ წერ, მძიმით გამოყავი: ხახვი, პომიდორი",
       "tourDoneTitle": "ყველაფერი მზადაა!",
-      "tourDoneDescription": "„მოამზადე იმით, რაც გაქვს“ ყოველთვის აქ არის.",
+      "tourDoneDescription": "ინგრედიენტებით ძიება ყოველთვის აქ არის.",
       "howYummyWorks": "როგორ მუშაობს Yummy",
       "gotIt": "გასაგებია",
       "attPermissionTitle": "პერსონალიზებული გამოცდილება",
@@ -2993,11 +2992,15 @@ class AppLocalizations {
       "pantryStaples": "ალბათ გაქვს: {list}",
       "pantryTipTitle": "დაწერე, რა გაქვს",
       "pantryTipDescription": "დაწერე ინგრედიენტი და დააჭირე +-ს. რამდენიმეს ერთად თუ წერ, მძიმით გამოყავი: ხახვი, პომიდორი",
+      "searchByName": "სახელით",
+      "searchByIngredients": "ინგრედიენტებით",
+      "searchNameHint": "მაგ.: ხაჭაპური, საცივი",
+      "searchNoticeTitle": "ეს სახლში გაქვს?",
+      "searchNoticeDescription": "გაჩვენებთ, რისი მომზადება შეგიძლია და რა გაკლია.",
+      "searchNoticeAction": "მოძებნე ინგრედიენტებით",
+      "pantryYouHave": "გაქვს",
+      "pantryChange": "შეცვლა",
       "pantryGuideTitle": "რა გაქვს სახლში?",
-      "pantryGuideDescription": "დაწერე ინგრედიენტები და არა კერძი:",
-      "pantryGuideGood": "ხახვი, პომიდორი, კვერცხი",
-      "pantryGuideBad": "პომიდვრის სალათი",
-      "pantryGuidePick": "ან აირჩიე აქედან:",
       "pantrySeparated": "ინგრედიენტები ცალ-ცალკე მოვძებნეთ",
       "pantrySeeRecipe": "ნახე რეცეპტი",
       "pantryUnmatched": "„{entry}“ ინგრედიენტებში ვერ ვიპოვეთ.",

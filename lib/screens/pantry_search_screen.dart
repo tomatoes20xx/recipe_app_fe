@@ -1,3 +1,5 @@
+import "dart:async";
+
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:tutorial_coach_mark/tutorial_coach_mark.dart";
@@ -24,33 +26,30 @@ import "../widgets/empty_state_widget.dart";
 import "../widgets/search/search_notice.dart";
 import "welcome_screen.dart";
 
-/// "Cook with what you have". Pops a dish name when the user typed one as an
-/// ingredient and wants its recipe, for the Search tab to look up.
+/// "Cook with what you have": the ingredients side of the Search tab. The tab
+/// keeps it alive behind the name side, so the ingredients stay.
 class PantrySearchScreen extends StatefulWidget {
   const PantrySearchScreen({
     super.key,
     required this.apiClient,
     required this.shoppingListController,
+    required this.onSearchDish,
     this.auth,
-    this.initialIngredients = const [],
-    this.onTourSkipped,
   });
 
   final ApiClient apiClient;
   final ShoppingListController shoppingListController;
   final AuthController? auth;
 
-  /// Searched as soon as the screen opens.
-  final List<String> initialIngredients;
-
-  /// Set when the tour opened this screen: "Skip" on the tip ends the tour.
-  final VoidCallback? onTourSkipped;
+  /// The user typed a dish as an ingredient and wants its recipe.
+  final ValueChanged<String> onSearchDish;
 
   @override
-  State<PantrySearchScreen> createState() => _PantrySearchScreenState();
+  State<PantrySearchScreen> createState() => PantrySearchScreenState();
 }
 
-class _PantrySearchScreenState extends State<PantrySearchScreen> {
+/// Public so the Search tab can bring ingredients here and run the tour.
+class PantrySearchScreenState extends State<PantrySearchScreen> {
   late final SearchApi searchApi;
   final TextEditingController _ingredientController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
@@ -61,8 +60,11 @@ class _PantrySearchScreenState extends State<PantrySearchScreen> {
   String? _nextCursor;
   bool _isLoading = false;
   bool _isLoadingMore = false;
-  bool _hasSearched = false;
   bool _chipsExpanded = false;
+
+  /// The input panel is open. A search folds it into a list of the
+  /// ingredients, with the recipes below.
+  bool _editing = true;
   String? _error;
   int _matchThreshold = 70;
 
@@ -86,6 +88,7 @@ class _PantrySearchScreenState extends State<PantrySearchScreen> {
   final List<String> _typed = [];
 
   final GlobalKey _inputKey = GlobalKey();
+  final GlobalKey _haveKey = GlobalKey();
   TutorialCoachMark? _tip;
 
   @override
@@ -93,48 +96,91 @@ class _PantrySearchScreenState extends State<PantrySearchScreen> {
     super.initState();
     searchApi = SearchApi(widget.apiClient);
     _scrollController.addListener(_onScroll);
-    _selectedIngredients.addAll(widget.initialIngredients);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _start());
   }
 
-  Future<void> _start() async {
-    if (!mounted) return;
-    // In the tour the tip comes after the recipes, so they are what's seen first.
-    if (_selectedIngredients.isNotEmpty) await _search();
-    final inTour = widget.onTourSkipped != null;
-    if (!inTour && await AppTourService.hasSeenPantryTip()) return;
-    // After the page has slid in, or the recipes have been seen.
-    await Future.delayed(Duration(milliseconds: inTour ? 900 : 450));
-    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
-    _showTip(inTour);
+  /// This side of the Search tab is what the user sees now.
+  bool get _onScreen => ModalRoute.of(context)?.isCurrent == true && Visibility.of(context);
+
+  /// Adds [ingredients] to the ones picked here, ready to search.
+  void add(List<String> ingredients) {
+    setState(() {
+      for (final ingredient in ingredients) {
+        _select(ingredient);
+      }
+      _editing = true;
+    });
   }
 
-  void _showTip(bool inTour) {
+  /// Searches for exactly [ingredients].
+  Future<void> searchFor(List<String> ingredients, {bool fromSearchBox = false}) {
+    _ingredientController.clear();
+    _selectedIngredients.clear();
+    ingredients.forEach(_select);
+    return _search(fromSearchBox: fromSearchBox);
+  }
+
+  void _select(String ingredient) {
+    final name = ingredient.toLowerCase();
+    if (!_selectedIngredients.contains(name)) _selectedIngredients.add(name);
+  }
+
+  /// Once per device, how to type the ingredients.
+  Future<void> showFirstTip() async {
+    if (await AppTourService.hasSeenPantryTip()) return;
+    // After the panel has been seen.
+    await Future.delayed(const Duration(milliseconds: 450));
+    if (!mounted || !_onScreen || !_editing || _tip != null) return;
+    _showTip(inTour: false);
+  }
+
+  /// The tour's step here: recipes for [ingredients], then a tip on adding
+  /// more. Completes with whether to go on with the tour.
+  Future<bool> runTour(List<String> ingredients) async {
+    await searchFor(ingredients);
+    // The recipes are what's seen first.
+    await Future.delayed(const Duration(milliseconds: 900));
+    if (!mounted || !_onScreen) return false;
+    return _showTip(inTour: true);
+  }
+
+  Future<bool> _showTip({required bool inTour}) {
     final localizations = AppLocalizations.of(context);
     _focusNode.unfocus();
     AppTourService.markPantryTipSeen();
     if (inTour) AnalyticsService().logOnboardingStepView(2);
-    void closed() {
-      if (mounted) setState(() => _tip = null);
+    final goOn = Completer<bool>();
+    void closed(bool result) {
+      _tip = null;
+      if (!goOn.isCompleted) goOn.complete(result);
     }
 
-    final tip = AppTourService.showTip(
+    _tip = AppTourService.showTip(
       context,
-      target: _inputKey,
+      target: _editing ? _inputKey : _haveKey,
       title: inTour
           ? (localizations?.tourAnythingElse ?? "Have anything else?")
           : (localizations?.pantryTipTitle ?? "Type what you have"),
-      description: localizations?.pantryTipDescription ??
-          "Type an ingredient and tap +. Adding several? Separate them with commas: onion, tomato",
-      onDone: closed,
-      onSkip: !inTour
-          ? null
-          : () {
-              closed();
-              widget.onTourSkipped!();
-            },
+      description: _editing
+          ? (localizations?.pantryTipDescription ??
+              "Type an ingredient and tap +. Adding several? Separate them with commas: onion, tomato")
+          : (localizations?.tourAddMore ??
+              "Tap “Change” and add it. Adding several? Separate them with commas: onion, tomato"),
+      onDone: () => closed(true),
+      onSkip: inTour ? () => closed(false) : null,
     );
-    setState(() => _tip = tip);
+    return goOn.future;
+  }
+
+  /// Back closes the tip first. Returns whether there was one.
+  bool closeTip() {
+    final tip = _tip;
+    tip?.finish();
+    return tip != null;
+  }
+
+  void scrollToTop() {
+    if (!_scrollController.hasClients) return;
+    _scrollController.animateTo(0, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
   }
 
   @override
@@ -160,9 +206,7 @@ class _PantrySearchScreenState extends State<PantrySearchScreen> {
     final entries = splitPantryEntry(input);
     if (entries.length > 1) _typed.add(input.trim());
     setState(() {
-      for (final entry in entries) {
-        if (!_selectedIngredients.contains(entry)) _selectedIngredients.add(entry);
-      }
+      entries.forEach(_select);
       _ingredientController.clear();
     });
   }
@@ -181,7 +225,7 @@ class _PantrySearchScreenState extends State<PantrySearchScreen> {
     }
   }
 
-  Future<void> _search() async {
+  Future<void> _search({bool fromSearchBox = false}) async {
     // Text still in the box counts too: no need to press + first.
     _addIngredient(_ingredientController.text);
     if (_selectedIngredients.isEmpty) {
@@ -204,7 +248,7 @@ class _PantrySearchScreenState extends State<PantrySearchScreen> {
       _corrections = const [];
       _unmatched = const [];
       _separated = false;
-      _hasSearched = true;
+      _editing = false;
       _chipsExpanded = false;
       _searchedIngredients = ingredients;
       _searchedThreshold = threshold;
@@ -249,6 +293,7 @@ class _PantrySearchScreenState extends State<PantrySearchScreen> {
           "threshold": threshold,
           "relaxed": response.relaxed,
           "results": response.items.length,
+          if (fromSearchBox) "from": "search_box",
           if (_typed.isNotEmpty) "typed": _typed.join(" / "),
         },
       );
@@ -305,107 +350,43 @@ class _PantrySearchScreenState extends State<PantrySearchScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    if (_editing) {
+      return SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        child: _InputPanel(
+          inputKey: _inputKey,
+          controller: _ingredientController,
+          focusNode: _focusNode,
+          selected: _selectedIngredients,
+          onAdd: _addIngredient,
+          onRemove: _removeIngredient,
+          onToggle: _toggleIngredient,
+          matchThreshold: _matchThreshold,
+          onThresholdChanged: (value) => setState(() => _matchThreshold = value),
+          onSearch: _search,
+        ),
+      );
+    }
 
-    return PopScope(
-      // The tip is an overlay: the first Back closes it, not the page under it.
-      canPop: _tip == null,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _tip?.finish();
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(localizations?.cookWithWhatIHave ?? "Cook with what you have"),
-        ),
-        body: Column(
-          children: [
-            // Ingredient input section
-            _IngredientInputSection(
-              inputKey: _inputKey,
-              controller: _ingredientController,
-              focusNode: _focusNode,
-              selectedIngredients: _selectedIngredients,
-              onAddIngredient: _addIngredient,
-              onRemoveIngredient: _removeIngredient,
-              onSearch: _search,
-              isLoading: _isLoading,
-              matchThreshold: _matchThreshold,
-              onThresholdChanged: (value) => setState(() => _matchThreshold = value),
-              chipsExpanded: _chipsExpanded,
-              onToggleChips: () => setState(() => _chipsExpanded = !_chipsExpanded),
-            ),
-            const Divider(height: 1),
-            // Results section
-            Expanded(
-              child: _buildResultsSection(),
-            ),
-          ],
-        ),
+    final header = [
+      _HavePanel(
+        key: _haveKey,
+        ingredients: _selectedIngredients,
+        expanded: _chipsExpanded,
+        onToggleExpanded: () => setState(() => _chipsExpanded = !_chipsExpanded),
+        onChange: () => setState(() => _editing = true),
       ),
-    );
-  }
-
-  Widget _buildResultsSection() {
-    final localizations = AppLocalizations.of(context);
-
-    if (_isLoading) {
-      return const SingleChildScrollView(
-        child: RecipeRowSkeleton(gap: 12, padding: EdgeInsets.all(16)),
-      );
-    }
-
-    if (_error != null) {
-      return ErrorStateWidget(message: _error!, onRetry: _search);
-    }
-
-    if (!_hasSearched) {
-      return _PantryGuide(
-        title: localizations?.pantryGuideTitle ?? "What do you have at home?",
-        selected: _selectedIngredients,
-        onToggle: _toggleIngredient,
-      );
-    }
-
-    final unmatched = [for (final u in _unmatched) _UnmatchedEntryCard(entry: u)];
-
-    if (_results.isEmpty) {
-      return _PantryGuide(
-        title: localizations?.noRecipesFound ?? "No recipes found",
-        notices: unmatched,
-        selected: _selectedIngredients,
-        onToggle: _toggleIngredient,
-      );
-    }
-
-    final notices = <String>[
-      if (_separated)
-        localizations?.pantrySeparated ?? "We searched for each ingredient separately",
-      for (final c in _corrections)
-        localizations?.pantryCorrection(c.from, c.to) ?? "Searched for “${c.to}” instead of “${c.from}”",
-      if (_relaxed)
-        localizations?.pantryRelaxedNotice(_searchedThreshold) ??
-            "No recipe reaches $_searchedThreshold% — showing the closest matches",
+      const SizedBox(height: 12),
+      ..._buildStatus(),
     ];
-    final headerCount = notices.isEmpty && unmatched.isEmpty ? 0 : 1;
 
     return ListView.builder(
       controller: _scrollController,
-      padding: const EdgeInsets.all(16),
-      itemCount: headerCount + _results.length + (_isLoadingMore ? 1 : 0),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      itemCount: header.length + _results.length + (_isLoadingMore ? 1 : 0),
       itemBuilder: (context, i) {
-        if (i < headerCount) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Column(
-              children: [
-                ...unmatched,
-                for (final text in notices)
-                  SearchNotice(text, padding: const EdgeInsets.only(bottom: 4)),
-              ],
-            ),
-          );
-        }
-        final index = i - headerCount;
+        if (i < header.length) return header[i];
+        final index = i - header.length;
         if (index == _results.length) {
           return const Center(
             child: Padding(
@@ -423,82 +404,59 @@ class _PantrySearchScreenState extends State<PantrySearchScreen> {
       },
     );
   }
-}
 
-/// What to type, with an example of each kind and common ingredients to tap.
-/// Shown before the first search and when a search found nothing.
-class _PantryGuide extends StatelessWidget {
-  const _PantryGuide({
-    required this.title,
-    required this.selected,
-    required this.onToggle,
-    this.notices = const [],
-  });
-
-  final String title;
-  final List<Widget> notices;
-  final List<String> selected;
-  final ValueChanged<String> onToggle;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppTokens.of(context);
+  /// Between the ingredients and the recipes: loading, an error, or how the
+  /// search was understood.
+  List<Widget> _buildStatus() {
     final localizations = AppLocalizations.of(context);
-    final hint = TextStyle(fontSize: 14, color: t.ink2);
 
-    Widget example(IconData icon, Color color, String text) => Row(
-          children: [
-            Icon(icon, size: 20, color: color),
-            const SizedBox(width: 10),
-            Expanded(child: Text(text, style: TextStyle(fontSize: 15, color: t.ink))),
-          ],
-        );
+    if (_isLoading) return const [RecipeRowSkeleton(gap: 12, padding: EdgeInsets.zero)];
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(16, 20, 16, 16 + MediaQuery.paddingOf(context).bottom),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: t.ink)),
-          if (notices.isNotEmpty) ...[const SizedBox(height: 12), ...notices],
-          const SizedBox(height: 8),
-          Text(localizations?.pantryGuideDescription ?? "Type ingredients, not a dish:", style: hint),
-          const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: t.card,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: t.line),
-            ),
-            child: Column(
-              children: [
-                example(Icons.check_rounded, t.brandInk, localizations?.pantryGuideGood ?? "onion, tomato, eggs"),
-                const SizedBox(height: 8),
-                example(
-                  Icons.close_rounded,
-                  Theme.of(context).colorScheme.error,
-                  localizations?.pantryGuideBad ?? "tomato salad",
-                ),
-              ],
-            ),
+    if (_error != null) {
+      return [
+        Padding(
+          padding: const EdgeInsets.only(top: 48),
+          child: ErrorStateWidget(message: _error!, onRetry: _search),
+        ),
+      ];
+    }
+
+    final notices = <String>[
+      if (_separated)
+        localizations?.pantrySeparated ?? "We searched for each ingredient separately",
+      for (final c in _corrections)
+        localizations?.pantryCorrection(c.from, c.to) ?? "Searched for “${c.to}” instead of “${c.from}”",
+      if (_relaxed && _results.isNotEmpty)
+        localizations?.pantryRelaxedNotice(_searchedThreshold) ??
+            "No recipe reaches $_searchedThreshold% — showing the closest matches",
+    ];
+
+    return [
+      for (final u in _unmatched) _UnmatchedEntryCard(entry: u, onSearchDish: widget.onSearchDish),
+      for (final text in notices) SearchNotice(text, padding: const EdgeInsets.only(bottom: 4)),
+      if (notices.isNotEmpty) const SizedBox(height: 8),
+      if (_results.isEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 48),
+          child: EmptyStateWidget(
+            icon: Icons.search_off,
+            title: localizations?.noRecipesFound ?? "No recipes found",
+            actionLabel: localizations?.pantryChange ?? "Change",
+            actionIcon: Icons.edit_outlined,
+            onAction: () => setState(() => _editing = true),
           ),
-          const SizedBox(height: 16),
-          Text(localizations?.pantryGuidePick ?? "Or pick from here:", style: hint),
-          const SizedBox(height: 6),
-          IngredientPicks(selected: selected, onToggle: onToggle),
-        ],
-      ),
-    );
+        ),
+    ];
   }
 }
 
 /// An entry no recipe uses as an ingredient. When it is the name of a dish,
 /// the card leads to its recipe.
 class _UnmatchedEntryCard extends StatelessWidget {
-  const _UnmatchedEntryCard({required this.entry});
+  const _UnmatchedEntryCard({required this.entry, required this.onSearchDish});
 
   final UnmatchedEntry entry;
+  final ValueChanged<String> onSearchDish;
 
   @override
   Widget build(BuildContext context) {
@@ -513,7 +471,7 @@ class _UnmatchedEntryCard extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: t.line)),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: entry.hasRecipes ? () => Navigator.of(context).pop(name) : null,
+          onTap: entry.hasRecipes ? () => onSearchDish(name) : null,
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: Column(
@@ -548,103 +506,116 @@ class _UnmatchedEntryCard extends StatelessWidget {
   }
 }
 
-class _IngredientInputSection extends StatelessWidget {
-  const _IngredientInputSection({
+/// What the user has: a field, common ingredients to tap, how much of a recipe
+/// they must have, and the search button. Green, so that it doesn't look like
+/// the name side's search box.
+class _InputPanel extends StatelessWidget {
+  const _InputPanel({
     required this.inputKey,
     required this.controller,
     required this.focusNode,
-    required this.selectedIngredients,
-    required this.onAddIngredient,
-    required this.onRemoveIngredient,
-    required this.onSearch,
-    required this.isLoading,
+    required this.selected,
+    required this.onAdd,
+    required this.onRemove,
+    required this.onToggle,
     required this.matchThreshold,
     required this.onThresholdChanged,
-    required this.chipsExpanded,
-    required this.onToggleChips,
+    required this.onSearch,
   });
 
-  /// The field and its + button, for the tip to point at.
+  /// The field, for the tip to point at.
   final GlobalKey inputKey;
   final TextEditingController controller;
   final FocusNode focusNode;
-  final List<String> selectedIngredients;
-  final Function(String) onAddIngredient;
-  final Function(String) onRemoveIngredient;
-  final VoidCallback onSearch;
-  final bool isLoading;
+  final List<String> selected;
+  final ValueChanged<String> onAdd;
+  final ValueChanged<String> onRemove;
+  final ValueChanged<String> onToggle;
   final int matchThreshold;
-  final Function(int) onThresholdChanged;
-  final bool chipsExpanded;
-  final VoidCallback onToggleChips;
+  final ValueChanged<int> onThresholdChanged;
+  final VoidCallback onSearch;
 
   @override
   Widget build(BuildContext context) {
+    final t = AppTokens.of(context);
     final localizations = AppLocalizations.of(context);
+    final picks = localizations?.pantryQuickPicks ?? const <String>[];
+    final typed = selected.where((s) => !picks.contains(s));
 
-    return Padding(
+    void add() {
+      onAdd(controller.text);
+      focusNode.requestFocus();
+    }
+
+    return Container(
       padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: t.soft, borderRadius: BorderRadius.circular(20)),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Input field
-          Row(
-            key: inputKey,
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: controller,
-                  focusNode: focusNode,
-                  decoration: tokenInputDecoration(AppTokens.of(context), onPage: true).copyWith(
-                    hintText: localizations?.enterIngredient ?? "Enter an ingredient...",
-                    prefixIcon: const Icon(Icons.add),
-                  ),
-                  textInputAction: TextInputAction.done,
-                  onSubmitted: (value) {
-                    onAddIngredient(value);
-                    focusNode.requestFocus();
-                  },
-                ),
-              ),
-              const SizedBox(width: 12),
-              IconButton.filled(
-                onPressed: () {
-                  onAddIngredient(controller.text);
-                  focusNode.requestFocus();
-                },
-                icon: const Icon(Icons.add),
-              ),
-            ],
+          Text(
+            localizations?.pantryGuideTitle ?? "What do you have at home?",
+            style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: t.ink),
           ),
           const SizedBox(height: 12),
-
-          // Selected ingredients chips
-          if (selectedIngredients.isNotEmpty) ...[
-            _IngredientsChipRow(
-              ingredients: selectedIngredients,
-              onRemove: onRemoveIngredient,
-              expanded: chipsExpanded,
-              onToggle: onToggleChips,
+          TextField(
+            key: inputKey,
+            controller: controller,
+            focusNode: focusNode,
+            style: tokenFieldStyle(t),
+            decoration: tokenInputDecoration(
+              t,
+              hint: localizations?.enterIngredient ?? "e.g. onion, tomato",
+              radius: 14,
+              onPage: true,
+            ).copyWith(
+              suffixIcon: Padding(
+                padding: const EdgeInsets.all(6),
+                child: IconButton.filled(
+                  tooltip: localizations?.add ?? "Add",
+                  onPressed: add,
+                  padding: EdgeInsets.zero,
+                  style: IconButton.styleFrom(
+                    minimumSize: const Size.square(36),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    backgroundColor: t.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  ),
+                  icon: const Icon(Icons.add_rounded, size: 20),
+                ),
+              ),
             ),
-            const SizedBox(height: 16),
-          ],
-
-          // Match threshold slider
-          Row(
-            children: [
-              Text(
-                localizations?.matchThreshold ?? "Match threshold:",
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                "$matchThreshold%",
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-              ),
-            ],
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => add(),
+          ),
+          const SizedBox(height: 8),
+          if (typed.isNotEmpty)
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final ingredient in typed)
+                  TokenChip(
+                    label: ingredient,
+                    selected: true,
+                    onSoft: true,
+                    onDeleted: () => onRemove(ingredient),
+                  ),
+              ],
+            ),
+          IngredientPicks(selected: selected, onToggle: onToggle, onSoft: true),
+          const SizedBox(height: 12),
+          Text.rich(
+            TextSpan(
+              text: "${localizations?.matchThreshold ?? "Match threshold:"} ",
+              children: [
+                TextSpan(
+                  text: "$matchThreshold%",
+                  style: TextStyle(fontWeight: FontWeight.w700, color: t.brandInk),
+                ),
+              ],
+            ),
+            style: TextStyle(fontSize: 14, color: t.ink),
           ),
           Slider(
             value: matchThreshold.toDouble(),
@@ -652,29 +623,114 @@ class _IngredientInputSection extends StatelessWidget {
             max: 100,
             divisions: 10,
             label: "$matchThreshold%",
+            inactiveColor: t.brand.withValues(alpha: 0.3),
             onChanged: (value) => onThresholdChanged(value.toInt()),
           ),
-          const SizedBox(height: 8),
-
-          // Search button
+          const SizedBox(height: 4),
           SizedBox(
-            width: double.infinity,
+            height: 48,
             child: ValueListenableBuilder(
               valueListenable: controller,
-              builder: (context, value, _) => FilledButton.icon(
-                onPressed: isLoading || (selectedIngredients.isEmpty && value.text.trim().isEmpty) ? null : onSearch,
-                icon: isLoading
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                      )
-                    : const Icon(Icons.search),
-                label: Text(localizations?.findRecipes ?? "Find recipes"),
+              builder: (context, value, _) => FilledButton(
+                onPressed: selected.isEmpty && value.text.trim().isEmpty ? null : onSearch,
+                child: Text(
+                  localizations?.tourShowRecipes ?? "Show recipes",
+                  style: const TextStyle(fontSize: 15),
+                ),
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The input panel folded after a search: the ingredients, and a way back to
+/// changing them.
+class _HavePanel extends StatelessWidget {
+  const _HavePanel({
+    super.key,
+    required this.ingredients,
+    required this.expanded,
+    required this.onToggleExpanded,
+    required this.onChange,
+  });
+
+  final List<String> ingredients;
+  final bool expanded;
+  final VoidCallback onToggleExpanded;
+  final VoidCallback onChange;
+
+  static const int _collapsedMax = 4;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppTokens.of(context);
+    final localizations = AppLocalizations.of(context);
+    final hidden = ingredients.length - _collapsedMax;
+
+    Widget chip(String label, {bool muted = false}) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(color: t.card, borderRadius: BorderRadius.circular(16)),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: muted ? FontWeight.w500 : FontWeight.w700,
+              color: muted ? t.ink2 : t.brandInk,
+            ),
+          ),
+        );
+
+    return Material(
+      color: t.soft,
+      borderRadius: BorderRadius.circular(20),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onChange,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      localizations?.pantryYouHave ?? "You have",
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: t.ink),
+                    ),
+                  ),
+                  Icon(Icons.edit_outlined, size: 16, color: t.brandInk),
+                  const SizedBox(width: 4),
+                  Text(
+                    localizations?.pantryChange ?? "Change",
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: t.brandInk),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final ingredient in expanded ? ingredients : ingredients.take(_collapsedMax)) chip(ingredient),
+                  if (hidden > 0)
+                    GestureDetector(
+                      onTap: onToggleExpanded,
+                      child: chip(
+                        expanded
+                            ? (localizations?.showLess ?? "less")
+                            : (localizations?.nMore(hidden) ?? "+$hidden more"),
+                        muted: true,
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -862,63 +918,6 @@ class _RecipeMatchCard extends StatelessWidget {
       default:
         return difficulty;
     }
-  }
-}
-
-class _IngredientsChipRow extends StatelessWidget {
-  const _IngredientsChipRow({
-    required this.ingredients,
-    required this.onRemove,
-    required this.expanded,
-    required this.onToggle,
-  });
-
-  final List<String> ingredients;
-  final Function(String) onRemove;
-  final bool expanded;
-  final VoidCallback onToggle;
-
-  static const int _collapsedMax = 4;
-
-  Widget _chip(String ingredient) => TokenChip(
-        label: ingredient,
-        selected: true,
-        onDeleted: () => onRemove(ingredient),
-      );
-
-  Widget _toggleChip(BuildContext context, String label) => TokenChip(label: label, onTap: onToggle);
-
-  @override
-  Widget build(BuildContext context) {
-    final hasOverflow = ingredients.length > _collapsedMax;
-
-    final localizations = AppLocalizations.of(context);
-
-    if (expanded && hasOverflow) {
-      return ConstrainedBox(
-        constraints: const BoxConstraints(maxHeight: 200),
-        child: SingleChildScrollView(
-          child: Wrap(
-            spacing: 8,
-            children: [
-              ...ingredients.map(_chip),
-              _toggleChip(context, localizations?.showLess ?? 'show less'),
-            ],
-          ),
-        ),
-      );
-    }
-
-    final visible = hasOverflow ? ingredients.take(_collapsedMax).toList() : ingredients;
-    final hiddenCount = ingredients.length - visible.length;
-
-    return Wrap(
-      spacing: 8,
-      children: [
-        ...visible.map(_chip),
-        if (hasOverflow) _toggleChip(context, localizations?.nMore(hiddenCount) ?? '+$hiddenCount more'),
-      ],
-    );
   }
 }
 

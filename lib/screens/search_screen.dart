@@ -3,6 +3,7 @@ import "dart:async";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
+import "package:tutorial_coach_mark/tutorial_coach_mark.dart";
 import "../api/api_client.dart";
 import "../analytics/analytics_api.dart";
 import "../auth/auth_controller.dart";
@@ -35,6 +36,8 @@ import "../widgets/search/search_notice.dart";
 import "pantry_search_screen.dart";
 import "profile_screen.dart";
 
+/// The Search tab. A switch on top chooses between looking up a recipe by name
+/// and finding one by the ingredients at home ([PantrySearchScreen]).
 class SearchScreen extends StatefulWidget {
   const SearchScreen({
     super.key,
@@ -50,15 +53,14 @@ class SearchScreen extends StatefulWidget {
   final AuthController? auth;
   final String? searchQuery;
 
-  /// Each change focuses the search box (a second tap on the Search tab,
-  /// "Find people").
+  /// Each change focuses the search box ("Find people").
   final ValueListenable<int>? focusRequests;
 
   @override
   State<SearchScreen> createState() => SearchScreenState();
 }
 
-/// Public so the shell can open the pantry search during the tour.
+/// Public so the shell can run the tour here.
 class SearchScreenState extends State<SearchScreen> {
   late final AnalyticsApi analyticsApi;
   late final UnifiedSearchController searchController;
@@ -66,7 +68,15 @@ class SearchScreenState extends State<SearchScreen> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchTextController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
-  final GlobalKey _pantryCardKey = GlobalKey();
+  final GlobalKey _switchKey = GlobalKey();
+  final GlobalKey<PantrySearchScreenState> _pantryKey = GlobalKey();
+  TutorialCoachMark? _switchTip;
+
+  /// The side the switch is on.
+  bool _byIngredients = false;
+
+  /// The query whose ingredients are already on the ingredients side.
+  String? _carriedQuery;
 
   /// Searches run while typing, this long after the last keystroke.
   static const _typingDelay = Duration(milliseconds: 350);
@@ -109,7 +119,10 @@ class SearchScreenState extends State<SearchScreen> {
   }
 
   void _onSearchChanged() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    // The switch was flipped before the search came back.
+    _carryOver();
   }
 
   void _onScroll() {
@@ -145,55 +158,100 @@ class SearchScreenState extends State<SearchScreen> {
     }
   }
 
-  /// Opens "Cook with what you have", and searches here for a dish the user
-  /// typed there by mistake. In the [tour], starts from a clean Search tab and
-  /// completes with whether to go on to [showPantryCardTip].
-  Future<bool> openPantry({List<String> ingredients = const [], bool tour = false}) async {
-    if (tour) {
-      _typingTimer?.cancel();
-      _searchTextController.clear();
-      _lastSearchedQuery = null;
-      searchController.clear();
-    }
-    var skipped = false;
-    final dish = await Navigator.of(context).push<String>(
-      MaterialPageRoute(
-        builder: (_) => PantrySearchScreen(
-          apiClient: widget.apiClient,
-          auth: widget.auth,
-          shoppingListController: widget.shoppingListController,
-          initialIngredients: ingredients,
-          onTourSkipped: tour ? () => skipped = true : null,
-        ),
-      ),
-    );
-    if (!mounted) return false;
-    if (dish != null) {
-      _searchTextController.text = dish;
-      _performSearch(dish);
-    }
-    return tour && !skipped && dish == null;
+  void _setSide({required bool byIngredients}) {
+    if (byIngredients == _byIngredients) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() => _byIngredients = byIngredients);
+  }
+
+  void _onSwitched(bool byIngredients) {
+    _setSide(byIngredients: byIngredients);
+    if (!byIngredients) return;
+    _carryOver();
+    _pantryKey.currentState?.showFirstTip();
+  }
+
+  /// Brings ingredients typed in the search box along to the ingredients
+  /// side, once per query.
+  void _carryOver() {
+    final query = searchController.currentQuery;
+    final ingredients = searchController.ingredients;
+    if (!_byIngredients || query == null || query == _carriedQuery || ingredients.isEmpty) return;
+    // Several words for one ingredient can be a dish too ("შემწვარი კარტოფილი").
+    if (ingredients.length == 1 && ingredients.first.contains(" ")) return;
+    _carriedQuery = query;
+    _pantryKey.currentState?.add(ingredients);
+  }
+
+  /// From the notice: the same search, on the ingredients side.
+  void _searchByIngredients() {
+    _carriedQuery = searchController.currentQuery;
+    _setSide(byIngredients: true);
+    _pantryKey.currentState?.searchFor(searchController.ingredients, fromSearchBox: true);
+  }
+
+  /// A dish typed as an ingredient: looks it up by name.
+  void _searchDish(String dish) {
+    _setSide(byIngredients: false);
+    _searchTextController.text = dish;
+    _performSearch(dish);
+  }
+
+  /// The tour on this tab, from a clean search: recipes for [ingredients] and
+  /// a tip there. Completes with whether to go on to [showSwitchTip].
+  Future<bool> startPantryTour(List<String> ingredients) async {
+    _typingTimer?.cancel();
+    _searchTextController.clear();
+    _lastSearchedQuery = null;
+    searchController.clear();
+    _setSide(byIngredients: true);
+    return await _pantryKey.currentState?.runTour(ingredients) ?? false;
   }
 
   /// The tour's last step: where to find the pantry search again.
-  Future<void> showPantryCardTip() async {
-    // After the pantry page has slid away.
-    await Future.delayed(const Duration(milliseconds: 400));
-    if (!mounted || _pantryCardKey.currentContext == null) return;
+  Future<void> showSwitchTip() async {
+    if (!mounted) return;
     final localizations = AppLocalizations.of(context);
     final done = Completer<void>();
-    AppTourService.showTip(
+    _switchTip = AppTourService.showTip(
       context,
-      target: _pantryCardKey,
+      target: _switchKey,
       title: localizations?.tourDoneTitle ?? "You're all set",
-      description: localizations?.tourDoneDescription ?? "“Cook with what you have” is always here.",
-      onDone: () => done.isCompleted ? null : done.complete(),
+      description: localizations?.tourDoneDescription ?? "You can always search by ingredients here.",
+      onDone: () {
+        _switchTip = null;
+        if (!done.isCompleted) done.complete();
+      },
     );
     await done.future;
   }
 
+  /// Back on the ingredients side closes a tip, or returns to the name side.
+  void _onBack() {
+    if (_switchTip != null) {
+      _switchTip!.finish();
+    } else if (!(_pantryKey.currentState?.closeTip() ?? false)) {
+      _setSide(byIngredients: false);
+    }
+  }
+
+  /// A second tap on the Search tab.
+  void onTabReselected() {
+    if (_byIngredients) {
+      _pantryKey.currentState?.scrollToTop();
+    } else {
+      _focusSearch();
+    }
+  }
+
   void _focusSearch() {
     if (!mounted) return;
+    if (_byIngredients) {
+      _setSide(byIngredients: false);
+      // The box can't take focus before its side is on screen.
+      WidgetsBinding.instance.addPostFrameCallback((_) => _focusSearch());
+      return;
+    }
     _searchFocus.requestFocus();
     if (_scrollController.hasClients) {
       _scrollController.animateTo(0, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
@@ -206,6 +264,7 @@ class SearchScreenState extends State<SearchScreen> {
     if (query.isEmpty) {
       // Back to recent searches.
       _lastSearchedQuery = null;
+      _carriedQuery = null;
       searchController.clear();
       return;
     }
@@ -319,33 +378,71 @@ class SearchScreenState extends State<SearchScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        // Bottom-nav tab root: 20px title, like the Profile tab.
-        titleTextStyle: Theme.of(context).appBarTheme.titleTextStyle?.copyWith(fontSize: 20),
-        title: Row(
+    return PopScope(
+      // The other tabs stay mounted too: only the visible one handles Back.
+      canPop: !_byIngredients || !Visibility.of(context),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _onBack();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          // Bottom-nav tab root: 20px title, like the Profile tab.
+          titleTextStyle: Theme.of(context).appBarTheme.titleTextStyle?.copyWith(fontSize: 20),
+          title: Text(localizations?.search ?? "Search"),
+          automaticallyImplyLeading: false,
+        ),
+        body: Column(
           children: [
-            Text(localizations?.search ?? "Search"),
-            const SizedBox(width: 16),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+              child: _SideSwitch(key: _switchKey, byIngredients: _byIngredients, onChanged: _onSwitched),
+            ),
             Expanded(
-              child: TokenSearchField(
-                controller: _searchTextController,
-                focusNode: _searchFocus,
-                hintText: localizations?.searchRecipes ?? "Search recipes, users...",
-                textInputAction: TextInputAction.search,
-                // Results appear while typing (debounced); Enter searches now.
-                onChanged: _onQueryChanged,
-                onSubmitted: _onSubmitted,
+              child: IndexedStack(
+                index: _byIngredients ? 1 : 0,
+                sizing: StackFit.expand,
+                children: [
+                  _buildNameSide(),
+                  PantrySearchScreen(
+                    key: _pantryKey,
+                    apiClient: widget.apiClient,
+                    auth: widget.auth,
+                    shoppingListController: widget.shoppingListController,
+                    onSearchDish: _searchDish,
+                  ),
+                ],
               ),
             ),
           ],
         ),
-        automaticallyImplyLeading: false,
-        actions: [
-          _buildFiltersButton(),
-        ],
       ),
-      body: _buildBody(),
+    );
+  }
+
+  Widget _buildNameSide() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 16, right: 4),
+          child: Row(
+            children: [
+              Expanded(
+                child: TokenSearchField(
+                  controller: _searchTextController,
+                  focusNode: _searchFocus,
+                  hintText: AppLocalizations.of(context)?.searchNameHint ?? "e.g. khachapuri, satsivi",
+                  textInputAction: TextInputAction.search,
+                  // Results appear while typing (debounced); Enter searches now.
+                  onChanged: _onQueryChanged,
+                  onSubmitted: _onSubmitted,
+                ),
+              ),
+              _buildFiltersButton(),
+            ],
+          ),
+        ),
+        Expanded(child: _buildBody()),
+      ],
     );
   }
 
@@ -384,11 +481,6 @@ class SearchScreenState extends State<SearchScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Cook with What I Have card
-          _CookWithIngredientsCard(key: _pantryCardKey, onTap: openPantry),
-          const SizedBox(height: 24),
-
-          // Recent searches section
           if (searchController.recentSearches.isNotEmpty) ...[
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -433,9 +525,16 @@ class SearchScreenState extends State<SearchScreen> {
     // still needs its own section; otherwise recipes would just vanish.
     final recipesLoading = searchController.isLoading && !hasRecipes;
     final recipesError = searchController.error != null && !hasRecipes;
+    // One ingredient is a fair search by name; a list of them isn't.
+    final notice = searchController.ingredients.length < 2
+        ? null
+        : Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: _IngredientsNotice(onTap: _searchByIngredients),
+          );
 
     if (!hasUsers && !hasRecipes) {
-      return EmptyStateWidget(
+      final empty = EmptyStateWidget(
         icon: Icons.search_off,
         title: localizations?.noResultsFound ?? "No results found",
         description:
@@ -448,11 +547,14 @@ class SearchScreenState extends State<SearchScreen> {
             ? () => searchController.updateFilters(RecipeSearchFilters())
             : null,
       );
+      if (notice == null) return empty;
+      return ListView(children: [notice, const SizedBox(height: 48), empty]);
     }
 
     return CustomScrollView(
       controller: _scrollController,
       slivers: [
+        if (notice != null) SliverToBoxAdapter(child: notice),
         if (hasUsers) ...[
           SliverToBoxAdapter(
             child: _buildSectionHeader(
@@ -1280,59 +1382,157 @@ class _FilterSection extends StatelessWidget {
   }
 }
 
-class _CookWithIngredientsCard extends StatelessWidget {
-  const _CookWithIngredientsCard({
-    super.key,
-    required this.onTap,
-  });
+/// By name or by ingredients. The ingredients side is green here and below,
+/// so the two are easy to tell apart.
+class _SideSwitch extends StatelessWidget {
+  const _SideSwitch({super.key, required this.byIngredients, required this.onChanged});
 
-  final VoidCallback onTap;
+  final bool byIngredients;
+  final ValueChanged<bool> onChanged;
 
-  /// Styled like the Profile tab's library tiles: `card`, 1px `line`,
-  /// radius 18, a `soft` icon tile.
   @override
   Widget build(BuildContext context) {
     final t = AppTokens.of(context);
-    final localizations = AppLocalizations.of(context);
+    final l = AppLocalizations.of(context);
 
-    return Material(
-      color: t.card,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: t.line)),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
+    Widget side({required bool value, required int flex, required IconData icon, required String label}) {
+      final selected = value == byIngredients;
+      final color = !selected
+          ? t.ink2
+          : value
+              ? Colors.white
+              : t.ink;
+      return Expanded(
+        flex: flex,
+        child: Semantics(
+          button: true,
+          selected: selected,
+          inMutuallyExclusiveGroup: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => onChanged(value),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              height: 40,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: !selected
+                    ? Colors.transparent
+                    : value
+                        ? t.primary
+                        : t.card,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              // Shrinks instead of cutting the word off, e.g. with large text.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  children: [
+                    Icon(icon, size: 18, color: color),
+                    const SizedBox(width: 7),
+                    Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                        color: color,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(color: t.line, borderRadius: BorderRadius.circular(16)),
+      child: Row(
+        children: [
+          side(value: false, flex: 3, icon: Icons.search_rounded, label: l?.searchByName ?? "By name"),
+          const SizedBox(width: 4),
+          side(value: true, flex: 4, icon: Icons.kitchen_outlined, label: l?.searchByIngredients ?? "By ingredients"),
+        ],
+      ),
+    );
+  }
+}
+
+/// Above the results of a search that is a list of ingredients: offers to
+/// search by ingredients instead.
+class _IngredientsNotice extends StatelessWidget {
+  const _IngredientsNotice({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppTokens.of(context);
+    final l = AppLocalizations.of(context);
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: t.soft,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: t.brand, width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
             children: [
               Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(color: t.soft, borderRadius: BorderRadius.circular(12)),
-                child: Icon(Icons.kitchen_outlined, color: t.brandInk, size: 24),
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(color: t.card, borderRadius: BorderRadius.circular(12)),
+                child: Icon(Icons.kitchen_outlined, color: t.brandInk, size: 22),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      localizations?.cookWithWhatIHave ?? "Cook with what you have",
-                      style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: t.ink),
+                      l?.searchNoticeTitle ?? "Do you have these at home?",
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: t.ink),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      localizations?.findRecipesWithIngredients ??
-                          "Find recipes based on ingredients you have",
-                      style: TextStyle(fontSize: 13, color: t.ink2),
+                      l?.searchNoticeDescription ?? "We'll show you what you can cook and what's missing.",
+                      style: TextStyle(fontSize: 13, height: 1.35, color: t.ink2),
                     ),
                   ],
                 ),
               ),
-              Icon(Icons.chevron_right_rounded, size: 20, color: t.ink2),
             ],
           ),
-        ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 44,
+            child: FilledButton(
+              onPressed: onTap,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Flexible(
+                    child: Text(
+                      l?.searchNoticeAction ?? "Search by ingredients",
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  const Icon(Icons.arrow_forward_rounded, size: 18),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

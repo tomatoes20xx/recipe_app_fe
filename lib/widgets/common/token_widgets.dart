@@ -7,7 +7,9 @@ import "../../theme/app_tokens.dart";
 /// `card` with a 1px `line` border and `ink2` 500 text.
 ///
 /// [icon] goes before the label; [onDeleted] adds a trailing ✕ that removes
-/// the chip (recent searches, pantry ingredients).
+/// the chip (recent searches, pantry ingredients). On a `soft` panel, where
+/// a `soft` chip would vanish, [onSoft] makes the selected chip `primary`
+/// with white text.
 class TokenChip extends StatelessWidget {
   const TokenChip({
     super.key,
@@ -17,6 +19,7 @@ class TokenChip extends StatelessWidget {
     this.icon,
     this.onDeleted,
     this.deleteTooltip,
+    this.onSoft = false,
   });
 
   final String label;
@@ -25,11 +28,16 @@ class TokenChip extends StatelessWidget {
   final IconData? icon;
   final VoidCallback? onDeleted;
   final String? deleteTooltip;
+  final bool onSoft;
 
   @override
   Widget build(BuildContext context) {
     final t = AppTokens.of(context);
-    final fg = selected ? t.brandInk : t.ink2;
+    final fg = !selected
+        ? t.ink2
+        : onSoft
+            ? Colors.white
+            : t.brandInk;
 
     return Semantics(
       button: onTap != null,
@@ -43,7 +51,11 @@ class TokenChip extends StatelessWidget {
             constraints: const BoxConstraints(minHeight: 36),
             padding: EdgeInsets.only(left: icon != null ? 10 : 14, right: onDeleted != null ? 4 : 14),
             decoration: BoxDecoration(
-              color: selected ? t.soft : t.card,
+              color: !selected
+                  ? t.card
+                  : onSoft
+                      ? t.primary
+                      : t.soft,
               borderRadius: BorderRadius.circular(18),
               border: selected ? null : Border.all(color: t.line),
             ),

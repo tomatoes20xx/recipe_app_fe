@@ -42,6 +42,10 @@ class UnifiedSearchController extends ChangeNotifier {
   /// True when no recipe matched every word and these are partial matches.
   bool relaxedResults = false;
 
+  /// The query's ingredients when it names nothing else: a search for what the
+  /// user has at home rather than for a dish.
+  List<String> ingredients = const [];
+
   List<String> recentSearches = [];
 
   int limit = 10;
@@ -87,6 +91,7 @@ class UnifiedSearchController extends ChangeNotifier {
     error = null;
     correctedQuery = null;
     relaxedResults = false;
+    ingredients = const [];
     users.clear();
     recipes.clear();
     usersNextCursor = null;
@@ -117,6 +122,7 @@ class UnifiedSearchController extends ChangeNotifier {
         recipesHasMore = res.recipes.hasMore;
         correctedQuery = res.recipes.correctedQuery;
         relaxedResults = res.recipes.relaxed;
+        ingredients = res.recipes.ingredients;
       }
 
       if (saveToHistory && usersGen == _usersGen) {
@@ -296,6 +302,7 @@ class UnifiedSearchController extends ChangeNotifier {
     error = null;
     correctedQuery = null;
     relaxedResults = false;
+    ingredients = const [];
     isLoading = false;
     isLoadingMoreUsers = false;
     isLoadingMoreRecipes = false;

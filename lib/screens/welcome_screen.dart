@@ -88,13 +88,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   }
 }
 
-/// Common ingredients as chips to tap on and off, also shown on the empty
-/// pantry search.
+/// Common ingredients as chips to tap on and off, also shown on the pantry
+/// search's green panel ([onSoft]).
 class IngredientPicks extends StatelessWidget {
-  const IngredientPicks({super.key, required this.selected, required this.onToggle});
+  const IngredientPicks({super.key, required this.selected, required this.onToggle, this.onSoft = false});
 
   final Iterable<String> selected;
   final ValueChanged<String> onToggle;
+  final bool onSoft;
 
   @override
   Widget build(BuildContext context) {
@@ -107,6 +108,7 @@ class IngredientPicks extends StatelessWidget {
             label: ingredient,
             icon: selected.contains(ingredient) ? Icons.check_rounded : Icons.add_rounded,
             selected: selected.contains(ingredient),
+            onSoft: onSoft,
             onTap: () => onToggle(ingredient),
           ),
       ],
