@@ -29,6 +29,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   Widget build(BuildContext context) {
     final t = AppTokens.of(context);
     final l = AppLocalizations.of(context);
+    // On a short phone the ingredients need the icon's space.
+    final showIcon = MediaQuery.sizeOf(context).height >= 760;
 
     return Scaffold(
       body: SafeArea(
@@ -51,13 +53,15 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: 16),
-                      Container(
-                        width: 56,
-                        height: 56,
-                        decoration: BoxDecoration(color: t.soft, borderRadius: BorderRadius.circular(16)),
-                        child: Icon(Icons.kitchen_outlined, color: t.brandInk, size: 30),
-                      ),
-                      const SizedBox(height: 20),
+                      if (showIcon) ...[
+                        Container(
+                          width: 56,
+                          height: 56,
+                          decoration: BoxDecoration(color: t.soft, borderRadius: BorderRadius.circular(16)),
+                          child: Icon(Icons.kitchen_outlined, color: t.brandInk, size: 30),
+                        ),
+                        const SizedBox(height: 20),
+                      ],
                       Text(
                         l?.tourWelcomeTitle ?? "Welcome to Yummy!",
                         style: TextStyle(fontSize: 26, height: 1.25, fontWeight: FontWeight.w800, color: t.ink),

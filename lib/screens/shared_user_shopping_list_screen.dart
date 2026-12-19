@@ -393,7 +393,8 @@ class _SharedUserShoppingListScreenState extends State<SharedUserShoppingListScr
                                       ),
                                     ),
                                   ),
-                                  if (item.quantity != null || item.unit != null)
+                                  if (item.quantity != null || item.unit != null) ...[
+                                    const SizedBox(width: 8),
                                     Text(
                                       [
                                         if (item.quantity != null) formatQuantity(item.quantity!),
@@ -407,6 +408,7 @@ class _SharedUserShoppingListScreenState extends State<SharedUserShoppingListScr
                                         fontWeight: FontWeight.w500,
                                       ),
                                     ),
+                                  ],
                                 ],
                               ),
                             ),

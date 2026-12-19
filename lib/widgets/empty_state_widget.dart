@@ -102,7 +102,12 @@ class EmptyStateWidget extends StatelessWidget {
       );
     }
 
-    return Center(child: content);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: content,
+      ),
+    );
   }
 }
 

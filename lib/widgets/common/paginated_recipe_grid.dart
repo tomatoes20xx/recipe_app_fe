@@ -104,7 +104,7 @@ class _PaginatedRecipeGridState extends State<PaginatedRecipeGrid> {
       ));
     } else if (items.isEmpty) {
       body = _fill(Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.symmetric(vertical: 24),
         child: EmptyStateWidget(
           icon: widget.emptyIcon,
           title: widget.emptyTitle,

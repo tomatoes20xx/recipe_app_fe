@@ -6,6 +6,9 @@ import "../theme/app_tokens.dart";
 
 /// Utility class for handling and formatting errors in a user-friendly way
 class ErrorUtils {
+  /// Message text on a colored background. The default is dark in dark mode.
+  static const _onColor = TextStyle(color: Colors.white);
+
   /// Converts an error to a user-friendly message
   /// If context is provided, uses localized error messages
   static String getUserFriendlyMessage(dynamic error, [BuildContext? context]) {
@@ -174,7 +177,7 @@ class ErrorUtils {
           children: [
             const Icon(Icons.check_circle, color: Colors.white),
             const SizedBox(width: 12),
-            Expanded(child: Text(message)),
+            Expanded(child: Text(message, style: _onColor)),
           ],
         ),
         backgroundColor: AppTokens.of(context).primary,
@@ -207,7 +210,7 @@ class ErrorUtils {
           children: [
             const Icon(Icons.error_outline, color: Colors.white),
             const SizedBox(width: 12),
-            Expanded(child: Text(getUserFriendlyMessage(error, context))),
+            Expanded(child: Text(getUserFriendlyMessage(error, context), style: _onColor)),
           ],
         ),
         backgroundColor: AppTokens.of(context).danger,
@@ -273,15 +276,16 @@ class ErrorUtils {
     final localizations = AppLocalizations.of(context);
     final scaffoldMessenger = ScaffoldMessenger.of(context);
 
+    final text = Text(message, style: backgroundColor != null ? _onColor : null);
     final content = icon != null
         ? Row(
             children: [
               Icon(icon, color: iconColor ?? Colors.white),
               const SizedBox(width: 12),
-              Expanded(child: Text(message)),
+              Expanded(child: text),
             ],
           )
-        : Text(message);
+        : text;
 
     // Wrap custom callback to ensure SnackBar is always dismissed
     final wrappedCallback = onActionPressed != null

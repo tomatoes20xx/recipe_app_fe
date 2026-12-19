@@ -528,7 +528,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       return [
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.symmetric(vertical: 24),
             child: EmptyStateWidget(
               icon: Icons.restaurant_menu_outlined,
               title: l?.noRecipesYet ?? "No recipes yet",

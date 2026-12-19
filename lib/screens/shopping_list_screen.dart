@@ -1105,7 +1105,8 @@ class _ShoppingListItemTile extends StatelessWidget {
                   ),
                 ),
               ),
-              if (item.quantity != null || item.unit != null)
+              if (item.quantity != null || item.unit != null) ...[
+                const SizedBox(width: 8),
                 Text(
                   [
                     if (item.quantity != null) formatQuantity(item.quantity!),
@@ -1119,6 +1120,7 @@ class _ShoppingListItemTile extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                   ),
                 ),
+              ],
             ],
           ),
         ),
